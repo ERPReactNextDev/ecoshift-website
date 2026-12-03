@@ -60,19 +60,19 @@ export default function Header() {
   // When scrolled: solid white with bottom border
   // When at top: fully transparent, no border
   const headerClass = scrolled
-    ? 'bg-white/98 border-b border-rule shadow-sm backdrop-blur-md'
-    : 'bg-transparent border-b border-transparent'
+    ? 'bg-white/95 border-b border-rule shadow-sm backdrop-blur-md'
+    : 'bg-white/95 border-b border-rule'
 
   // Nav link colors — always dark regardless of scroll state
   // Only the header background transitions (transparent → white)
-  const navTextBase  = 'text-zinc-700 hover:text-ink'
+  const navTextBase  = 'text-zinc-600 hover:text-brand-700'
   const navTextActive = 'text-brand-700'
 
   return (
     <>
       {/* ── Top bar ── */}
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerClass}`}>
-        <div className="container flex h-20 items-center gap-4">
+        <div className="container flex h-[4.5rem] items-center gap-4">
 
           {/* Logo */}
           <Link href="/" className="shrink-0" aria-label="Ecoshift Corporation — Home">
@@ -82,7 +82,7 @@ export default function Header() {
               width={200}
               height={52}
               priority
-              className="h-12 w-auto object-contain"
+              className="h-10 w-auto object-contain"
             />
           </Link>
 
@@ -116,7 +116,7 @@ export default function Header() {
             {/* Quote basket */}
             <Link
               href="/quote"
-              className="relative flex h-10 items-center gap-1.5 border border-rule bg-white/80 px-3.5 text-sm font-semibold text-ink transition-colors hover:border-brand-600 hover:text-brand-700 backdrop-blur-sm"
+              className="relative flex h-10 items-center gap-1.5 rounded-lg border border-rule bg-paper px-3.5 text-sm font-semibold text-ink transition-colors hover:border-brand-600 hover:text-brand-700"
               style={{ borderRadius: 'var(--radius)' }}
               aria-label={`Quote basket${count > 0 ? ` — ${count} items` : ''}`}
             >
@@ -145,7 +145,7 @@ export default function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-10 w-10 items-center justify-center border border-rule bg-white/80 text-ink backdrop-blur-sm transition-colors hover:border-brand-600 hover:text-brand-700 lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-rule bg-paper text-ink transition-colors hover:border-brand-600 hover:text-brand-700 lg:hidden"
               style={{ borderRadius: 'var(--radius)' }}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -158,7 +158,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         aria-hidden={!open}
-        className={`fixed inset-x-0 top-20 z-40 border-b border-rule bg-paper transition-all duration-200 lg:hidden ${
+        className={`fixed inset-x-0 top-[4.5rem] z-40 border-b border-rule bg-paper transition-all duration-200 lg:hidden ${
           open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0 pointer-events-none'
         }`}
       >

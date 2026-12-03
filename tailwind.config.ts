@@ -8,63 +8,62 @@ const config: Config = {
     './lib/**/*.{js,ts,jsx,tsx,mdx}'
   ],
   theme: {
-    // Sharp corners everywhere — no rounded by default
+    // Soft, restrained corners across the storefront
     borderRadius: {
       none:    '0px',
-      sm:      '2px',
-      DEFAULT: '2px',
-      md:      '2px',
-      lg:      '4px',
-      xl:      '4px',
-      '2xl':   '4px',
-      '3xl':   '4px',
+      sm:      '0.25rem',
+      DEFAULT: '0.375rem',
+      md:      '0.5rem',
+      lg:      '0.75rem',
+      xl:      '1rem',
+      '2xl':   '1.25rem',
+      '3xl':   '1.5rem',
       full:    '9999px'  // pill — use deliberately
     },
 
-    // Override ALL built-in max-width caps so max-w-* = full width
     maxWidth: {
       none:        'none',
-      xs:          '100%',
-      sm:          '100%',
-      md:          '100%',
-      lg:          '100%',
-      xl:          '100%',
-      '2xl':       '100%',
-      '3xl':       '100%',
-      '4xl':       '100%',
-      '5xl':       '100%',
-      '6xl':       '100%',
-      '7xl':       '100%',
+      xs:          '20rem',
+      sm:          '24rem',
+      md:          '28rem',
+      lg:          '32rem',
+      xl:          '36rem',
+      '2xl':       '42rem',
+      '3xl':       '48rem',
+      '4xl':       '56rem',
+      '5xl':       '64rem',
+      '6xl':       '72rem',
+      '7xl':       '80rem',
       full:        '100%',
       min:         'min-content',
       max:         'max-content',
       fit:         'fit-content',
-      prose:       '65ch',           // keep prose readable
+      prose:       '65ch',
       'screen-sm': '100%',
       'screen-md': '100%',
       'screen-lg': '100%',
       'screen-xl': '100%',
-      'screen-2xl':'100%',
+      'screen-2xl': '100%',
     },
 
     extend: {
       colors: {
         brand: {
-          50:  '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-          950: '#052e16'
+          50:  '#eff8f2',
+          100: '#dcefe2',
+          200: '#b9dfc5',
+          300: '#8acb9f',
+          400: '#54b477',
+          500: '#2c9858',
+          600: '#187f48',
+          700: '#12663b',
+          800: '#115332',
+          900: '#10442b',
+          950: '#08291a'
         },
-        ink:   '#0e1a14',
-        paper: '#f5f4f0',
-        rule:  '#d4d0c8',
+        ink:   '#14251c',
+        paper: '#f5f7f4',
+        rule:  '#d7e1d9',
       },
       fontFamily: {
         mono: ['ui-monospace', 'Cascadia Code', 'Fira Code', 'monospace']

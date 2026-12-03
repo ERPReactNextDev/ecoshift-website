@@ -1,49 +1,32 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Reveal from '@/components/Reveal'
 import { eyebrow, h2 } from '@/lib/ui'
 
-/**
- * Drop the official logo files into /public/clients using EXACTLY these names
- * (transparent PNG, SVG or WebP all work — just keep the file name/extension in sync below).
- * Until a file exists, the client's name is shown instead, so nothing looks broken.
- */
 const clients = [
   { name: 'Sun Life', logo: '/clients/sunlife.png' },
-  { name: 'PLDT', logo: '/clients/pldt.png' },
-  { name: 'GMA Network', logo: '/clients/gma.png' },
-  { name: 'Clark International Airport', logo: '/clients/clark.png' },
-  { name: 'J.P. Morgan', logo: '/clients/jpmorgan.png' }
+  { name: 'PLDT', logo: '/clients/pldt-corporate.png' },
+  { name: 'GMA Network', logo: '/clients/gma.svg' },
+  { name: 'Clark International Airport', logo: '/clients/clark.svg' },
+  { name: 'J.P. Morgan', logo: '/clients/jpmorgan.svg' }
 ]
 
 function ClientLogo({ name, logo }: { name: string; logo: string }) {
   const [failed, setFailed] = useState(false)
-  const ref = useRef<HTMLImageElement>(null)
-
-  // Catch images that already failed before hydration attached onError
-  useEffect(() => {
-    const img = ref.current
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true)
-  }, [])
-
-  if (failed) {
-    return (
-      <span className="px-3 text-center text-base font-bold leading-snug tracking-tight text-zinc-400 sm:text-lg">
-        {name}
-      </span>
-    )
-  }
+  if (failed) return null
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      ref={ref}
       src={logo}
       alt={name}
       loading="lazy"
-      onError={() => setFailed(true)}
-      className="max-h-full max-w-full object-contain grayscale transition duration-300 group-hover:grayscale-0"
+      onError={() => {
+        console.error(`[clients] Failed to load logo for ${name}: ${logo}`)
+        setFailed(true)
+      }}
+      className="h-full max-h-24 w-full max-w-60 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
     />
   )
 }

@@ -6,13 +6,13 @@
 /* Design tokens                                                        */
 /* ------------------------------------------------------------------ */
 :root {
-  --green:   #16a34a;
-  --green-d: #14532d;
-  --ink:     #0e1a14;
-  --paper:   #f5f4f0;
-  --rule:    #d4d0c8;
+  --green:   #187f48;
+  --green-d: #10442b;
+  --ink:     #14251c;
+  --paper:   #f5f7f4;
+  --rule:    #d7e1d9;
   --muted:   #6b7280;
-  --radius:  2px;
+  --radius:  0.5rem;
 }
 
 /* ------------------------------------------------------------------ */
@@ -32,7 +32,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.15;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
   }
 
   ::selection {
@@ -97,13 +97,21 @@
     background: var(--green);
     color: #fff;
     border: 1.5px solid var(--green);
-    border-radius: var(--radius);
+    border-radius: 0.625rem;
     cursor: pointer;
     transition: background 120ms, transform 80ms, box-shadow 120ms;
   }
   .btn:hover { background: var(--green-d); border-color: var(--green-d); }
   .btn:active { transform: translateY(1px); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .page-hero .btn-ghost {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
+  }
+  .page-hero .btn-ghost:hover {
+    border-color: #fff;
+    color: #fff;
+  }
 
   /* Ghost / outline button */
   .btn-ghost {
@@ -119,7 +127,7 @@
     background: transparent;
     color: var(--ink);
     border: 1.5px solid var(--rule);
-    border-radius: var(--radius);
+    border-radius: 0.625rem;
     cursor: pointer;
     transition: border-color 120ms, color 120ms;
   }
@@ -131,8 +139,8 @@
     padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
     background: #fff;
-    border: 1.5px solid var(--rule);
-    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
     transition: border-color 120ms;
   }
   .field:focus { border-color: var(--green); outline: none; }
@@ -144,6 +152,7 @@
     flex-direction: column;
     background: #fff;
     border: 1px solid var(--rule);
+    border-radius: 1rem;
     overflow: hidden;
     transition: border-color 200ms, box-shadow 200ms;
   }
@@ -155,6 +164,7 @@
   /* Section container — full width with consistent padding */
   .container {
     width: 100%;
+    max-width: 80rem;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1.25rem;
