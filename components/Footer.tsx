@@ -40,13 +40,12 @@ export default function Footer() {
 
           <p className="max-w-xs text-sm leading-relaxed text-zinc-600">
             Energy-efficient lighting and electrical solutions for
-            businesses and communities across the Philippines.
-          </p>
+            businesses and communities across the Philippines</p>
 
           {/* Tagline */}
           <p className="mt-4 border-l-2 border-brand-600 pl-3 text-sm font-semibold text-ink leading-snug">
             Together, let&rsquo;s choose the brighter choice
-            <span className="block font-normal text-zinc-500">for every Filipino, one community at a time.</span>
+            <span className="block font-normal text-zinc-500">for every Filipino, one community at a time</span>
           </p>
 
           {/* Socials */}
@@ -119,8 +118,7 @@ export default function Footer() {
           {/* CTA block */}
           <div className="mt-6 border-t border-rule pt-6">
             <p className="mb-3 text-xs leading-relaxed text-zinc-500">
-              Need a quote for your next project? We'll respond within one business day.
-            </p>
+              Need a quote for your next project? We'll respond within one business day</p>
             <Link href="/quote" className="btn w-full justify-center">
               Request a Quote
             </Link>
@@ -131,7 +129,7 @@ export default function Footer() {
       {/* ── Bottom bar ── */}
       <div className="border-t border-rule">
         <div className="container flex flex-col gap-1.5 py-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {year} Ecoshift Corporation. All rights reserved.</p>
+          <p>&copy; {year} Ecoshift Corporation. All rights reserved</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="transition-colors hover:text-zinc-400">Privacy Policy</Link>
             <span aria-hidden="true">·</span>

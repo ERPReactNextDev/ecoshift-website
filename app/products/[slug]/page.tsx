@@ -58,9 +58,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const assurances = [
-  { Icon: MapPin, title: 'Nationwide support', text: 'Branches and warehouses in Luzon, Visayas, and Mindanao.' },
-  { Icon: Wrench, title: 'Design to installation', text: 'Dialux simulation, project management, and in-house installation.' },
-  { Icon: Headset, title: 'After-sales service', text: 'Our team stays with you after delivery.' }
+  { Icon: MapPin, title: 'Nationwide support', text: 'Branches and warehouses in Luzon, Visayas, and Mindanao' },
+  { Icon: Wrench, title: 'Design to installation', text: 'Dialux simulation, project management, and in-house installation' },
+  { Icon: Headset, title: 'After-sales service', text: 'Our team stays with you after delivery' }
 ]
 
 export default async function ProductDetailPage({ params }: Props) {
@@ -391,8 +391,7 @@ export default async function ProductDetailPage({ params }: Props) {
               Planning a project or bulk order?
             </h2>
             <p className="mt-3 text-zinc-600">
-              Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote.
-            </p>
+              Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/quote" className={btnAmber}>Request a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               <Link href={inquiryHref} className={btnGhostDark}>Talk to Our Team</Link>

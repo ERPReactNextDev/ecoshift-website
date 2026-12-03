@@ -33,7 +33,7 @@ export function LegacyJourney({ milestones, regions, durability }: Props) {
         <Reveal>
           <p className={eyebrow}>The product</p>
           <h2 className={h2}>Straight or curved, built to last</h2>
-          <p className="mt-3 max-w-2xl text-zinc-600">Scroll to take a solar streetlight apart, one part at a time.</p>
+          <p className="mt-3 max-w-2xl text-zinc-600">Scroll to take a solar streetlight apart, one part at a time</p>
         </Reveal>
         <div className="mt-6">
           <AnatomyScene durability={durability} />
@@ -66,7 +66,7 @@ export function LegacyJourney({ milestones, regions, durability }: Props) {
           <h2 id="reach-heading" className={h2}>
             {branchCount} branches, one standard of service
           </h2>
-          <p className="mt-3 max-w-2xl text-zinc-600">Ecoshift is located in {branchCount} branches nationwide, across Luzon, Visayas, and Mindanao.</p>
+          <p className="mt-3 max-w-2xl text-zinc-600">Ecoshift is located in {branchCount} branches nationwide, across Luzon, Visayas, and Mindanao</p>
         </Reveal>
         <div className="mt-6">
           <ReachScene regions={regions} />
@@ -80,7 +80,7 @@ export function LegacyJourney({ milestones, regions, durability }: Props) {
         <Reveal>
           <p className={eyebrow}>Installation</p>
           <h2 className={h2}>From the truck to the roadside</h2>
-          <p className="mt-3 max-w-2xl text-zinc-600">City streets, highways, and provincial roads: same crew, different challenges.</p>
+          <p className="mt-3 max-w-2xl text-zinc-600">City streets, highways, and provincial roads: same crew, different challenges</p>
         </Reveal>
         <div className="mt-6">
           <InstallScene />

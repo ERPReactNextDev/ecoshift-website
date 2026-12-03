@@ -26,7 +26,7 @@ export default async function QuoteSuccessPage({ searchParams }: Props) {
           <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
             Quote request <span className="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">submitted!</span>
           </h1>
-          <p className="mt-3 text-zinc-600">Thank you. Our team will review your request and get back to you shortly.</p>
+          <p className="mt-3 text-zinc-600">Thank you. Our team will review your request and get back to you shortly</p>
 
           {ref && (
             <div className="mx-auto mt-8 max-w-xs rounded-2xl border border-brand-100 bg-white px-5 py-4">
@@ -37,8 +37,7 @@ export default async function QuoteSuccessPage({ searchParams }: Props) {
 
           <p className="mt-6 inline-flex items-center gap-1.5 text-xs text-zinc-600">
             <Leaf className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-            Thanks for choosing energy-efficient lighting.
-          </p>
+            Thanks for choosing energy-efficient lighting</p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/products" className={btnAmber}>

@@ -42,26 +42,28 @@ const lines = [
   {
     Icon: Lightbulb,
     tag: 'LED Lighting',
+    cta: 'Explore Our LED Lights',
     title: 'Bright light, small energy bill',
-    text: 'Energy-efficient LED fixtures, bulbs, and electrical components for offices, warehouses, retail, and public spaces.',
+    text: 'Energy-efficient LED fixtures, bulbs, and electrical components for offices, warehouses, retail, and public spaces',
     points: ['Low power consumption', 'Long service life', 'Indoor and outdoor ranges'],
     featured: true
   },
   {
     Icon: Sun,
     tag: 'Solar Lights',
+    cta: 'Explore Our Solar Lights',
     title: 'Powered by the sun, free from the grid',
-    text: 'Solar-powered lighting for streets, parks, campuses, and remote sites where running cable is costly or impossible.',
+    text: 'Solar-powered lighting for streets, parks, campuses, and remote sites where running cable is costly or impossible',
     points: ['No electricity cost', 'Works off-grid', 'Easy, low-maintenance installation'],
     featured: false
   }
 ]
 
 const impact = [
-  { Icon: Zap, title: 'Use less energy', text: 'LED technology delivers the same light for a fraction of the power.' },
-  { Icon: BatteryCharging, title: 'Harness the sun', text: 'Solar lights turn daylight into night-time safety.' },
-  { Icon: Recycle, title: 'Last longer, waste less', text: 'Durable products mean fewer replacements and less waste.' },
-  { Icon: ShieldCheck, title: 'Backed by service', text: 'Design, project management, and installation by our in-house team.' }
+  { Icon: Zap, title: 'Use less energy', text: 'LED technology delivers the same light for a fraction of the power' },
+  { Icon: BatteryCharging, title: 'Powered by the Sun', text: 'Solar lights turn daylight into night-time safety' },
+  { Icon: Recycle, title: 'Last longer, waste less', text: 'Durable products mean fewer replacements and less waste' },
+  { Icon: ShieldCheck, title: 'Backed by service', text: 'Design, project management, and installation by our in-house team' }
 ]
 
 function formatDate(iso: string) {
@@ -146,7 +148,7 @@ export default async function HomePage() {
         ) : (
           <div className="mt-8 rounded-3xl border border-dashed border-zinc-300 bg-zinc-50 py-14 text-center text-zinc-500">
             <Sun className="mx-auto h-8 w-8 text-brand-500" aria-hidden="true" />
-            <p className="mt-3">Products will appear here once configured.</p>
+            <p className="mt-3">Products will appear here once configured</p>
           </div>
         )}
       </section>
@@ -158,7 +160,7 @@ export default async function HomePage() {
           <h2 id="lines-heading" className={h2}>Two ways to light up a greener future</h2>
         </Reveal>
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
-          {lines.map(({ Icon, tag, title, text, points, featured }, i) => (
+          {lines.map(({ Icon, tag, cta, title, text, points, featured }, i) => (
             <Reveal key={tag} delay={i * 100} className="h-full">
               <div
                 className={`group relative h-full overflow-hidden rounded-3xl border p-8 transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-900/10 sm:p-10 ${
@@ -197,7 +199,7 @@ export default async function HomePage() {
                   href="/products"
                   className="relative mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline"
                 >
-                  Shop {tag} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  {cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </Reveal>
@@ -299,13 +301,12 @@ export default async function HomePage() {
                 Ready to save on <span className="italic text-brand-700">energy</span>?
               </h2>
               <p className="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg">
-                Build a quote request with the LED and solar products you need and our team will get back to you with pricing.
-              </p>
+                Build a quote request with the LED and solar products you need and our team will get back to you with pricing</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/products" className={btnAmber}>
-                  Start Building Your Quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Customize Your Order <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link href="/contact" className={btnGhostDark}>Talk to Our Team</Link>
+                <Link href="/contact" className={btnGhostDark}>Inquire to Our Team</Link>
               </div>
             </div>
           </div>

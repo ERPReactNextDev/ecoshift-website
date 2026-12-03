@@ -134,7 +134,7 @@ export default function Header() {
 
             {/* Primary CTA */}
             <Link href="/quote" className="btn hidden lg:inline-flex">
-              Request a Quote
+              Get a Free Quote
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
 
@@ -184,7 +184,7 @@ export default function Header() {
           })}
           <div className="pt-5">
             <Link href="/quote" className="btn w-full justify-center">
-              Request a Quote
+              Get a Free Quote
               {count > 0 && <span className="ml-1 opacity-75">({qLabel})</span>}
             </Link>
           </div>

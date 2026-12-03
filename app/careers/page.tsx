@@ -8,21 +8,21 @@ import { eyebrow, h2, btnGreen, btnAmber } from '@/lib/ui'
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 export const metadata: Metadata = {
   title: 'Careers',
-  description: 'Join the Ecoshift Corporation team. Explore open positions in sales, engineering, project coordination, and operations across our branches nationwide.',
+  description: 'Join the Ecoshift Corporation team. Explore open positions in sales, engineering, project coordination, and operations across our branches nationwide',
   alternates: { canonical: `${siteUrl}/careers` }
 }
 
 const positions = [
-  { title: 'Sales Engineer', location: 'Mandaluyong City, Metro Manila', type: 'Full-time', description: 'Drive B2B sales of our energy-efficient lighting products. Requires strong technical aptitude and client relationship skills.' },
-  { title: 'Lighting Design Specialist', location: 'Mandaue City, Cebu', type: 'Full-time', description: 'Create lighting layouts and specifications for commercial projects. Proficiency in Dialux or similar tools is a plus.' },
-  { title: 'Project Coordinator', location: 'Davao City, Davao', type: 'Full-time', description: 'Coordinate delivery schedules, vendor logistics, and client communications for installation projects.' },
-  { title: 'Warehouse Associate', location: 'Pasig City, Metro Manila', type: 'Full-time', description: 'Manage inventory, process orders, and ensure accurate fulfillment of product shipments.' }
+  { title: 'Sales Engineer', location: 'Mandaluyong City, Metro Manila', type: 'Full-time', description: 'Drive B2B sales of our energy-efficient lighting products. Requires strong technical aptitude and client relationship skills' },
+  { title: 'Lighting Design Specialist', location: 'Mandaue City, Cebu', type: 'Full-time', description: 'Create lighting layouts and specifications for commercial projects. Proficiency in Dialux or similar tools is a plus' },
+  { title: 'Project Coordinator', location: 'Davao City, Davao', type: 'Full-time', description: 'Coordinate delivery schedules, vendor logistics, and client communications for installation projects' },
+  { title: 'Warehouse Associate', location: 'Pasig City, Metro Manila', type: 'Full-time', description: 'Manage inventory, process orders, and ensure accurate fulfillment of product shipments' }
 ]
 
 const perks: { Icon: LucideIcon; title: string; text: string }[] = [
-  { Icon: Sun, title: 'Work that matters', text: 'Help businesses and communities switch to efficient LED and solar lighting.' },
-  { Icon: Users, title: 'A nationwide team', text: 'Join colleagues across Luzon, Visayas, and Mindanao.' },
-  { Icon: Sprout, title: 'Room to grow', text: 'Learn lighting design, project management, and installation with experts.' }
+  { Icon: Sun, title: 'Work that matters', text: 'Help businesses and communities switch to efficient LED and solar lighting' },
+  { Icon: Users, title: 'A nationwide team', text: 'Join colleagues across Luzon, Visayas, and Mindanao' },
+  { Icon: Sprout, title: 'Room to grow', text: 'Learn lighting design, project management, and installation with experts' }
 ]
 
 export default function CareersPage() {
@@ -33,7 +33,7 @@ export default function CareersPage() {
       <PageHero
         eyebrow="Careers at Ecoshift"
         title={<>Help us light the way to a <Glow>greener future</Glow></>}
-        description="We're always looking for talented people who share our commitment to sustainable energy."
+        description="We're always looking for talented people who share our commitment to sustainable energy"
         compact
       >
         <a href="#openings" className={btnAmber}>
@@ -104,7 +104,7 @@ export default function CareersPage() {
             <div className="relative mx-auto max-w-2xl">
               <Leaf className="mx-auto h-8 w-8 text-emerald-200" aria-hidden="true" />
               <h2 id="general-app" className="mt-3 text-3xl font-extrabold tracking-tight text-white">Don&rsquo;t see the right role?</h2>
-              <p className="mt-3 text-brand-50">Send us your resume and we&rsquo;ll reach out when a matching position opens.</p>
+              <p className="mt-3 text-brand-50">Send us your resume and we&rsquo;ll reach out when a matching position opens</p>
               <a
                 href="mailto:careers@ecoshift.com?subject=General%20Application"
                 className={`${btnAmber} mt-7`}

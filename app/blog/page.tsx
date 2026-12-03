@@ -9,7 +9,7 @@ import { blogPosts } from '@/lib/blog-data'
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Insights and guides on energy-efficient lighting, LED retrofits, smart lighting controls, and best practices.',
+  description: 'Insights and guides on energy-efficient lighting, LED retrofits, smart lighting controls, and best practices',
   alternates: { canonical: `${siteUrl}/blog` }
 }
 
@@ -29,7 +29,7 @@ export default function BlogPage() {
       <PageHero
         eyebrow="Ecoshift Insights"
         title={<>Ideas for <Glow>smarter, greener</Glow> lighting</>}
-        description="Guides on LED retrofits, solar lighting, and energy-saving best practices from the Ecoshift team."
+        description="Guides on LED retrofits, solar lighting, and energy-saving best practices from the Ecoshift team"
         compact
       />
 
@@ -101,8 +101,7 @@ export default function BlogPage() {
 
       {blogPosts.length === 0 && (
         <div className="mt-12 rounded-3xl border border-dashed border-zinc-300 bg-zinc-50 py-14 text-center text-zinc-500">
-          Articles are coming soon.
-        </div>
+          Articles are coming soon</div>
       )}
     </div>
   )

@@ -18,7 +18,7 @@ export async function checkRateLimit(ip: string, action: string): Promise<void> 
 
   if (data === false) {
     throw new Response(
-      JSON.stringify({ error: 'Too many requests. Please try again later.', retryAfter: WINDOW_SECONDS }),
+      JSON.stringify({ error: 'Too many requests. Please try again later', retryAfter: WINDOW_SECONDS }),
       {
         status: 429,
         headers: {

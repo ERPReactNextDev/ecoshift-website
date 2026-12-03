@@ -30,9 +30,9 @@ export default function ContactPage() {
     e.preventDefault()
     if (honeypot) return
     const errs: string[] = []
-    if (!name.trim()) errs.push('Name is required.')
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.push('Valid email is required.')
-    if (!message.trim()) errs.push('Message is required.')
+    if (!name.trim()) errs.push('Name is required')
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.push('Valid email is required')
+    if (!message.trim()) errs.push('Message is required')
     if (errs.length > 0) { setErrors(errs); return }
     setErrors([])
     setSubmitting(true)
@@ -45,9 +45,9 @@ export default function ContactPage() {
       if (res.ok) setSuccess(true)
       else {
         const d = await res.json().catch(() => ({}))
-        setErrors([d?.error ?? 'Something went wrong. Please try again.'])
+        setErrors([d?.error ?? 'Something went wrong. Please try again'])
       }
-    } catch { setErrors(['Network error. Please try again.']) }
+    } catch { setErrors(['Network error. Please try again']) }
     finally { setSubmitting(false) }
   }
 
@@ -64,7 +64,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact Ecoshift"
         title={<>Let&rsquo;s talk <Glow>lighting</Glow></>}
-        description="Have a question about LED or solar lighting, or need a quote? Fill out the form and our team will get back to you shortly."
+        description="Have a question about LED or solar lighting, or need a quote? Fill out the form and our team will get back to you shortly"
         compact
       />
 
@@ -77,14 +77,14 @@ export default function ContactPage() {
                 <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
               </span>
               <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-zinc-900">Message sent!</h2>
-              <p className="mt-2 text-sm text-zinc-600">Thank you for reaching out. We&rsquo;ll respond shortly.</p>
+              <p className="mt-2 text-sm text-zinc-600">Thank you for reaching out. We&rsquo;ll respond shortly</p>
               <button onClick={() => setSuccess(false)} className={`${btnOutline} mt-6`}>Send another message</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div>
                 <h2 className="text-xl font-extrabold tracking-tight text-zinc-900">Send us a message</h2>
-                <p className="mt-1 text-sm text-zinc-500">Fields marked <span className="text-red-500">*</span> are required.</p>
+                <p className="mt-1 text-sm text-zinc-500">Fields marked <span className="text-red-500">*</span> are required</p>
               </div>
 
               {errors.length > 0 && (
@@ -161,7 +161,7 @@ export default function ContactPage() {
             <h2 className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-zinc-900">
               <Paperclip className="h-5 w-5 text-brand-600" aria-hidden="true" /> Attach files
             </h2>
-            <p className="mt-1 text-sm text-zinc-500">Plans, photos, or specs help us respond faster.</p>
+            <p className="mt-1 text-sm text-zinc-500">Plans, photos, or specs help us respond faster</p>
             <div className="mt-4">
               <FileUpload maxFiles={3} acceptedFileTypes={['image/*', '.pdf']} />
             </div>
@@ -171,13 +171,13 @@ export default function ContactPage() {
             <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-6">
               <MapPin className="h-6 w-6 text-brand-600" aria-hidden="true" />
               <h2 className="mt-3 text-lg font-bold text-zinc-900">Prefer to visit?</h2>
-              <p className="mt-1 text-sm text-zinc-600">We have branches across Luzon, Visayas, and Mindanao.</p>
+              <p className="mt-1 text-sm text-zinc-600">We have branches across Luzon, Visayas, and Mindanao</p>
               <Link href="/branches" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline">View branches <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
             <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-6">
               <Paperclip className="h-6 w-6 text-brand-600" aria-hidden="true" />
               <h2 className="mt-3 text-lg font-bold text-zinc-900">Looking for a quote?</h2>
-              <p className="mt-1 text-sm text-zinc-600">Add LED and solar products to your quote basket.</p>
+              <p className="mt-1 text-sm text-zinc-600">Add LED and solar products to your quote basket</p>
               <Link href="/products" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline">Browse products <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>

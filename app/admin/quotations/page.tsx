@@ -72,7 +72,7 @@ export default async function AdminQuotationsPage({ searchParams }: Props) {
               </tbody>
             </table>
           </div>
-        ) : <div className="py-16 text-center text-zinc-500">No quotation requests found.</div>}
+        ) : <div className="py-16 text-center text-zinc-500">No quotation requests found</div>}
       </div>
     </div>
   )

@@ -11,7 +11,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 
 export const metadata: Metadata = {
   title: 'Products',
-  description: 'Browse the full range of Ecoshift energy-efficient LED and solar lighting products. Filter by category or search by name, then request a quote.',
+  description: 'Browse the full range of Ecoshift energy-efficient LED and solar lighting products. Filter by category or search by name, then request a quote',
   alternates: { canonical: `${siteUrl}/products` },
   openGraph: { title: 'Products | Ecoshift Corporation', url: `${siteUrl}/products` }
 }
@@ -108,7 +108,7 @@ export default async function ProductsPage({ searchParams }: Props) {
           <h1 className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
             {STORE_BRAND} LED and solar lighting
           </h1>
-          <p className="mt-1 hidden text-sm text-zinc-600 sm:block">Find what you need, add it to your quote, and our team will send pricing.</p>
+          <p className="mt-1 hidden text-sm text-zinc-600 sm:block">Find what you need, add it to your quote, and our team will send pricing</p>
 
           <form method="GET" action="/products" role="search" className="mt-4 flex items-center gap-2">
             {category && <input type="hidden" name="category" value={category} />}
@@ -162,7 +162,7 @@ export default async function ProductsPage({ searchParams }: Props) {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-zinc-500" aria-live="polite">
               {total === 0
-                ? 'No products found.'
+                ? 'No products found'
                 : `Showing ${(page - 1) * PER_PAGE + 1}–${Math.min(page * PER_PAGE, total)} of ${total} product${total !== 1 ? 's' : ''}`}
             </p>
 
@@ -198,7 +198,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                 <SearchX className="h-7 w-7" aria-hidden="true" />
               </span>
               <p className="mt-4 text-lg font-bold text-zinc-900">No products match your filters</p>
-              <p className="mt-1 max-w-sm text-sm text-zinc-500">Try a different keyword, or remove a filter to see more of the catalog.</p>
+              <p className="mt-1 max-w-sm text-sm text-zinc-500">Try a different keyword, or remove a filter to see more of the catalog</p>
               <Link
                 href="/products"
                 className="mt-6 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white shadow-md shadow-brand-600/20 transition-colors hover:bg-brand-700"
@@ -282,7 +282,7 @@ export default async function ProductsPage({ searchParams }: Props) {
           <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-[32rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-300/30 blur-3xl" aria-hidden="true" />
           <div className="relative mx-auto max-w-2xl">
             <h2 id="catalog-cta" className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">Can&rsquo;t find what you need?</h2>
-            <p className="mt-3 text-zinc-600">Tell us about your project. Our team can recommend the right LED or solar lighting and prepare a quote.</p>
+            <p className="mt-3 text-zinc-600">Tell us about your project. Our team can recommend the right LED or solar lighting and prepare a quote</p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/contact" className={btnAmber}>Talk to Our Team <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               <Link href="/quote" className={btnGhostDark}>View My Quote</Link>

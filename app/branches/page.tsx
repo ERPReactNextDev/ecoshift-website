@@ -9,7 +9,7 @@ import { eyebrow, h2, panelGreen } from '@/lib/ui'
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 export const metadata: Metadata = {
   title: 'Branches',
-  description: 'Find an Ecoshift Corporation branch near you, with offices and warehouses across Luzon, Visayas, and Mindanao.',
+  description: 'Find an Ecoshift Corporation branch near you, with offices and warehouses across Luzon, Visayas, and Mindanao',
   alternates: { canonical: `${siteUrl}/branches` }
 }
 
@@ -24,7 +24,7 @@ export default function BranchesPage() {
       <PageHero
         eyebrow="Nationwide reach"
         title={<>{allBranches.length} locations, <Glow>one standard</Glow> of service</>}
-        description="Visit any branch for product inquiries, quote requests, and technical support on our LED and solar lighting."
+        description="Visit any branch for product inquiries, quote requests, and technical support on our LED and solar lighting"
         compact
       />
 
@@ -82,7 +82,7 @@ export default function BranchesPage() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Can&rsquo;t visit?</p>
                 <h2 id="reach-us" className="mt-2 text-3xl font-extrabold tracking-tight text-brand-900">Reach us directly</h2>
-                <p className="mt-3 max-w-md text-zinc-600">Our team will route your inquiry to the branch nearest your project.</p>
+                <p className="mt-3 max-w-md text-zinc-600">Our team will route your inquiry to the branch nearest your project</p>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">
                 <li>

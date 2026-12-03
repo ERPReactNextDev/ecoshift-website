@@ -11,7 +11,6 @@ type Slide = {
   category: string
   headline: string
   description: string
-  chips: string[]
   cta: string
   href: string
   image: string
@@ -24,10 +23,9 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     category: 'Peace and Order',
-    headline: 'Safe streets start with light.',
-    description: 'Powerful LED street lights that save energy and last for years.',
-    chips: ['LED Street Lights', 'Solar Post Lights', 'Park & Plaza Lighting'],
-    cta: 'Shop street lights',
+    headline: 'Safe streets start with light',
+    description: 'Powerful LED street lights that save energy and last for years',
+    cta: 'Explore Our Streetlights',
     href: '/products',
     image: '/banner/peace-and-order.jpg',
     lx: '43%',
@@ -35,9 +33,8 @@ const SLIDES: Slide[] = [
   },
   {
     category: 'Disaster and Risk Management',
-    headline: 'Light that keeps going when the power doesn’t.',
-    description: 'Solar and rechargeable lights for rescue teams, evacuation centers, and blackouts.',
-    chips: ['Solar Lanterns', 'Rechargeable Headlamps', 'Emergency Lights'],
+    headline: 'Light that keeps going when the power doesn’t',
+    description: 'Solar and rechargeable lights for rescue teams, evacuation centers, and blackouts',
     cta: 'Shop emergency lights',
     href: '/products',
     image: '/banner/disaster-risk.jpg',
@@ -46,9 +43,8 @@ const SLIDES: Slide[] = [
   },
   {
     category: 'Health & Nutrition',
-    headline: 'Clear light for careful hands.',
-    description: 'Bright, flicker-free light in the right color for clinics, health centers, and hospitals.',
-    chips: ['Clinic Lighting', 'Examination Lamps', 'Ward & Corridor LEDs'],
+    headline: 'Clear light for careful hands',
+    description: 'Bright, flicker-free light in the right color for clinics, health centers, and hospitals',
     cta: 'Shop clinic lighting',
     href: '/products',
     image: '/banner/health-nutrition.jpg',
@@ -57,9 +53,8 @@ const SLIDES: Slide[] = [
   },
   {
     category: 'Education',
-    headline: 'A brighter room makes a brighter mind.',
-    description: 'LED panel and tube lights that make the board easy to read and go easy on the eyes.',
-    chips: ['LED Panel Lights', 'Classroom Tube Lights', 'Whiteboard Lights'],
+    headline: 'A brighter room makes a brighter mind',
+    description: 'LED panel and tube lights that make the board easy to read and go easy on the eyes',
     cta: 'Shop classroom lights',
     href: '/products',
     image: '/banner/education.jpg',
@@ -136,11 +131,6 @@ export default function HeroBanner() {
               )}
               <div className="product">
                 <p>{s.description}</p>
-                <ul className="chips">
-                  {s.chips.map(c => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
                 <Link className="cta" href={s.href} tabIndex={k === index ? 0 : -1}>
                   {s.cta}
                 </Link>

@@ -26,11 +26,11 @@ export default function QuotePage() {
 
   async function submit() {
     if (honeypot) return
-    if (!customerName.trim()) { setError('Name is required.'); return }
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('Valid email is required.'); return }
-    if (!phone.trim()) { setError('Phone number is required.'); return }
-    if (!message.trim()) { setError('Message is required.'); return }
-    if (items.length === 0) { setError('Your quote basket is empty.'); return }
+    if (!customerName.trim()) { setError('Name is required'); return }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('Valid email is required'); return }
+    if (!phone.trim()) { setError('Phone number is required'); return }
+    if (!message.trim()) { setError('Message is required'); return }
+    if (items.length === 0) { setError('Your quote basket is empty'); return }
 
     setError('')
     setSubmitting(true)
@@ -46,10 +46,10 @@ export default function QuotePage() {
         router.push(`/quote/success?ref=${encodeURIComponent(data.reference)}`)
       } else {
         const d = await res.json().catch(() => ({}))
-        setError(d?.error ?? 'Something went wrong. Please try again.')
+        setError(d?.error ?? 'Something went wrong. Please try again')
       }
     } catch {
-      setError('Network error. Please check your connection and try again.')
+      setError('Network error. Please check your connection and try again')
     } finally {
       setSubmitting(false)
     }
@@ -59,7 +59,7 @@ export default function QuotePage() {
     <PageHero
       eyebrow="Quote request"
       title={<>Build your <Glow>quote</Glow></>}
-      description="Review your selected LED and solar products, add notes, and our team will reply with pricing."
+      description="Review your selected LED and solar products, add notes, and our team will reply with pricing"
       compact
     />
   )
@@ -72,8 +72,8 @@ export default function QuotePage() {
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-600">
             <PackageOpen className="h-8 w-8" aria-hidden="true" />
           </span>
-          <p className="mt-5 text-lg font-semibold text-zinc-900">Your quote basket is empty.</p>
-          <p className="mt-1 text-sm text-zinc-500">Add products to start your request.</p>
+          <p className="mt-5 text-lg font-semibold text-zinc-900">Your quote basket is empty</p>
+          <p className="mt-1 text-sm text-zinc-500">Add products to start your request</p>
           <Link href="/products" className={`${btnGreen} mt-6`}>Browse products <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
       </div>

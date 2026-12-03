@@ -19,17 +19,17 @@ import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Explore our portfolio of energy-efficient lighting projects across commercial, industrial, retail, healthcare, and institutional sectors in the Philippines.',
+  description: 'Explore our portfolio of energy-efficient lighting projects across commercial, industrial, retail, healthcare, and institutional sectors in the Philippines',
   alternates: { canonical: `${siteUrl}/projects` }
 }
 
 const projects: { title: string; client: string; category: string; description: string; Icon: LucideIcon }[] = [
-  { title: 'Corporate Office LED Retrofit', client: 'Confidential — BGC, Taguig', category: 'Commercial Lighting', description: 'Full LED retrofit of a 15-floor corporate office, reducing energy consumption by 62%.', Icon: Building2 },
-  { title: 'Warehouse Lighting Upgrade', client: 'Industrial — Calamba, Laguna', category: 'Industrial Lighting', description: 'High-bay LED installation across a 10,000 sqm logistics warehouse.', Icon: Warehouse },
-  { title: 'Retail Store Rollout', client: 'Retail Chain — Nationwide', category: 'Retail Lighting', description: 'Standardized lighting design and supply for 25 retail branches nationwide.', Icon: Store },
-  { title: 'Hospital Corridor Lighting', client: 'Healthcare — Quezon City', category: 'Healthcare Lighting', description: 'Energy-efficient, low-glare lighting for patient corridors and common areas.', Icon: HeartPulse },
-  { title: 'School Campus Modernization', client: 'Education — Manila', category: 'Institutional Lighting', description: 'Classroom and outdoor lighting upgrade with smart controls.', Icon: GraduationCap },
-  { title: 'Hotel Lobby & Facade', client: 'Hospitality — Cebu', category: 'Architectural Lighting', description: 'Decorative and functional lighting for hotel lobby, facade, and landscaped areas.', Icon: Hotel }
+  { title: 'Corporate Office LED Retrofit', client: 'Confidential — BGC, Taguig', category: 'Commercial Lighting', description: 'Full LED retrofit of a 15-floor corporate office, reducing energy consumption by 62%', Icon: Building2 },
+  { title: 'Warehouse Lighting Upgrade', client: 'Industrial — Calamba, Laguna', category: 'Industrial Lighting', description: 'High-bay LED installation across a 10,000 sqm logistics warehouse', Icon: Warehouse },
+  { title: 'Retail Store Rollout', client: 'Retail Chain — Nationwide', category: 'Retail Lighting', description: 'Standardized lighting design and supply for 25 retail branches nationwide', Icon: Store },
+  { title: 'Hospital Corridor Lighting', client: 'Healthcare — Quezon City', category: 'Healthcare Lighting', description: 'Energy-efficient, low-glare lighting for patient corridors and common areas', Icon: HeartPulse },
+  { title: 'School Campus Modernization', client: 'Education — Manila', category: 'Institutional Lighting', description: 'Classroom and outdoor lighting upgrade with smart controls', Icon: GraduationCap },
+  { title: 'Hotel Lobby & Facade', client: 'Hospitality — Cebu', category: 'Architectural Lighting', description: 'Decorative and functional lighting for hotel lobby, facade, and landscaped areas', Icon: Hotel }
 ]
 
 export default function ProjectsPage() {
@@ -42,7 +42,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Our portfolio"
         title={<>Projects that <Glow>cut energy</Glow> and light up lives</>}
-        description="A selection of lighting and electrical projects we've delivered for clients across the Philippines."
+        description="A selection of lighting and electrical projects we've delivered for clients across the Philippines"
         compact
       />
 
@@ -96,7 +96,7 @@ export default function ProjectsPage() {
               <h2 id="projects-cta" className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
                 Have a project in <span className="italic text-brand-700">mind</span>?
               </h2>
-              <p className="mt-3 text-zinc-600">From Dialux design to installation, our team can take it from the first idea to switch-on.</p>
+              <p className="mt-3 text-zinc-600">From Dialux design to installation, our team can take it from the first idea to switch-on</p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/quote" className={btnAmber}>Request a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                 <Link href="/contact" className={btnGhostDark}>Contact Us</Link>

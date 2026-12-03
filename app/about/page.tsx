@@ -31,7 +31,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Ecoshift Corporation is a fast-growing provider of innovative, energy-efficient lighting solutions in the Philippines since 2011, with branches in Luzon, Visayas, and Mindanao.',
+    'Ecoshift Corporation is a fast-growing provider of innovative, energy-efficient lighting solutions in the Philippines since 2011, with branches in Luzon, Visayas, and Mindanao',
   alternates: { canonical: `${siteUrl}/about` }
 }
 
@@ -43,21 +43,21 @@ const FOUNDED = 2011
 
 // Story timeline. Only 2011 is a dated fact; add real years/milestones if you have them.
 const milestones: Milestone[] = [
-  { label: String(FOUNDED), title: 'The first lamp', text: 'Ecoshift Corporation starts supplying energy-efficient lighting to Philippine businesses.' },
-  { label: 'Luzon', title: 'Rooted in Metro Manila', text: 'A head office in Mandaluyong and a warehouse in Pasig keep stock close to projects across Luzon.' },
-  { label: 'Visayas', title: 'Reaching the islands', text: 'The Cebu branch in Mandaue brings supply and support to the Visayas.' },
-  { label: 'Mindanao', title: 'Covering the south', text: 'Branches in Davao and a Cagayan de Oro warehouse serve Mindanao.' },
-  { label: 'Today', title: 'From design to switch-on', text: 'Dialux design, project management, and in-house installation, all under one roof.' }
+  { label: String(FOUNDED), title: 'The first lamp', text: 'Ecoshift Corporation starts supplying energy-efficient lighting to Philippine businesses' },
+  { label: 'Luzon', title: 'Rooted in Metro Manila', text: 'A head office in Mandaluyong and a warehouse in Pasig keep stock close to projects across Luzon' },
+  { label: 'Visayas', title: 'Reaching the islands', text: 'The Cebu branch in Mandaue brings supply and support to the Visayas' },
+  { label: 'Mindanao', title: 'Covering the south', text: 'Branches in Davao and a Cagayan de Oro warehouse serve Mindanao' },
+  { label: 'Today', title: 'From design to switch-on', text: 'Dialux design, project management, and in-house installation, all under one roof' }
 ]
 
 // Add real client or project names here (or logos later). Leave empty to hide the name strip.
 const clientNames: string[] = []
 
 const clientTypes: { icon: IconKey; Icon: LucideIcon; title: string; text: string }[] = [
-  { icon: 'landmark', Icon: Landmark, title: 'Government institutions', text: 'Compliant, durable, and cost-efficient lighting for public projects.' },
-  { icon: 'route', Icon: Route, title: 'Large-scale projects', text: 'Roads, campuses, and developments that need dependable supply and installation.' },
-  { icon: 'users', Icon: Users, title: 'Communities', text: 'Safer streets, schools, and health facilities through lighting partnerships.' },
-  { icon: 'building', Icon: Building2, title: 'Multi-branch businesses', text: 'One supplier with branches and warehouses near every site.' }
+  { icon: 'landmark', Icon: Landmark, title: 'Government institutions', text: 'Compliant, durable, and cost-efficient lighting for public projects' },
+  { icon: 'route', Icon: Route, title: 'Large-scale projects', text: 'Roads, campuses, and developments that need dependable supply and installation' },
+  { icon: 'users', Icon: Users, title: 'Communities', text: 'Safer streets, schools, and health facilities through lighting partnerships' },
+  { icon: 'building', Icon: Building2, title: 'Multi-branch businesses', text: 'One supplier with branches and warehouses near every site' }
 ]
 
 // Qualitative only. Add certified figures (IP rating, wind load, coating) once confirmed per product.
@@ -66,7 +66,7 @@ const durability = ['Corrosion-resistant finish', 'Weather-sealed lamp housing',
 const regions: Region[] = [
   {
     name: 'Luzon',
-    blurb: 'Stock moves out of Metro Manila to projects across the island.',
+    blurb: 'Stock moves out of Metro Manila to projects across the island',
     branches: [
       { name: 'Head Office', address: 'J&L Building, EDSA, Mandaluyong City', kind: 'office' },
       { name: 'NCR Warehouse', address: '#4780 Ortigas Avenue Extension, Pasig City', kind: 'warehouse' }
@@ -74,12 +74,12 @@ const regions: Region[] = [
   },
   {
     name: 'Visayas',
-    blurb: 'The Cebu branch keeps the Visayas supplied and supported.',
+    blurb: 'The Cebu branch keeps the Visayas supplied and supported',
     branches: [{ name: 'Cebu Branch', address: 'Unit 7A, Zuellig Avenue Street, Mandaue Reclamation Area, Mandaue City, Cebu', kind: 'branch' }]
   },
   {
     name: 'Mindanao',
-    blurb: 'Davao and Cagayan de Oro cover the south.',
+    blurb: 'Davao and Cagayan de Oro cover the south',
     branches: [
       { name: 'Davao Branch', address: 'Saavedra Bldg., No. 3 Pag-Asa Village, Davao City, Matina Aplaya', kind: 'branch' },
       { name: 'Cagayan de Oro Branch (Warehouse)', address: '#29 Alwana Business Park, Cugman, Cagayan de Oro', kind: 'warehouse' }
@@ -88,10 +88,10 @@ const regions: Region[] = [
 ]
 
 const pillars: { icon: IconKey; Icon: LucideIcon; title: string; text: string }[] = [
-  { icon: 'award', Icon: Award, title: `Industry experts since ${FOUNDED}`, text: 'Years of hands-on experience in lighting and electrical systems for businesses, government, and communities.' },
-  { icon: 'settings', Icon: Settings, title: 'Commitment to product development', text: 'We keep improving what we offer so every product is efficient, durable, and ready for the future.' },
-  { icon: 'headset', Icon: Headset, title: 'Excellent after-sales service', text: 'Our team stays with you after delivery, from technical questions to installation support.' },
-  { icon: 'mapPin', Icon: MapPin, title: 'Nationwide presence', text: 'Branches and warehouses across Luzon, Visayas, and Mindanao keep support close to every project.' }
+  { icon: 'award', Icon: Award, title: `Industry experts since ${FOUNDED}`, text: 'Years of hands-on experience in lighting and electrical systems for businesses, government, and communities' },
+  { icon: 'settings', Icon: Settings, title: 'Commitment to product development', text: 'We keep improving what we offer so every product is efficient, durable, and ready for the future' },
+  { icon: 'headset', Icon: Headset, title: 'Excellent after-sales service', text: 'Our team stays with you after delivery, from technical questions to installation support' },
+  { icon: 'mapPin', Icon: MapPin, title: 'Nationwide presence', text: 'Branches and warehouses across Luzon, Visayas, and Mindanao keep support close to every project' }
 ]
 
 const whatWeDo = [
@@ -107,29 +107,29 @@ const services: { icon: IconKey; Icon: LucideIcon; step: string; title: string; 
     Icon: Monitor,
     step: '01',
     title: 'Dialux Services',
-    text: 'Our Dialux simulations help create and identify lighting designs and specifications, so you can see your desired lighting scheme before anything is installed.'
+    text: 'Our Dialux simulations help create and identify lighting designs and specifications, so you can see your desired lighting scheme before anything is installed'
   },
   {
     icon: 'clipboard',
     Icon: ClipboardCheck,
     step: '02',
     title: 'Project Management',
-    text: 'Our electrical engineers conduct site visits before and after implementation, giving accurate recommendations for proper execution and installation of products.'
+    text: 'Our electrical engineers conduct site visits before and after implementation, giving accurate recommendations for proper execution and installation of products'
   },
   {
     icon: 'wrench',
     Icon: Wrench,
     step: '03',
     title: 'Installation',
-    text: 'An in-house team of technical professionals handles installation services, so the finished result matches the plan.'
+    text: 'An in-house team of technical professionals handles installation services, so the finished result matches the plan'
   }
 ]
 
 const community = [
-  { image: '/banner/peace-and-order.jpg', tag: 'Peace and Order', line: 'Safe streets start with light.' },
-  { image: '/banner/disaster-risk.jpg', tag: 'Disaster and Risk Management', line: 'Light that keeps going when the power doesn’t.' },
-  { image: '/banner/health-nutrition.jpg', tag: 'Health & Nutrition', line: 'Clear light for careful hands.' },
-  { image: '/banner/education.jpg', tag: 'Education', line: 'A brighter room makes a brighter mind.' }
+  { image: '/banner/peace-and-order.jpg', tag: 'Peace and Order', line: 'Safe streets start with light' },
+  { image: '/banner/disaster-risk.jpg', tag: 'Disaster and Risk Management', line: 'Light that keeps going when the power doesn’t' },
+  { image: '/banner/health-nutrition.jpg', tag: 'Health & Nutrition', line: 'Clear light for careful hands' },
+  { image: '/banner/education.jpg', tag: 'Education', line: 'A brighter room makes a brighter mind' }
 ]
 
 const eyebrow = 'text-xs font-bold uppercase tracking-[0.18em] text-brand-700'
@@ -159,15 +159,15 @@ export default function AboutPage() {
       eyebrow: 'About Ecoshift Corporation',
       titleStart: 'The fastest-growing provider of',
       titleAccent: 'innovative lighting',
-      titleEnd: 'solutions.',
-      sub: `Delivering sustainable, energy-efficient, and future-ready systems since ${FOUNDED}.`
+      titleEnd: 'solutions',
+      sub: `Delivering sustainable, energy-efficient, and future-ready systems since ${FOUNDED}`
     },
     stats,
     milestones,
     clientsIntro: {
       eyebrow: 'Who we work with',
       title: 'Trusted on projects big and small',
-      text: 'Ecoshift is a reliable partner for government institutions and large-scale projects, with a proven record of delivering sustainable and cost-efficient lighting.'
+      text: 'Ecoshift is a reliable partner for government institutions and large-scale projects, with a proven record of delivering sustainable and cost-efficient lighting'
     },
     clientTypes: clientTypes.map(({ icon, title, text }) => ({ icon, title, text })),
     clientNames,
@@ -175,24 +175,24 @@ export default function AboutPage() {
     regions,
     whyIntro: { eyebrow: 'Why Ecoshift', title: 'Built on four promises' },
     pillars: pillars.map(({ icon, title, text }) => ({ icon, title, text })),
-    mission: 'To accelerate the shift toward sustainable energy by delivering high-quality, cost-effective lighting and electrical products, backed by exceptional service.',
+    mission: 'To accelerate the shift toward sustainable energy by delivering high-quality, cost-effective lighting and electrical products, backed by exceptional service',
     whatWeDo,
     servicesIntro: {
       eyebrow: 'Beyond the product',
       title: 'From design to switch-on',
-      text: 'Three in-house services take your project from the first idea to the final installation.'
+      text: 'Three in-house services take your project from the first idea to the final installation'
     },
     services: services.map(({ icon, step, title, text }) => ({ icon, step, title, text })),
     communityIntro: {
       eyebrow: 'More than just lighting products',
       title: 'Lighting the way to a brighter future',
-      text: 'Ecoshift Corporation is committed to uplifting Filipino communities through sustainable lighting solutions. Through energy-efficient technologies and community partnerships, we provide innovative systems that enhance safety, accessibility, and long-term progress.'
+      text: 'Ecoshift Corporation is committed to uplifting Filipino communities through sustainable lighting solutions. Through energy-efficient technologies and community partnerships, we provide innovative systems that enhance safety, accessibility, and long-term progress'
     },
     community: community.map(({ image, tag, line }) => ({ image, tag, line })),
     cta: {
       title: 'Let’s build brighter futures',
       accent: 'together',
-      text: 'Ecoshift is committed to being a reliable partner for government institutions and large-scale projects. With a proven track record in delivering sustainable and cost-efficient lighting solutions, we ensure compliance, durability, and long-term value.'
+      text: 'Ecoshift is committed to being a reliable partner for government institutions and large-scale projects. With a proven track record in delivering sustainable and cost-efficient lighting solutions, we ensure compliance, durability, and long-term value'
     }
   }
 
@@ -226,11 +226,9 @@ export default function AboutPage() {
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
             The fastest-growing provider of{' '}
             <span className="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">innovative lighting</span>{' '}
-            solutions.
-          </h1>
+            solutions</h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">
-            Delivering sustainable, energy-efficient, and future-ready systems since {FOUNDED}.
-          </p>
+            Delivering sustainable, energy-efficient, and future-ready systems since {FOUNDED}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/products" className={btnAmber}>
               Browse Products <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -265,8 +263,7 @@ export default function AboutPage() {
           <p className={eyebrow}>Who we work with</p>
           <h2 id="clients-heading" className={h2}>Trusted on projects big and small</h2>
           <p className="mt-3 max-w-2xl text-zinc-600">
-            Ecoshift is a reliable partner for government institutions and large-scale projects, with a proven record of delivering sustainable and cost-efficient lighting.
-          </p>
+            Ecoshift is a reliable partner for government institutions and large-scale projects, with a proven record of delivering sustainable and cost-efficient lighting</p>
         </Reveal>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -331,8 +328,7 @@ export default function AboutPage() {
             <div className="pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-200">Our mission</p>
             <p className="relative mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
-              To accelerate the shift toward sustainable energy by delivering high-quality, cost-effective lighting and electrical products, backed by exceptional service.
-            </p>
+              To accelerate the shift toward sustainable energy by delivering high-quality, cost-effective lighting and electrical products, backed by exceptional service</p>
           </div>
         </Reveal>
 
@@ -358,7 +354,7 @@ export default function AboutPage() {
         <Reveal>
           <p className={eyebrow}>Beyond the product</p>
           <h2 id="services-heading" className={h2}>From design to switch-on</h2>
-          <p className="mt-3 max-w-2xl text-zinc-600">Three in-house services take your project from the first idea to the final installation.</p>
+          <p className="mt-3 max-w-2xl text-zinc-600">Three in-house services take your project from the first idea to the final installation</p>
         </Reveal>
 
         <ol className="relative mt-10 grid gap-5 md:grid-cols-3">
@@ -388,8 +384,7 @@ export default function AboutPage() {
           <p className={eyebrow}>More than just lighting products</p>
           <h2 id="community-heading" className={h2}>Lighting the way to a brighter future</h2>
           <p className="mt-3 max-w-3xl text-zinc-600">
-            Ecoshift Corporation is committed to uplifting Filipino communities through sustainable lighting solutions. Through energy-efficient technologies and community partnerships, we provide innovative systems that enhance safety, accessibility, and long-term progress, illuminating spaces and lives for a brighter, greener future.
-          </p>
+            Ecoshift Corporation is committed to uplifting Filipino communities through sustainable lighting solutions. Through energy-efficient technologies and community partnerships, we provide innovative systems that enhance safety, accessibility, and long-term progress, illuminating spaces and lives for a brighter, greener future</p>
         </Reveal>
 
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -427,8 +422,7 @@ export default function AboutPage() {
                 Let&rsquo;s build brighter futures <span className="italic text-emerald-200">together</span>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-brand-50 sm:text-lg">
-                Ecoshift is committed to being a reliable partner for government institutions and large-scale projects. With a proven track record in delivering sustainable and cost-efficient lighting solutions, we ensure compliance, durability, and long-term value.
-              </p>
+                Ecoshift is committed to being a reliable partner for government institutions and large-scale projects. With a proven track record in delivering sustainable and cost-efficient lighting solutions, we ensure compliance, durability, and long-term value</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/contact" className={btnAmber}>
                   Work With Us <ArrowRight className="h-4 w-4" aria-hidden="true" />
