@@ -44,7 +44,7 @@ export default function Footer() {
 
           {/* Tagline */}
           <p className="mt-4 border-l-2 border-brand-600 pl-3 text-sm font-semibold text-ink leading-snug">
-            Together, let&rsquo;s choose the brighter choice
+            Together let&rsquo;s choose the brighter choice
             <span className="block font-normal text-zinc-500">for every Filipino, one community at a time</span>
           </p>
 

@@ -45,7 +45,7 @@ const SLIDES: Slide[] = [
     category: 'Health & Nutrition',
     headline: 'Clear light for careful hands',
     description: 'Bright, flicker-free light in the right color for clinics, health centers, and hospitals',
-    cta: 'Shop clinic lighting',
+    cta: 'Shop healthcare lighting',
     href: '/products',
     image: '/banner/health-nutrition.jpg',
     lx: '38%',
@@ -141,7 +141,7 @@ export default function HeroBanner() {
       })}
 
       <p className="tag">
-        Together, let’s choose the brighter choice for every Filipino,
+        Together let’s choose the brighter choice for every Filipino,
         <em>one community at a time</em>
       </p>
 

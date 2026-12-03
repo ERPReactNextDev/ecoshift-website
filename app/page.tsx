@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 }
 
 const perks = [
-  { Icon: ClipboardList, title: 'Quote in minutes', text: 'Build a request and we send pricing' },
+  { Icon: ClipboardList, title: 'Quote in 30 minutes', text: 'Build a request and we send pricing' },
   { Icon: MapPin, title: 'Nationwide branches', text: 'Luzon, Visayas, and Mindanao' },
   { Icon: Wrench, title: 'Installation support', text: 'In-house technical team' },
   { Icon: Headset, title: 'After-sales service', text: 'We stay with you after delivery' }
@@ -109,7 +109,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className={eyebrow}>Browse</p>
-                <h2 id="category-heading" className={h2}>Shop by category</h2>
+                <h2 id="category-heading" className={h2}>Shop by Product Category</h2>
               </div>
               <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
                 All products <ArrowRight className="h-4 w-4" aria-hidden="true" />
