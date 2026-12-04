@@ -16,6 +16,9 @@ const COMPANY = [
   { label: 'Privacy',      href: '/privacy' },
 ]
 
+// Plain text column heading (no decorative line).
+const headingClass = 'mb-4 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500'
+
 export default function Footer() {
   const year = new Date().getFullYear()
 
@@ -40,7 +43,8 @@ export default function Footer() {
 
           <p className="max-w-xs text-sm leading-relaxed text-zinc-600">
             Energy-efficient lighting and electrical solutions for
-            businesses and communities across the Philippines</p>
+            businesses and communities across the Philippines
+          </p>
 
           {/* Tagline */}
           <p className="mt-4 border-l-2 border-brand-600 pl-3 text-sm font-semibold text-ink leading-snug">
@@ -81,7 +85,7 @@ export default function Footer() {
 
         {/* Explore links */}
         <div className="col-span-1 md:col-span-2 md:col-start-6">
-        <p className="overline mb-4 text-zinc-500">Explore</p>
+          <p className={headingClass}>Explore</p>
           <ul className="space-y-2.5 text-sm">
             {EXPLORE.map(l => (
               <li key={l.href}>
@@ -93,7 +97,7 @@ export default function Footer() {
 
         {/* Company links */}
         <div className="col-span-1 md:col-span-2">
-          <p className="overline mb-4 text-zinc-500">Company</p>
+          <p className={headingClass}>Company</p>
           <ul className="space-y-2.5 text-sm">
             {COMPANY.map(l => (
               <li key={l.href}>
@@ -105,7 +109,7 @@ export default function Footer() {
 
         {/* Contact + CTA */}
         <div className="col-span-2 md:col-span-3">
-          <p className="overline mb-4 text-zinc-500">Get in touch</p>
+          <p className={headingClass}>Get in touch</p>
           <div className="space-y-2 text-sm">
             <a href="mailto:info@ecoshiftcorp.com" className="block text-zinc-600 transition-colors hover:text-brand-700">
               info@ecoshiftcorp.com
@@ -118,7 +122,8 @@ export default function Footer() {
           {/* CTA block */}
           <div className="mt-6 border-t border-rule pt-6">
             <p className="mb-3 text-xs leading-relaxed text-zinc-500">
-              Need a quote for your next project? We'll respond within one business day</p>
+              Need a quote for your next project? We&rsquo;ll respond within one business day
+            </p>
             <Link href="/quote" className="btn w-full justify-center">
               Request a Quote
             </Link>
@@ -131,7 +136,7 @@ export default function Footer() {
         <div className="container flex flex-col gap-1.5 py-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {year} Ecoshift Corporation. All rights reserved</p>
           <div className="flex items-center gap-4">
-            <Link href="/privacy" className="transition-colors hover:text-zinc-400">Privacy Policy</Link>
+            <Link href="/privacy" className="transition-colors hover:text-zinc-600">Privacy Policy</Link>
             <span aria-hidden="true">·</span>
             <span>Made in the Philippines</span>
           </div>

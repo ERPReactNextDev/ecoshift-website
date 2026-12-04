@@ -11,7 +11,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 
 export const metadata: Metadata = {
   title: 'Products',
-  description: 'Browse the full range of Ecoshift energy-efficient LED and solar lighting products. Filter by product family or search by name, then request a quote',
+  description: 'Browse the full range of Ecoshift energy-efficient LED and solar lighting products. Filter by product category or search by name, then request a quote',
   alternates: { canonical: `${siteUrl}/products` },
   openGraph: { title: 'Products | Ecoshift Corporation', url: `${siteUrl}/products` }
 }
@@ -49,7 +49,7 @@ export default async function ProductsPage({ searchParams }: Props) {
     perPage: PER_PAGE
   })
 
-  const productFamilies = extractProductFamilies(everything)
+  const productCategories = extractProductFamilies(everything)
   const totalPages = Math.ceil(total / PER_PAGE)
 
   const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Products' }]
@@ -69,10 +69,10 @@ export default async function ProductsPage({ searchParams }: Props) {
   const pageBtn =
     'inline-flex h-11 min-w-11 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
 
-  const categoryItems = [{ label: 'All products', value: '' }, ...productFamilies.map(c => ({ label: c, value: c }))]
-  const familyItems = categoryItems.slice(1)
+  const categoryItems = [{ label: 'All products', value: '' }, ...productCategories.map(c => ({ label: c, value: c }))]
+  const categoryFilterItems = categoryItems.slice(1)
 
-  function renderFamilyItem(c: (typeof categoryItems)[number]) {
+  function renderCategoryItem(c: (typeof categoryItems)[number]) {
     const active = category === c.value
     return (
       <li key={c.label}>
@@ -91,9 +91,9 @@ export default async function ProductsPage({ searchParams }: Props) {
     )
   }
 
-  // Shared product-family list (used by the mobile drawer and desktop sidebar)
-  const categoryList = <ul className="flex flex-col gap-0.5">{categoryItems.map(renderFamilyItem)}</ul>
-  const familyList = <ul className="flex flex-col gap-0.5">{familyItems.map(renderFamilyItem)}</ul>
+  // Shared product-category list (used by the mobile drawer and desktop sidebar)
+  const categoryList = <ul className="flex flex-col gap-0.5">{categoryItems.map(renderCategoryItem)}</ul>
+  const categoryFilterList = <ul className="flex flex-col gap-0.5">{categoryFilterItems.map(renderCategoryItem)}</ul>
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -134,12 +134,12 @@ export default async function ProductsPage({ searchParams }: Props) {
       </section>
 
       {/* Mobile / tablet: collapsible filter. Hidden on desktop (sidebar is used instead). */}
-      {productFamilies.length > 0 && (
+      {productCategories.length > 0 && (
         <details className="group mt-4 rounded-2xl border border-zinc-200 bg-white lg:hidden">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-zinc-800 [&::-webkit-details-marker]:hidden">
             <span className="flex min-w-0 items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
-              <span>Product Family</span>
+              <span>Product Category</span>
               {category && (
                 <span className="truncate rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium capitalize text-brand-800">
                   {category.toLowerCase()}
@@ -260,17 +260,17 @@ export default async function ProductsPage({ searchParams }: Props) {
         </div>
 
         {/* Desktop: filter sidebar on the RIGHT. Scrolls on its own, so any number of categories stays tidy. */}
-        {productFamilies.length > 0 && (
+        {productCategories.length > 0 && (
           <aside className="hidden lg:block" aria-label="Product filters">
             <nav
-              aria-label="Product families"
+              aria-label="Product categories"
               className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-3"
             >
               <div className="sticky -top-3 z-20 -mx-3 -mt-3 border-b border-zinc-100 bg-white px-3 pb-2 pt-3">
-                <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Product Family</p>
-                <ul className="flex flex-col gap-0.5">{renderFamilyItem(categoryItems[0])}</ul>
+                <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Product Category</p>
+                <ul className="flex flex-col gap-0.5">{renderCategoryItem(categoryItems[0])}</ul>
               </div>
-              {familyList}
+              {categoryFilterList}
             </nav>
           </aside>
         )}

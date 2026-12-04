@@ -16,7 +16,7 @@ import {
   Wrench,
   Zap
 } from 'lucide-react'
-import { getFeaturedProducts, getProducts, extractProductFamilies } from '@/lib/products'
+import { getFeaturedProducts, getAllProducts, extractProductFamilies } from '@/lib/products'
 import { getBlogPosts } from '@/lib/blog-data'
 import ProductCard from '@/components/ProductCard'
 import HomeCategoryTabs from '@/components/HomeCategoryTabs'
@@ -73,12 +73,12 @@ function formatDate(iso: string | null) {
 }
 
 export default async function HomePage() {
-  const [featuredProducts, allResult, blogPosts] = await Promise.all([
+  const [featuredProducts, allProducts, blogPosts] = await Promise.all([
     getFeaturedProducts(8),
-    getProducts({ perPage: 200 }),
+    getAllProducts(),
     getBlogPosts()
   ])
-  const categories = extractProductFamilies(allResult.products)
+  const categories = extractProductFamilies(allProducts)
   const latestPosts = blogPosts.slice(0, 3)
 
   return (

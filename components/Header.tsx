@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
-import { ArrowRight, Menu, ShoppingCart, X } from 'lucide-react'
+import { usePathname, useRouter } from 'next/navigation'
+import { ArrowRight, ChevronDown, Menu, ShoppingCart, X } from 'lucide-react'
 import { useQuote } from '@/lib/quote-context'
 
 const NAV = [
@@ -20,11 +20,66 @@ function active(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/')
 }
 
+function isCategoryResponse(value: unknown): value is { categories: string[] } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'categories' in value &&
+    Array.isArray(value.categories) &&
+    value.categories.every(category => typeof category === 'string')
+  )
+}
+
 export default function Header() {
   const { count } = useQuote()
   const pathname  = usePathname()
+  const router = useRouter()
   const [open, setOpen]       = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [productsMenuOpen, setProductsMenuOpen] = useState(false)
+  const [productCategories, setProductCategories] = useState<string[] | null>(null)
+  const [categoriesLoading, setCategoriesLoading] = useState(false)
+  const [categoriesError, setCategoriesError] = useState('')
+  const [categorySearch, setCategorySearch] = useState('')
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0)
+  const categoriesRequest = useRef<Promise<void> | null>(null)
+  const filteredCategories = (productCategories ?? []).filter(category =>
+    category.toLowerCase().includes(categorySearch.trim().toLowerCase())
+  )
+
+  function closeProductsMenu() {
+    setProductsMenuOpen(false)
+    setCategorySearch('')
+    setActiveCategoryIndex(0)
+  }
+
+  function selectProductCategory(category: string) {
+    closeProductsMenu()
+    router.push(`/products?category=${encodeURIComponent(category)}`)
+  }
+
+  function openProductsMenu() {
+    setProductsMenuOpen(true)
+    if (productCategories !== null || categoriesRequest.current) return
+
+    setCategoriesError('')
+    setCategoriesLoading(true)
+    categoriesRequest.current = fetch('/api/product-categories')
+      .then(async response => {
+        if (!response.ok) throw new Error(`Product category request failed: ${response.status}`)
+        const payload: unknown = await response.json()
+        if (!isCategoryResponse(payload)) throw new Error('Invalid product category response')
+        setProductCategories(payload.categories)
+      })
+      .catch(error => {
+        console.error('[header] Could not load product categories:', error)
+        setCategoriesError('Product categories could not be loaded.')
+      })
+      .finally(() => {
+        categoriesRequest.current = null
+        setCategoriesLoading(false)
+      })
+  }
 
   // Transparent → white on scroll
   useEffect(() => {
@@ -35,7 +90,10 @@ export default function Header() {
   }, [])
 
   // Close mobile menu on route change
-  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    setOpen(false)
+    closeProductsMenu()
+  }, [pathname])
 
   // Lock scroll while mobile menu is open
   useEffect(() => {
@@ -90,14 +148,148 @@ export default function Header() {
           <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-px lg:flex">
             {NAV.map(({ href, label }) => {
               const on = active(pathname, href)
+              const linkClass = `relative px-4 py-2 text-sm font-semibold transition-colors ${
+                on ? navTextActive : navTextBase
+              }`
+
+              if (label === 'Products') {
+                return (
+                  <div
+                    key={href}
+                    className="relative"
+                    onMouseEnter={openProductsMenu}
+                    onMouseLeave={closeProductsMenu}
+                    onFocus={openProductsMenu}
+                    onBlur={event => {
+                      const nextTarget = event.relatedTarget
+                      if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+                        closeProductsMenu()
+                      }
+                    }}
+                    onKeyDown={event => {
+                      if (event.key === 'Escape') closeProductsMenu()
+                    }}
+                  >
+                    <Link
+                      href={href}
+                      aria-current={on ? 'page' : undefined}
+                      aria-expanded={productsMenuOpen}
+                      aria-controls="products-category-menu"
+                      className={linkClass}
+                    >
+                      {label}
+                      <ChevronDown className="ml-1 inline h-3.5 w-3.5" aria-hidden="true" />
+                      {on && (
+                        <span
+                          className="absolute inset-x-4 -bottom-px h-[2px] bg-brand-600"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </Link>
+                    {productsMenuOpen && (
+                      <div
+                        id="products-category-menu"
+                        className="absolute left-1/2 top-full z-50 w-[min(90vw,20rem)] -translate-x-1/2 pt-2"
+                      >
+                        <div className="rounded-2xl border border-zinc-200 bg-white p-3 shadow-xl shadow-zinc-900/10">
+                          <label htmlFor="product-category-combobox" className="sr-only">
+                            Search product categories
+                          </label>
+                          <input
+                            id="product-category-combobox"
+                            type="search"
+                            role="combobox"
+                            aria-autocomplete="list"
+                            aria-expanded="true"
+                            aria-controls="product-category-options"
+                            aria-activedescendant={
+                              filteredCategories.length > 0
+                                ? `product-category-option-${activeCategoryIndex}`
+                                : undefined
+                            }
+                            autoComplete="off"
+                            value={categorySearch}
+                            onChange={event => {
+                              setCategorySearch(event.target.value)
+                              setActiveCategoryIndex(0)
+                            }}
+                            onKeyDown={event => {
+                              if (event.key === 'ArrowDown' && filteredCategories.length > 0) {
+                                event.preventDefault()
+                                setActiveCategoryIndex(index => Math.min(index + 1, filteredCategories.length - 1))
+                              } else if (event.key === 'ArrowUp' && filteredCategories.length > 0) {
+                                event.preventDefault()
+                                setActiveCategoryIndex(index => Math.max(index - 1, 0))
+                              } else if (event.key === 'Enter' && filteredCategories[activeCategoryIndex]) {
+                                event.preventDefault()
+                                selectProductCategory(filteredCategories[activeCategoryIndex])
+                              } else if (event.key === 'Escape') {
+                                closeProductsMenu()
+                              }
+                            }}
+                            placeholder="Search product category..."
+                            className="h-10 w-full rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                          />
+                          {categoriesLoading ? (
+                            <p className="py-3 text-sm text-zinc-500" role="status">Loading categories…</p>
+                          ) : categoriesError ? (
+                            <div className="flex items-center justify-between gap-4 py-3">
+                              <p className="text-sm text-red-700" role="alert">{categoriesError}</p>
+                              <button
+                                type="button"
+                                onClick={openProductsMenu}
+                                className="shrink-0 text-sm font-semibold text-brand-700 hover:underline"
+                              >
+                                Try again
+                              </button>
+                            </div>
+                          ) : productCategories?.length ? (
+                            <div
+                              id="product-category-options"
+                              role="listbox"
+                              className="mt-2 max-h-[min(60vh,28rem)] overflow-y-auto"
+                              aria-label="Product categories"
+                            >
+                              {filteredCategories.map((category, index) => (
+                                <button
+                                  key={category}
+                                  id={`product-category-option-${index}`}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={index === activeCategoryIndex}
+                                  tabIndex={-1}
+                                  onMouseDown={event => event.preventDefault()}
+                                  onMouseEnter={() => setActiveCategoryIndex(index)}
+                                  onClick={() => selectProductCategory(category)}
+                                  className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm capitalize text-zinc-700 transition-colors hover:bg-brand-50 hover:text-brand-800 ${
+                                    index === activeCategoryIndex ? 'bg-brand-50 text-brand-800' : ''
+                                  }`}
+                                >
+                                  {category.toLowerCase()}
+                                </button>
+                              ))}
+                              {filteredCategories.length === 0 && (
+                                <p className="px-3 py-3 text-sm text-zinc-500" role="status">
+                                  No matching product categories.
+                                </p>
+                              )}
+                            </div>
+                          ) : (
+                            <p className="py-3 text-sm text-zinc-500">No product categories are available.</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+
               return (
                 <Link
                   key={href}
                   href={href}
                   aria-current={on ? 'page' : undefined}
-                  className={`relative px-4 py-2 text-sm font-semibold transition-colors ${
-                    on ? navTextActive : navTextBase
-                  }`}
+                  className={linkClass}
                 >
                   {label}
                   {on && (
