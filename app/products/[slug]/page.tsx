@@ -23,8 +23,6 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import AddToQuoteButton from '@/components/AddToQuoteButton'
 import ProductGallery from '@/components/ProductGallery'
 
-export const dynamic = 'force-dynamic'
-
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 
 interface Props {

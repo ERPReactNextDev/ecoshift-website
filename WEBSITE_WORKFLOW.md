@@ -71,8 +71,7 @@ Middleware redirects configured legacy paths and checks that users entering `/ad
 ## SEO and navigation
 
 - Shared metadata, canonical base URL, Open Graph defaults, Organization JSON-LD, and optional GA4 / Search Console verification are configured in `app/layout.tsx`.
-- JARIS-backed home, product, and blog routes plus `app/sitemap.ts` render at request time, avoiding CMS calls during the production build.
-- `app/sitemap.ts` generates public route, product, and blog URLs at request time.
+- `app/sitemap.ts` generates public route, product, and blog URLs and revalidates hourly.
 - Legacy redirects are configured in `lib/redirects.ts` and applied by `middleware.ts`.
 - Shared header and footer connect the public routes; product-family links, product recommendations, and blog links provide additional internal navigation.
 
@@ -82,7 +81,6 @@ Copy `.env.example` to `.env.local` and provide the environment values required 
 
 - `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_NAME` — public site metadata and URL generation.
 - `JARIES_API_URL` and `ECOSHIFT_JARIES_API_KEY` — server-only JARIS API connection. The key must be active on the JARIS instance selected by the URL.
-- Set `ECOSHIFT_JARIES_API_KEY` in the deployment runtime environment; request-time catalog and blog pages require it to load CMS data.
 - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` — browser/server Supabase Auth configuration.
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only Supabase writes and staff data access; never expose it with a `NEXT_PUBLIC_` prefix.
 - `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_GSC_VERIFICATION` — optional analytics and Search Console verification.

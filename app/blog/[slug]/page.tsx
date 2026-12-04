@@ -7,8 +7,6 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import { getBlogPosts } from '@/lib/blog-data'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 
-export const dynamic = 'force-dynamic'
-
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 
 interface Props { params: Promise<{ slug: string }> }
