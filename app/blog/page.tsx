@@ -9,6 +9,8 @@ import { getBlogPosts } from '@/lib/blog-data'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 const POSTS_PER_PAGE = 3
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'Insights and guides on energy-efficient lighting, LED retrofits, smart lighting controls, and best practices',

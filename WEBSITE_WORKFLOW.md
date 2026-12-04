@@ -49,7 +49,7 @@ The rate-limit RPC is configured for up to five requests per IP and action in a 
 1. Editors create and manage posts in JARIS CMS.
 2. The public JARIS API returns Ecoshift-targeted posts with `Published` or `Scheduled` status, subject to API-key permissions and website scope.
 3. The storefront server maps API records to blog pages and caches successful results for 30 seconds. Duplicate slugs are made unique in storefront routes.
-4. Visitors can browse `/blog`, where the featured latest post stays visible while the three-card article grid paginates independently. The `<` and `>` controls update the `page` query parameter and slide the article grid in the corresponding direction. Visitors can open `/blog/[slug]` or follow the latest-post links on the homepage.
+4. The blog listing renders at request time so JARIS data is not fetched during static prerendering. Visitors can browse `/blog`, where the featured latest post stays visible while the three-card article grid paginates independently. The `<` and `>` controls update the `page` query parameter and slide the article grid in the corresponding direction. Visitors can open `/blog/[slug]` or follow the latest-post links on the homepage.
 
 ## Main website routes
 
@@ -80,7 +80,7 @@ Middleware redirects configured legacy paths and checks that users entering `/ad
 Copy `.env.example` to `.env.local` and provide the environment values required for the integrations:
 
 - `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_NAME` — public site metadata and URL generation.
-- `JARIES_API_URL` and `ECOSHIFT_JARIES_API_KEY` — server-only JARIS API connection. The key must be active on the JARIS instance selected by the URL.
+- `JARIES_API_URL` and `ECOSHIFT_JARIES_API_KEY` — server-only JARIS API connection. The key must be active on the JARIS instance selected by the URL and configured in every Vercel environment that serves the site.
 - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` — browser/server Supabase Auth configuration.
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only Supabase writes and staff data access; never expose it with a `NEXT_PUBLIC_` prefix.
 - `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_GSC_VERIFICATION` — optional analytics and Search Console verification.
