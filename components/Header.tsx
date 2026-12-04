@@ -8,12 +8,12 @@ import { ArrowRight, ChevronDown, Menu, ShoppingCart, X } from 'lucide-react'
 import { useQuote } from '@/lib/quote-context'
 
 const NAV = [
-  { href: '/products',  label: 'Products' },
   { href: '/about',     label: 'About' },
-  { href: '/projects',  label: 'Projects' },
   { href: '/blog',      label: 'Blog' },
   { href: '/branches',  label: 'Branches' },
   { href: '/contact',   label: 'Contact' },
+  { href: '/products',  label: 'Products' },
+  { href: '/projects',  label: 'Projects' },
 ]
 
 function active(pathname: string, href: string) {
