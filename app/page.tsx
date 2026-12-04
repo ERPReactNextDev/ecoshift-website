@@ -25,6 +25,8 @@ import ClientsSection from '@/components/ClientSection'
 import Reveal from '@/components/Reveal'
 import { eyebrow, h2, btnAmber, btnGhostDark, panelGreen, panelEyebrow, panelH2, panelCard } from '@/lib/ui'
 
+export const dynamic = 'force-dynamic'
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 
 export const metadata: Metadata = {

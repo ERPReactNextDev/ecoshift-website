@@ -7,6 +7,8 @@ import Reveal from '@/components/Reveal'
 import BlogPageTransition from '@/components/BlogPageTransition'
 import { getBlogPosts } from '@/lib/blog-data'
 
+export const dynamic = 'force-dynamic'
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 const POSTS_PER_PAGE = 3
 export const metadata: Metadata = {
