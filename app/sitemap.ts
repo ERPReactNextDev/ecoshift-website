@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getProducts } from '@/lib/products'
-import { blogPosts } from '@/lib/blog-data'
+import { getBlogPosts } from '@/lib/blog-data'
 
 export const revalidate = 3600
 
@@ -23,6 +23,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (e) {
     console.error('[sitemap] products error:', e)
   }
-  blogPosts.forEach(p => entries.push({ url: `${siteUrl}/blog/${p.slug}`, lastModified: new Date(p.publishedAt), changeFrequency: 'monthly', priority: 0.6 }))
+  try {
+    const blogPosts = await getBlogPosts()
+    blogPosts.forEach(post => entries.push({
+      url: `${siteUrl}/blog/${post.slug}`,
+      lastModified: post.publishedAt ? new Date(post.publishedAt) : undefined,
+      changeFrequency: 'monthly',
+      priority: 0.6
+    }))
+  } catch (error) {
+    console.error('[sitemap] blogs error:', error)
+  }
   return entries
 }

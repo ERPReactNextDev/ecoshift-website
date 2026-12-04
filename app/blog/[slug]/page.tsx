@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, CalendarDays, Leaf, UserRound } from 'lucide-react'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import { blogPosts } from '@/lib/blog-data'
+import { getBlogPosts } from '@/lib/blog-data'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
@@ -12,22 +13,31 @@ interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  const blogPosts = await getBlogPosts()
   const post = blogPosts.find(p => p.slug === slug)
   if (!post) return {}
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: post.seo.title,
+    description: post.seo.description || post.excerpt,
     alternates: { canonical: `${siteUrl}/blog/${slug}` },
-    openGraph: { title: post.title, description: post.excerpt, url: `${siteUrl}/blog/${slug}`, type: 'article', images: post.ogImage ? [{ url: post.ogImage }] : undefined }
+    openGraph: {
+      title: post.seo.title,
+      description: post.seo.description || post.excerpt,
+      url: `${siteUrl}/blog/${slug}`,
+      type: 'article',
+      images: post.coverImage ? [{ url: post.coverImage }] : undefined
+    }
   }
 }
 
-function formatDate(iso: string) {
+function formatDate(iso: string | null) {
+  if (!iso) return 'Recently published'
   return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
+  const blogPosts = await getBlogPosts()
   const post = blogPosts.find(p => p.slug === slug)
   if (!post) notFound()
 
@@ -39,7 +49,8 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.excerpt,
     author: { '@type': 'Organization', name: post.author },
-    datePublished: post.publishedAt,
+    datePublished: post.publishedAt || undefined,
+    image: post.coverImage || undefined,
     url: `${siteUrl}/blog/${slug}`
   }
 
@@ -69,10 +80,31 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Body */}
       <div className="mx-auto mt-10 max-w-3xl">
-        <article
-          className="prose prose-lg prose-zinc max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-a:text-brand-700 prose-a:underline-offset-4 prose-blockquote:border-brand-500 prose-img:rounded-3xl prose-li:marker:text-brand-600"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
+        {post.coverImage && (
+          <div className="relative mb-8 aspect-[16/9] overflow-hidden rounded-3xl">
+            <Image src={post.coverImage} alt={post.title} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+          </div>
+        )}
+        <article className="prose prose-lg prose-zinc max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-a:text-brand-700 prose-a:underline-offset-4 prose-blockquote:border-brand-500 prose-img:rounded-3xl prose-li:marker:text-brand-600">
+          {post.sections.map(section => (
+            <section key={section.id}>
+              {section.title && <h2>{section.title}</h2>}
+              {section.description && (
+                <p className="whitespace-pre-line">{section.description}</p>
+              )}
+              {section.imageUrl && (
+                <Image
+                  src={section.imageUrl}
+                  alt={section.title || post.title}
+                  width={1200}
+                  height={800}
+                  sizes="(min-width: 768px) 768px, 100vw"
+                  className="h-auto w-full rounded-3xl"
+                />
+              )}
+            </section>
+          ))}
+        </article>
 
         <div className="mt-10 border-t border-zinc-200 pt-6">
           <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
@@ -88,7 +120,7 @@ export default async function BlogPostPage({ params }: Props) {
           <h2 id="related-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">Related articles</h2>
           <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {related.map(rp => (
-              <li key={rp.slug}>
+              <li key={rp.id}>
                 <Link
                   href={`/blog/${rp.slug}`}
                   className="group flex h-full flex-col rounded-3xl border border-zinc-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10"

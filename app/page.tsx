@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -15,8 +16,8 @@ import {
   Wrench,
   Zap
 } from 'lucide-react'
-import { getFeaturedProducts, getProducts, extractCategories } from '@/lib/products'
-import { blogPosts } from '@/lib/blog-data'
+import { getFeaturedProducts, getProducts, extractProductFamilies } from '@/lib/products'
+import { getBlogPosts } from '@/lib/blog-data'
 import ProductCard from '@/components/ProductCard'
 import HomeCategoryTabs from '@/components/HomeCategoryTabs'
 import HeroBanner from '@/components/HeroBanner'
@@ -66,19 +67,19 @@ const impact = [
   { Icon: ShieldCheck, title: 'Backed by service', text: 'Design, project management, and installation by our in-house team' }
 ]
 
-function formatDate(iso: string) {
+function formatDate(iso: string | null) {
+  if (!iso) return 'Recently published'
   return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
 }
 
 export default async function HomePage() {
-  const [featuredProducts, allResult] = await Promise.all([
+  const [featuredProducts, allResult, blogPosts] = await Promise.all([
     getFeaturedProducts(8),
-    getProducts({ perPage: 200 })
+    getProducts({ perPage: 200 }),
+    getBlogPosts()
   ])
-  const categories = extractCategories(allResult.products)
-  const latestPosts = [...blogPosts]
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .slice(0, 3)
+  const categories = extractProductFamilies(allResult.products)
+  const latestPosts = blogPosts.slice(0, 3)
 
   return (
     <>
@@ -255,13 +256,25 @@ export default async function HomePage() {
           </Reveal>
           <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {latestPosts.map((post, i) => (
-              <li key={post.slug}>
+              <li key={post.id}>
                 <Reveal delay={i * 80} className="h-full">
                   <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10">
                     <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br from-brand-100 via-brand-50 to-emerald-100">
-                      <div className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-white/60 blur-2xl" aria-hidden="true" />
-                      <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(#16a34a_1px,transparent_1px)] [background-size:18px_18px]" aria-hidden="true" />
-                      <Leaf className="relative h-12 w-12 text-brand-600 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" aria-hidden="true" />
+                      {post.coverImage ? (
+                        <Image
+                          src={post.coverImage}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 33vw, 100vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <>
+                          <div className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-white/60 blur-2xl" aria-hidden="true" />
+                          <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(#16a34a_1px,transparent_1px)] [background-size:18px_18px]" aria-hidden="true" />
+                          <Leaf className="relative h-12 w-12 text-brand-600 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" aria-hidden="true" />
+                        </>
+                      )}
                     </div>
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <p className="flex items-center gap-1.5 text-xs font-medium text-zinc-500">

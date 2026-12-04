@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight, ChevronDown, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
-import { getProducts, extractCategories, extractBrands } from '@/lib/products'
-import { STORE_BRAND, resolveStoreBrand } from '@/lib/store'
+import { getAllProducts, getProducts, extractProductFamilies } from '@/lib/products'
+import { STORE_BRAND } from '@/lib/store'
 import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
@@ -11,7 +11,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 
 export const metadata: Metadata = {
   title: 'Products',
-  description: 'Browse the full range of Ecoshift energy-efficient LED and solar lighting products. Filter by category or search by name, then request a quote',
+  description: 'Browse the full range of Ecoshift energy-efficient LED and solar lighting products. Filter by product family or search by name, then request a quote',
   alternates: { canonical: `${siteUrl}/products` },
   openGraph: { title: 'Products | Ecoshift Corporation', url: `${siteUrl}/products` }
 }
@@ -19,7 +19,6 @@ export const metadata: Metadata = {
 const PER_PAGE = 24
 
 interface Props {
-  // `brand` is intentionally not read: the catalog is always locked to Ecoshift.
   searchParams: Promise<{ category?: string; search?: string; page?: string }>
 }
 
@@ -41,18 +40,16 @@ export default async function ProductsPage({ searchParams }: Props) {
   const search = params.search ?? ''
   const page = Math.max(1, parseInt(params.page ?? '1', 10) || 1)
 
-  // 1) Look up the exact brand string stored in the data (handles "ECOSHIFT", "Eco Shift", ...)
-  const everything = await getProducts({ perPage: 9999 })
-  const ecoBrand = resolveStoreBrand(extractBrands(everything.products))
+  const everything = await getAllProducts()
 
-  // 2) Locked to Ecoshift. If no Ecoshift brand exists in the data, don't filter (never show an empty catalog).
-  const [{ products, total }, brandResult] = await Promise.all([
-    getProducts({ productFamily: category || undefined, brand: ecoBrand, search: search || undefined, page, perPage: PER_PAGE }),
-    ecoBrand ? getProducts({ brand: ecoBrand, perPage: 9999 }) : Promise.resolve(everything)
-  ])
+  const { products, total } = await getProducts({
+    productFamily: category || undefined,
+    search: search || undefined,
+    page,
+    perPage: PER_PAGE
+  })
 
-  // Categories come only from Ecoshift products, so empty categories never show up
-  const categories = extractCategories(brandResult.products)
+  const productFamilies = extractProductFamilies(everything)
   const totalPages = Math.ceil(total / PER_PAGE)
 
   const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Products' }]
@@ -72,31 +69,31 @@ export default async function ProductsPage({ searchParams }: Props) {
   const pageBtn =
     'inline-flex h-11 min-w-11 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
 
-  const categoryItems = [{ label: 'All products', value: '' }, ...categories.map(c => ({ label: c, value: c }))]
+  const categoryItems = [{ label: 'All products', value: '' }, ...productFamilies.map(c => ({ label: c, value: c }))]
+  const familyItems = categoryItems.slice(1)
 
-  // Shared category list (used by the mobile drawer and the desktop sidebar)
-  const categoryList = (
-    <ul className="flex flex-col gap-0.5">
-      {categoryItems.map(c => {
-        const active = category === c.value
-        return (
-          <li key={c.label}>
-            <Link
-              href={buildUrl({ category: c.value, page: null })}
-              aria-current={active ? 'true' : undefined}
-              className={`flex min-h-10 items-center rounded-lg px-3 text-sm capitalize transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
-                active
-                  ? 'bg-brand-600 font-semibold text-white'
-                  : 'text-zinc-700 hover:bg-brand-50 hover:text-brand-800'
-              }`}
-            >
-              <span className="truncate">{c.label.toLowerCase()}</span>
-            </Link>
-          </li>
-        )
-      })}
-    </ul>
-  )
+  function renderFamilyItem(c: (typeof categoryItems)[number]) {
+    const active = category === c.value
+    return (
+      <li key={c.label}>
+        <Link
+          href={buildUrl({ category: c.value, page: null })}
+          aria-current={active ? 'true' : undefined}
+          className={`flex min-h-10 items-center rounded-lg px-3 text-sm capitalize transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+            active
+              ? 'bg-brand-600 font-semibold text-white'
+              : 'text-zinc-700 hover:bg-brand-50 hover:text-brand-800'
+          }`}
+        >
+          <span className="truncate">{c.label.toLowerCase()}</span>
+        </Link>
+      </li>
+    )
+  }
+
+  // Shared product-family list (used by the mobile drawer and desktop sidebar)
+  const categoryList = <ul className="flex flex-col gap-0.5">{categoryItems.map(renderFamilyItem)}</ul>
+  const familyList = <ul className="flex flex-col gap-0.5">{familyItems.map(renderFamilyItem)}</ul>
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -137,12 +134,12 @@ export default async function ProductsPage({ searchParams }: Props) {
       </section>
 
       {/* Mobile / tablet: collapsible filter. Hidden on desktop (sidebar is used instead). */}
-      {categories.length > 0 && (
+      {productFamilies.length > 0 && (
         <details className="group mt-4 rounded-2xl border border-zinc-200 bg-white lg:hidden">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-zinc-800 [&::-webkit-details-marker]:hidden">
             <span className="flex min-w-0 items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
-              <span>Categories</span>
+              <span>Product Family</span>
               {category && (
                 <span className="truncate rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium capitalize text-brand-800">
                   {category.toLowerCase()}
@@ -263,14 +260,17 @@ export default async function ProductsPage({ searchParams }: Props) {
         </div>
 
         {/* Desktop: filter sidebar on the RIGHT. Scrolls on its own, so any number of categories stays tidy. */}
-        {categories.length > 0 && (
+        {productFamilies.length > 0 && (
           <aside className="hidden lg:block" aria-label="Product filters">
             <nav
-              aria-label="Product categories"
+              aria-label="Product families"
               className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-3"
             >
-              <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Categories</p>
-              {categoryList}
+              <div className="sticky -top-3 z-20 -mx-3 -mt-3 border-b border-zinc-100 bg-white px-3 pb-2 pt-3">
+                <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Product Family</p>
+                <ul className="flex flex-col gap-0.5">{renderFamilyItem(categoryItems[0])}</ul>
+              </div>
+              {familyList}
             </nav>
           </aside>
         )}

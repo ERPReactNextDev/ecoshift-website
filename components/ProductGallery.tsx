@@ -22,6 +22,7 @@ function pctPos(rect: DOMRect, clientX: number, clientY: number): Pos {
  */
 export default function ProductGallery({ images, name }: Props) {
   const [active, setActive] = useState(0)
+  const [aspectRatio, setAspectRatio] = useState(1)
   const [pos, setPos] = useState<Pos | null>(null)
   const [open, setOpen] = useState(false)
   const count = images.length
@@ -50,14 +51,21 @@ export default function ProductGallery({ images, name }: Props) {
         }}
         onMouseMove={e => setPos(pctPos(e.currentTarget.getBoundingClientRect(), e.clientX, e.clientY))}
         onMouseLeave={() => setPos(null)}
-        className="group relative aspect-square cursor-zoom-in overflow-hidden rounded-3xl border border-zinc-200 bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        className="group relative w-full cursor-zoom-in overflow-hidden rounded-3xl border border-zinc-200 bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        style={{ aspectRatio }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={images[active]}
           alt={name}
           draggable={false}
-          className="h-full w-full select-none object-contain p-6 transition-transform duration-200 ease-out sm:p-10"
+          onLoad={e => {
+            const { naturalWidth, naturalHeight } = e.currentTarget
+            if (naturalWidth && naturalHeight) {
+              setAspectRatio(Math.min(2, Math.max(0.75, naturalWidth / naturalHeight)))
+            }
+          }}
+          className="absolute inset-0 h-full w-full select-none object-contain transition-transform duration-200 ease-out"
           style={pos ? { transform: `scale(${ZOOM})`, transformOrigin: `${pos.x}% ${pos.y}%` } : undefined}
         />
 
@@ -212,9 +220,9 @@ function Lightbox({
       </div>
 
       {/* Stage */}
-      <div className="relative min-h-0 flex-1 px-2 sm:px-16">
+      <div className="relative min-h-0 flex-1">
         <div
-          className={`relative h-full w-full overflow-hidden rounded-2xl bg-white ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+          className={`relative h-full w-full overflow-hidden bg-[#020a05] ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
           onClick={() => setZoomed(z => !z)}
           onMouseMove={e => zoomed && setPos(pctPos(e.currentTarget.getBoundingClientRect(), e.clientX, e.clientY))}
           onTouchMove={e => {
@@ -226,7 +234,7 @@ function Lightbox({
             src={images[index]}
             alt={name}
             draggable={false}
-            className="h-full w-full select-none object-contain p-4 transition-transform duration-200 ease-out"
+            className="h-full w-full select-none object-cover transition-transform duration-200 ease-out"
             style={zoomed ? { transform: `scale(${ZOOM})`, transformOrigin: `${pos.x}% ${pos.y}%` } : undefined}
           />
         </div>
