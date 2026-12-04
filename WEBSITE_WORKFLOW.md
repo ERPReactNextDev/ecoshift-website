@@ -80,7 +80,7 @@ Middleware redirects configured legacy paths and checks that users entering `/ad
 Copy `.env.example` to `.env.local` and provide the environment values required for the integrations:
 
 - `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_NAME` — public site metadata and URL generation.
-- `JARIES_API_URL` and `ECOSHIFT_JARIES_API_KEY` — server-only JARIS API connection. The key must be active on the JARIS instance selected by the URL and configured in every Vercel environment that serves the site.
+- `JARIES_API_URL` and `ECOSHIFT_JARIES_API_KEY` — server-only JARIS API connection. `JARIES_API_URL` defaults to the production JARIS endpoint outside development and to the local JARIS endpoint in development; set it explicitly to use another instance. The key must be active on the selected JARIS instance and configured in every Vercel environment that serves the site.
 - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` — browser/server Supabase Auth configuration.
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only Supabase writes and staff data access; never expose it with a `NEXT_PUBLIC_` prefix.
 - `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_GSC_VERIFICATION` — optional analytics and Search Console verification.
