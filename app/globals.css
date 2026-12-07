@@ -12,7 +12,7 @@
   --paper:   #f5f7f4;
   --rule:    #d7e1d9;
   --muted:   #6b7280;
-  --radius:  0.5rem;
+  --radius:  0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -223,3 +223,7 @@
 ::-webkit-scrollbar-track { background: var(--paper); }
 ::-webkit-scrollbar-thumb { background: var(--rule); }
 ::-webkit-scrollbar-thumb:hover { background: #a8a8a0; }
+
+*, *::before, *::after {
+  border-radius: 0 !important;
+}

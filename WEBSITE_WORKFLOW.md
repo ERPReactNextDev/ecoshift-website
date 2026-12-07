@@ -44,6 +44,15 @@ Quotation statuses are `pending`, `reviewed`, `quoted`, `won`, and `lost`. Quote
 
 The rate-limit RPC is configured for up to five requests per IP and action in a ten-minute window. The application currently fails open if the RPC itself errors; configure and monitor the database function as part of deployment.
 
+## Career application workflow
+
+1. Visitors select an open role on `/careers` and open `/careers/apply/[id]`, which shows the position details and qualifications alongside the application form.
+2. Applicants submit their name, email, phone, introduction, consent, and a PDF/DOC/DOCX resume (up to 10 MB).
+3. `POST /api/career-applications` validates the submission, checks the rate limit, uploads the resume to Cloudinary with server-only credentials, and writes the applicant details, Google Docs Viewer embed URL, and position to Supabase `ecoshift_website_careers`.
+4. After a successful submission, the page embeds the resume using Google Docs Viewer. The consent notice explains that the resume is hosted at an accessible Cloudinary URL so the viewer can retrieve it.
+
+Before deploying, apply `supabase/migrations/20261207160000_add_career_application_fields.sql` to add the `email` and `position` columns, and configure the server-only Cloudinary credentials in `.env.local` and the deployment environment.
+
 ## Blog workflow
 
 1. Editors create and manage posts in JARIS CMS.
@@ -59,6 +68,7 @@ The rate-limit RPC is configured for up to five requests per IP and action in a 
 | `/products` | Search the catalog, select a product category, and navigate results (24 per page) |
 | `/products/[slug]` | Review product information, specifications, same-family recommendations, and add the product to a quote |
 | `/quote` and `/quote/success` | Manage and submit a quote basket, then view its reference |
+| `/careers/apply/[id]` | Apply for an open role and preview the uploaded resume |
 | `/blog` and `/blog/[slug]` | Browse JARIS-backed Ecoshift articles |
 | `/about`, `/projects`, `/branches`, `/careers`, `/contact`, `/privacy` | Company, portfolio, locations, careers, contact, and policy information |
 | `/admin/login` | Sign in with a Supabase Auth account |
@@ -83,6 +93,7 @@ Copy `.env.example` to `.env.local` and provide the environment values required 
 - `JARIES_API_URL` and `ECOSHIFT_JARIES_API_KEY` — server-only JARIS API connection. `JARIES_API_URL` defaults to the production JARIS endpoint outside development and to the local JARIS endpoint in development; set it explicitly to use another instance. The key must be active on the selected JARIS instance and configured in every Vercel environment that serves the site.
 - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` — browser/server Supabase Auth configuration.
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only Supabase writes and staff data access; never expose it with a `NEXT_PUBLIC_` prefix.
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` — server-only signed uploads for resumes. The Cloudinary resume URL is accessible to Google Docs Viewer for the applicant preview.
 - `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_GSC_VERIFICATION` — optional analytics and Search Console verification.
 - Firebase public values and `REDIS_URL` are listed in `.env.example` for compatibility/configuration, but the current product loader uses the JARIS API and the storefront does not use Redis for its catalog cache.
 

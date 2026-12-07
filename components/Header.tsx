@@ -11,6 +11,7 @@ const NAV = [
   { href: '/about',     label: 'About' },
   { href: '/blog',      label: 'Blog' },
   { href: '/branches',  label: 'Branches' },
+  { href: '/careers',   label: 'Careers' },
   { href: '/contact',   label: 'Contact' },
   { href: '/products',  label: 'Products' },
   { href: '/projects',  label: 'Projects' },
@@ -148,7 +149,7 @@ export default function Header() {
           <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-px lg:flex">
             {NAV.map(({ href, label }) => {
               const on = active(pathname, href)
-              const linkClass = `relative px-4 py-2 text-sm font-semibold transition-colors ${
+              const linkClass = `relative inline-flex items-center whitespace-nowrap px-2 py-2 text-sm font-semibold transition-colors xl:px-4 ${
                 on ? navTextActive : navTextBase
               }`
 
@@ -178,10 +179,10 @@ export default function Header() {
                       className={linkClass}
                     >
                       {label}
-                      <ChevronDown className="ml-1 inline h-3.5 w-3.5" aria-hidden="true" />
+                      <ChevronDown className="ml-1 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       {on && (
                         <span
-                          className="absolute inset-x-4 -bottom-px h-[2px] bg-brand-600"
+                          className="absolute inset-x-2 -bottom-px h-[2px] bg-brand-600 xl:inset-x-4"
                           aria-hidden="true"
                         />
                       )}

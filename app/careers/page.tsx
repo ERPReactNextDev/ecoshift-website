@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
-import { ArrowUpRight, Clock, Leaf, MapPin, Sprout, Sun, Users, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, Clock, Leaf, MapPin } from 'lucide-react'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
 import { SITE_URL } from '@/lib/site'
 import { eyebrow, h2, btnGreen, btnAmber } from '@/lib/ui'
+import { getCareerVacancies, type CareerVacancy } from '@/lib/careers'
+import Link from 'next/link'
 
 const siteUrl = SITE_URL
 export const metadata: Metadata = {
@@ -13,20 +15,29 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/careers` }
 }
 
-const positions = [
-  { title: 'Sales Engineer', location: 'Mandaluyong City, Metro Manila', type: 'Full-time', description: 'Drive B2B sales of our energy-efficient lighting products. Requires strong technical aptitude and client relationship skills' },
-  { title: 'Lighting Design Specialist', location: 'Mandaue City, Cebu', type: 'Full-time', description: 'Create lighting layouts and specifications for commercial projects. Proficiency in Dialux or similar tools is a plus' },
-  { title: 'Project Coordinator', location: 'Davao City, Davao', type: 'Full-time', description: 'Coordinate delivery schedules, vendor logistics, and client communications for installation projects' },
-  { title: 'Warehouse Associate', location: 'Pasig City, Metro Manila', type: 'Full-time', description: 'Manage inventory, process orders, and ensure accurate fulfillment of product shipments' }
-]
+function toTitleCase(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/(^|[\s/-])([a-z])/g, (_, separator: string, letter: string) =>
+      `${separator}${letter.toUpperCase()}`
+    )
+}
 
-const perks: { Icon: LucideIcon; title: string; text: string }[] = [
-  { Icon: Sun, title: 'Work that matters', text: 'Help businesses and communities switch to efficient LED and solar lighting' },
-  { Icon: Users, title: 'A nationwide team', text: 'Join colleagues across Luzon, Visayas, and Mindanao' },
-  { Icon: Sprout, title: 'Room to grow', text: 'Learn lighting design, project management, and installation with experts' }
-]
+export default async function CareersPage() {
+  let positions: CareerVacancy[] = []
+  let careersError = false
 
-export default function CareersPage() {
+  try {
+    const vacancies = await getCareerVacancies()
+    positions = vacancies
+      .filter(vacancy => vacancy.status.toLowerCase() === 'open')
+      .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }))
+  } catch (error) {
+    careersError = true
+    console.error('[careers] Could not load vacancies:', error)
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} />
@@ -42,59 +53,58 @@ export default function CareersPage() {
         </a>
       </PageHero>
 
-      {/* Perks */}
-      <section className="mt-12 sm:mt-16" aria-labelledby="why-join">
-        <Reveal>
-          <p className={eyebrow}>Why join us</p>
-          <h2 id="why-join" className={h2}>Built on purpose and people</h2>
-        </Reveal>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-          {perks.map(({ Icon, title, text }, i) => (
-            <li key={title}>
-              <Reveal delay={i * 80} className="h-full">
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10">
-                  <span className="pointer-events-none absolute -right-2 -top-4 text-8xl font-extrabold text-zinc-100 transition-colors group-hover:text-brand-50" aria-hidden="true">{i + 1}</span>
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-500 text-white shadow-lg shadow-brand-600/25">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <h3 className="relative mt-5 text-lg font-bold text-zinc-900">{title}</h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-zinc-600">{text}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* Openings */}
-      <section id="openings" className="mt-16 scroll-mt-24 sm:mt-24" aria-labelledby="openings-heading">
+      <section id="openings" className="mt-12 scroll-mt-24 sm:mt-16" aria-labelledby="openings-heading">
         <Reveal>
           <p className={eyebrow}>Open positions</p>
           <h2 id="openings-heading" className={h2}>Find your role</h2>
         </Reveal>
+        {careersError ? (
+          <div className="mt-8 rounded-3xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700" role="alert">
+            Career openings could not be loaded right now. Please try again later.
+          </div>
+        ) : positions.length > 0 ? (
         <ul className="mt-8 space-y-4">
           {positions.map((pos, i) => (
-            <li key={pos.title}>
+            <li key={pos.id || pos.title}>
               <Reveal delay={i * 60}>
                 <div className="group rounded-3xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10 sm:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-xl font-bold text-zinc-900">{pos.title}</h3>
+                      <h3 className="text-xl font-bold text-zinc-900">{toTitleCase(pos.title)}</h3>
                       <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-500">
-                        <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4 text-brand-600" aria-hidden="true" />{pos.location}</span>
-                        <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-brand-600" aria-hidden="true" />{pos.type}</span>
+                        {pos.location && <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4 text-brand-600" aria-hidden="true" />{toTitleCase(pos.location)}</span>}
+                        {pos.jobType && <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-brand-600" aria-hidden="true" />{toTitleCase(pos.jobType)}</span>}
                       </p>
                     </div>
-                    <a href={`mailto:careers@ecoshift.com?subject=${encodeURIComponent(`Application: ${pos.title}`)}`} className={`${btnGreen} min-h-11 px-5`}>
-                      Apply via Email <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    <Link
+                      href={`/careers/apply/${encodeURIComponent(pos.id)}`}
+                      className={`${btnGreen} min-h-11 px-5`}
+                    >
+                      Apply Now <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
-                  <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-600">{pos.description}</p>
+                  {pos.qualifications.length > 0 && (
+                    <ul className="mt-5 max-w-3xl space-y-2">
+                      {pos.qualifications.map((qualification, qualificationIndex) => (
+                        <li key={`${pos.id}-qualification-${qualificationIndex}`} className="flex gap-2 text-sm leading-relaxed text-zinc-600">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                          <span>{toTitleCase(qualification)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </Reveal>
             </li>
           ))}
         </ul>
+        ) : (
+          <div className="mt-8 rounded-3xl border border-dashed border-zinc-300 bg-zinc-50 py-12 text-center">
+            <h3 className="text-lg font-bold text-zinc-900">No open positions right now</h3>
+            <p className="mt-2 text-sm text-zinc-600">Send us a general application and we will keep your information for future openings.</p>
+          </div>
+        )}
       </section>
 
       {/* General application */}

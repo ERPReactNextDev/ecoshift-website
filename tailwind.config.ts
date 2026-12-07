@@ -8,17 +8,17 @@ const config: Config = {
     './lib/**/*.{js,ts,jsx,tsx,mdx}'
   ],
   theme: {
-    // Soft, restrained corners across the storefront
+    // Keep every generated rounded utility square across the storefront.
     borderRadius: {
       none:    '0px',
-      sm:      '0.25rem',
-      DEFAULT: '0.375rem',
-      md:      '0.5rem',
-      lg:      '0.75rem',
-      xl:      '1rem',
-      '2xl':   '1.25rem',
-      '3xl':   '1.5rem',
-      full:    '9999px'  // pill — use deliberately
+      sm:      '0px',
+      DEFAULT: '0px',
+      md:      '0px',
+      lg:      '0px',
+      xl:      '0px',
+      '2xl':   '0px',
+      '3xl':   '0px',
+      full:    '0px'
     },
 
     maxWidth: {
