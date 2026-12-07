@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ChevronLeft, ChevronRight, ChevronDown, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Search, SearchX, X } from 'lucide-react'
 import { getAllProducts, getProducts, extractProductFamilies } from '@/lib/products'
 import { STORE_BRAND } from '@/lib/store'
 import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import MobileCategoryFilter from '@/components/MobileCategoryFilter'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 
 export const dynamic = 'force-dynamic'
@@ -80,6 +81,7 @@ export default async function ProductsPage({ searchParams }: Props) {
       <li key={c.label}>
         <Link
           href={buildUrl({ category: c.value, page: null })}
+          scroll={false}
           aria-current={active ? 'true' : undefined}
           className={`flex min-h-10 items-center rounded-lg px-3 text-sm capitalize transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
             active
@@ -93,7 +95,7 @@ export default async function ProductsPage({ searchParams }: Props) {
     )
   }
 
-  // Shared product-category list (used by the mobile drawer and desktop sidebar)
+  // Shared product-category list (mobile drawer and desktop sidebar)
   const categoryList = <ul className="flex flex-col gap-0.5">{categoryItems.map(renderCategoryItem)}</ul>
   const categoryFilterList = <ul className="flex flex-col gap-0.5">{categoryFilterItems.map(renderCategoryItem)}</ul>
 
@@ -135,23 +137,9 @@ export default async function ProductsPage({ searchParams }: Props) {
         </div>
       </section>
 
-      {/* Mobile / tablet: collapsible filter. Hidden on desktop (sidebar is used instead). */}
+      {/* Mobile / tablet: collapsible filter (auto-closes after choosing). Hidden on desktop. */}
       {productCategories.length > 0 && (
-        <details className="group mt-4 rounded-2xl border border-zinc-200 bg-white lg:hidden">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-zinc-800 [&::-webkit-details-marker]:hidden">
-            <span className="flex min-w-0 items-center gap-2">
-              <SlidersHorizontal className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
-              <span>Product Category</span>
-              {category && (
-                <span className="truncate rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium capitalize text-brand-800">
-                  {category.toLowerCase()}
-                </span>
-              )}
-            </span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-zinc-500 transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="max-h-72 overflow-y-auto border-t border-zinc-100 p-2">{categoryList}</div>
-        </details>
+        <MobileCategoryFilter activeCategory={category}>{categoryList}</MobileCategoryFilter>
       )}
 
       <div className="mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
@@ -174,7 +162,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                   <li><FilterChip label={`“${search}”`} href={buildUrl({ search: '', page: null })} /></li>
                 )}
                 <li>
-                  <Link href="/products" className="px-1 text-sm font-semibold text-brand-700 hover:underline">
+                  <Link href="/products" scroll={false} className="px-1 text-sm font-semibold text-brand-700 hover:underline">
                     Clear all
                   </Link>
                 </li>
@@ -200,6 +188,7 @@ export default async function ProductsPage({ searchParams }: Props) {
               <p className="mt-1 max-w-sm text-sm text-zinc-500">Try a different keyword, or remove a filter to see more of the catalog</p>
               <Link
                 href="/products"
+                scroll={false}
                 className="mt-6 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white shadow-md shadow-brand-600/20 transition-colors hover:bg-brand-700"
               >
                 Clear filters
@@ -207,7 +196,7 @@ export default async function ProductsPage({ searchParams }: Props) {
             </div>
           )}
 
-          {/* Pagination */}
+          {/* Pagination (nag-s-scroll to top, para makita agad ang bagong page) */}
           {totalPages > 1 && (
             <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Product page navigation">
               {page > 1 ? (
@@ -261,7 +250,7 @@ export default async function ProductsPage({ searchParams }: Props) {
           )}
         </div>
 
-        {/* Desktop: filter sidebar on the RIGHT. Scrolls on its own, so any number of categories stays tidy. */}
+        {/* Desktop: filter sidebar on the RIGHT. Scrolls on its own. */}
         {productCategories.length > 0 && (
           <aside className="hidden lg:block" aria-label="Product filters">
             <nav
@@ -300,6 +289,7 @@ function FilterChip({ label, href }: { label: string; href: string }) {
   return (
     <Link
       href={href}
+      scroll={false}
       aria-label={`Remove filter ${label}`}
       className="inline-flex min-h-9 max-w-[14rem] items-center gap-1.5 rounded-full bg-brand-50 px-3 text-sm font-medium capitalize text-brand-800 transition-colors hover:bg-brand-100"
     >
