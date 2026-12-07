@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`
   },
   description: 'Energy-efficient lighting and electrical solutions for businesses across the Philippines. Request a quote today',
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/favicon/ecoshift-logo.png' },
   openGraph: {
     type: 'website',
     siteName,

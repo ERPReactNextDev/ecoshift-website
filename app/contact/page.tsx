@@ -70,7 +70,7 @@ export default function ContactPage() {
 
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
         {/* Form */}
-        <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 lg:col-span-3">
+        <div className="self-start rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 lg:col-span-3">
           {success ? (
             <div className="py-10 text-center">
               <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-600">
@@ -133,7 +133,7 @@ export default function ContactPage() {
         </div>
 
         {/* Side column */}
-        <div className="space-y-5 lg:col-span-2">
+        <div className="self-start space-y-5 lg:col-span-2 lg:sticky lg:top-24">
           <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8">
             <h2 className="text-xl font-extrabold tracking-tight text-zinc-900">Direct contact</h2>
             <ul className="mt-5 space-y-4 text-sm">
