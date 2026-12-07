@@ -81,6 +81,14 @@ export default async function HomePage() {
     getBlogPosts()
   ])
   const categories = extractProductFamilies(allProducts)
+  const categoryCounts: Record<string, number> = {}
+  const categoryImages: Record<string, string> = {}
+  for (const product of allProducts) {
+    const category = product.productFamily.trim()
+    if (!category) continue
+    categoryCounts[category] = (categoryCounts[category] ?? 0) + 1
+    if (product.mainImage && !categoryImages[category]) categoryImages[category] = product.mainImage
+  }
   const latestPosts = blogPosts.slice(0, 3)
 
   return (
@@ -120,7 +128,11 @@ export default async function HomePage() {
             </div>
           </Reveal>
           <div className="mt-8">
-            <HomeCategoryTabs categories={categories} />
+            <HomeCategoryTabs
+              categories={categories}
+              categoryCounts={categoryCounts}
+              categoryImages={categoryImages}
+            />
           </div>
         </section>
       )}

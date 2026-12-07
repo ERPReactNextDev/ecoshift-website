@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight, Search, SearchX, X } from 'lucide-react'
 import { getAllProducts, getProducts, extractProductFamilies } from '@/lib/products'
+import type { ProductSort } from '@/lib/products'
 import { STORE_BRAND } from '@/lib/store'
 import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -14,7 +15,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 
 export const metadata: Metadata = {
   title: 'Products',
-  description: 'Browse the full range of Ecoshift energy-efficient LED and solar lighting products. Filter by product category or search by name, then request a quote',
+  description: 'Browse LED and solar lighting products with Ecoshift item codes across all brands. Filter by category or search by name, then request a quote',
   alternates: { canonical: `${siteUrl}/products` },
   openGraph: { title: 'Products | Ecoshift Corporation', url: `${siteUrl}/products` }
 }
@@ -22,7 +23,19 @@ export const metadata: Metadata = {
 const PER_PAGE = 24
 
 interface Props {
-  searchParams: Promise<{ category?: string; search?: string; page?: string }>
+  searchParams: Promise<{ category?: string; search?: string; sort?: string; page?: string }>
+}
+
+const SORT_OPTIONS: { value: ProductSort; label: string }[] = [
+  { value: 'name-asc', label: 'Name: A to Z' },
+  { value: 'name-desc', label: 'Name: Z to A' },
+  { value: 'newest', label: 'Newest' },
+  { value: 'price-asc', label: 'Price: low to high' },
+  { value: 'price-desc', label: 'Price: high to low' }
+]
+
+function isProductSort(value: string): value is ProductSort {
+  return SORT_OPTIONS.some(option => option.value === value)
 }
 
 // 1 … 4 5 [6] 7 8 … 20  — keeps pagination short on any screen
@@ -41,6 +54,8 @@ export default async function ProductsPage({ searchParams }: Props) {
   const params = await searchParams
   const category = params.category ?? ''
   const search = params.search ?? ''
+  const sortParam = params.sort ?? ''
+  const sort: ProductSort = isProductSort(sortParam) ? sortParam : 'name-asc'
   const page = Math.max(1, parseInt(params.page ?? '1', 10) || 1)
 
   const everything = await getAllProducts()
@@ -48,6 +63,7 @@ export default async function ProductsPage({ searchParams }: Props) {
   const { products, total } = await getProducts({
     productFamily: category || undefined,
     search: search || undefined,
+    sort,
     page,
     perPage: PER_PAGE
   })
@@ -57,13 +73,20 @@ export default async function ProductsPage({ searchParams }: Props) {
 
   const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Products' }]
 
-  function buildUrl(p: { page?: string | null; category?: string | null; search?: string | null }) {
+  function buildUrl(p: {
+    page?: string | null
+    category?: string | null
+    search?: string | null
+    sort?: ProductSort
+  }) {
     const qs = new URLSearchParams()
     const cat = p.category !== undefined ? p.category : category
     const sr = p.search !== undefined ? p.search : search
+    const order = p.sort !== undefined ? p.sort : sort
     const pg = p.page ?? null
     if (cat) qs.set('category', cat)
     if (sr) qs.set('search', sr)
+    if (order !== 'name-asc') qs.set('sort', order)
     if (pg && pg !== '1') qs.set('page', pg)
     return `/products${qs.toString() ? '?' + qs.toString() : ''}`
   }
@@ -109,10 +132,11 @@ export default async function ProductsPage({ searchParams }: Props) {
           <h1 className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
             {STORE_BRAND} LED and solar lighting
           </h1>
-          <p className="mt-1 hidden text-sm text-zinc-600 sm:block">Find what you need, add it to your quote, and our team will send pricing</p>
+          <p className="mt-1 hidden text-sm text-zinc-600 sm:block">Browse products with Ecoshift item codes across all brands. Add items to your quote and we&rsquo;ll send pricing</p>
 
           <form method="GET" action="/products" role="search" className="mt-4 flex items-center gap-2">
             {category && <input type="hidden" name="category" value={category} />}
+            {sort !== 'name-asc' && <input type="hidden" name="sort" value={sort} />}
             <div className="relative flex-1">
               <label htmlFor="search" className="sr-only">Search products</label>
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" aria-hidden="true" />
@@ -146,12 +170,35 @@ export default async function ProductsPage({ searchParams }: Props) {
         {/* Main column */}
         <div className="min-w-0">
           {/* Result summary + active filters */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-zinc-500" aria-live="polite">
-              {total === 0
-                ? 'No products found'
-                : `Showing ${(page - 1) * PER_PAGE + 1}–${Math.min(page * PER_PAGE, total)} of ${total} product${total !== 1 ? 's' : ''}`}
-            </p>
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-zinc-500" aria-live="polite">
+                {total === 0
+                  ? 'No products found'
+                  : `Showing ${(page - 1) * PER_PAGE + 1}–${Math.min(page * PER_PAGE, total)} of ${total} product${total !== 1 ? 's' : ''}`}
+              </p>
+              <form method="GET" action="/products" className="flex items-center gap-2">
+                {category && <input type="hidden" name="category" value={category} />}
+                {search && <input type="hidden" name="search" value={search} />}
+                <label htmlFor="sort-products" className="shrink-0 text-sm font-medium text-zinc-600">Sort by</label>
+                <select
+                  id="sort-products"
+                  name="sort"
+                  defaultValue={sort}
+                  className="h-10 min-w-36 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+                >
+                  {SORT_OPTIONS.map(option => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
+                </select>
+                <button
+                  type="submit"
+                  className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                >
+                  Apply
+                </button>
+              </form>
+            </div>
 
             {hasFilters && (
               <ul className="flex flex-wrap items-center gap-2">
@@ -253,16 +300,17 @@ export default async function ProductsPage({ searchParams }: Props) {
         {/* Desktop: filter sidebar on the RIGHT. Scrolls on its own. */}
         {productCategories.length > 0 && (
           <aside className="hidden lg:block" aria-label="Product filters">
-            <nav
-              aria-label="Product categories"
-              className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-3"
-            >
-              <div className="sticky -top-3 z-20 -mx-3 -mt-3 border-b border-zinc-100 bg-white px-3 pb-2 pt-3">
-                <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Product Category</p>
-                <ul className="flex flex-col gap-0.5">{renderCategoryItem(categoryItems[0])}</ul>
-              </div>
-              {categoryFilterList}
-            </nav>
+            <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-3">
+              {productCategories.length > 0 && (
+                <nav aria-label="Product categories">
+                  <div className="sticky -top-3 z-20 -mx-3 -mt-3 border-b border-zinc-100 bg-white px-3 pb-2 pt-3">
+                    <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Product Category</p>
+                    <ul className="flex flex-col gap-0.5">{renderCategoryItem(categoryItems[0])}</ul>
+                  </div>
+                  {categoryFilterList}
+                </nav>
+              )}
+            </div>
           </aside>
         )}
       </div>

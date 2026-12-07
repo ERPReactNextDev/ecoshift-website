@@ -95,8 +95,8 @@ function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
 // every matching product without repeatedly querying JARIS. We:
 //   1. keep the cache on globalThis (survives dev hot-reloads),
 //   2. share ONE in-flight request (the products page calls getProducts 3x at once),
-//   3. bypass Next's data cache so new JARIS records become searchable quickly,
-//   4. never cache a failed/partial load, and use stale scoped data on errors.
+//   3. serve expired scoped data while refreshing it in the background,
+//   4. never replace a complete catalog with a failed/partial load.
 // ---------------------------------------------------------------------------
 const CACHE_TTL = 30 * 1000 // in-memory freshness
 
@@ -178,13 +178,15 @@ async function fetchAllProducts(): Promise<Product[]> {
         g.__ecoProductsInflight = undefined
       })
   }
-  return g.__ecoProductsInflight
+  return cached ? cached.data : g.__ecoProductsInflight
 }
+
+export type ProductSort = 'name-asc' | 'name-desc' | 'newest' | 'price-asc' | 'price-desc'
 
 export interface ProductFilters {
   productFamily?: string
-  brand?: string
   search?: string
+  sort?: ProductSort
   page?: number
   perPage?: number
 }
@@ -199,11 +201,10 @@ export async function getAllProducts(): Promise<Product[]> {
 }
 
 export async function getProducts(filters: ProductFilters = {}): Promise<ProductsResult> {
-  const { productFamily, brand, search, page = 1, perPage = 24 } = filters
-  let products = await fetchAllProducts()
+  const { productFamily, search, sort = 'name-asc', page = 1, perPage = 24 } = filters
+  let products = [...await fetchAllProducts()]
 
   if (productFamily) products = products.filter(p => p.productFamily === productFamily)
-  if (brand) products = products.filter(p => p.brand === brand)
   if (search) {
     const term = search.trim().toLowerCase()
     const codeTerm = term.replace(/[^a-z0-9]/g, '')
@@ -221,7 +222,23 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Product
     })
   }
 
-  products.sort((a, b) => a.name.localeCompare(b.name))
+  products.sort((a, b) => {
+    switch (sort) {
+      case 'name-desc':
+        return b.name.localeCompare(a.name)
+      case 'newest':
+        return (Date.parse(b.createdAt ?? '') || 0) - (Date.parse(a.createdAt ?? '') || 0)
+      case 'price-asc': {
+        const priceA = a.regularPrice > 0 ? a.regularPrice : Number.POSITIVE_INFINITY
+        const priceB = b.regularPrice > 0 ? b.regularPrice : Number.POSITIVE_INFINITY
+        return priceA - priceB
+      }
+      case 'price-desc':
+        return b.regularPrice - a.regularPrice
+      default:
+        return a.name.localeCompare(b.name)
+    }
+  })
   const total = products.length
   const start = (page - 1) * perPage
   return { products: products.slice(start, start + perPage), total }
@@ -256,8 +273,4 @@ export async function getRelatedProducts(
 
 export function extractProductFamilies(products: Product[]): string[] {
   return [...new Set(products.map(p => p.productFamily).filter(Boolean))].sort()
-}
-
-export function extractBrands(products: Product[]): string[] {
-  return [...new Set(products.map(p => p.brand).filter(Boolean))].sort()
 }
