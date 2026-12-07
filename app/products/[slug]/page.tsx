@@ -15,6 +15,7 @@ import {
   Zap
 } from 'lucide-react'
 import { getProductBySlug, getRelatedProducts } from '@/lib/products'
+import { SITE_URL } from '@/lib/site'
 import { STORE_BRAND, ECOSHIFT_PATTERN } from '@/lib/store'
 import { CONTACT } from '@/lib/branches'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
@@ -23,7 +24,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import AddToQuoteButton from '@/components/AddToQuoteButton'
 import ProductGallery from '@/components/ProductGallery'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 
 interface Props {
   params: Promise<{ slug: string }>

@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next'
-import { getProducts } from '@/lib/products'
+import { getAllProducts } from '@/lib/products'
 import { getBlogPosts } from '@/lib/blog-data'
+import { SITE_URL } from '@/lib/site'
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+  const siteUrl = SITE_URL
   const entries: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/`, changeFrequency: 'daily', priority: 1.0 },
     { url: `${siteUrl}/products`, changeFrequency: 'daily', priority: 0.9 },
@@ -18,8 +19,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
   ]
   try {
-    const { products } = await getProducts({ perPage: 500 })
-    products.forEach(p => entries.push({ url: `${siteUrl}/products/${p.slug}`, changeFrequency: 'weekly', priority: 0.8 }))
+    const products = await getAllProducts()
+    const seenSlugs = new Set<string>()
+    for (const product of products) {
+      const slug = product.slug.trim()
+      const normalizedSlug = slug.toLowerCase()
+      if (!slug || normalizedSlug === 'object-object' || normalizedSlug === '[object object]' || seenSlugs.has(normalizedSlug)) {
+        continue
+      }
+      seenSlugs.add(normalizedSlug)
+      entries.push({
+        url: `${siteUrl}/products/${encodeURIComponent(slug)}`,
+        changeFrequency: 'weekly',
+        priority: 0.8
+      })
+    }
   } catch (e) {
     console.error('[sitemap] products error:', e)
   }

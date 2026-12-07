@@ -3,9 +3,10 @@ import { ArrowUpRight, Clock, Leaf, MapPin, Sprout, Sun, Users, type LucideIcon 
 import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
+import { SITE_URL } from '@/lib/site'
 import { eyebrow, h2, btnGreen, btnAmber } from '@/lib/ui'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 export const metadata: Metadata = {
   title: 'Careers',
   description: 'Join the Ecoshift Corporation team. Explore open positions in sales, engineering, project coordination, and operations across our branches nationwide',

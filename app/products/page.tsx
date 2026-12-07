@@ -1,17 +1,20 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ChevronLeft, ChevronRight, Search, SearchX, X } from 'lucide-react'
-import { getAllProducts, getProducts, extractProductFamilies } from '@/lib/products'
+import { ArrowRight, ChevronLeft, ChevronRight, Flame, Search, SearchX, X } from 'lucide-react'
+import { getAllProducts, getProducts, extractProductCategories, PROMO_CATEGORY } from '@/lib/products'
 import type { ProductSort } from '@/lib/products'
 import { STORE_BRAND } from '@/lib/store'
 import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import MobileCategoryFilter from '@/components/MobileCategoryFilter'
+import FloatingProductSearch from '@/components/FloatingProductSearch'
+import ScrollToTopOnCategoryChange from '@/components/ScrollToTopOnCategoryChange'
+import { SITE_URL } from '@/lib/site'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 
 export const dynamic = 'force-dynamic'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 
 export const metadata: Metadata = {
   title: 'Products',
@@ -68,7 +71,7 @@ export default async function ProductsPage({ searchParams }: Props) {
     perPage: PER_PAGE
   })
 
-  const productCategories = extractProductFamilies(everything)
+  const productCategories = extractProductCategories(everything)
   const totalPages = Math.ceil(total / PER_PAGE)
 
   const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Products' }]
@@ -112,7 +115,13 @@ export default async function ProductsPage({ searchParams }: Props) {
               : 'text-zinc-700 hover:bg-brand-50 hover:text-brand-800'
           }`}
         >
-          <span className="truncate">{c.label.toLowerCase()}</span>
+          <span className="min-w-0 flex-1 truncate">{c.label.toLowerCase()}</span>
+          {c.value === PROMO_CATEGORY && (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-red-700 ring-1 ring-inset ring-red-200">
+              <Flame className="h-3 w-3" aria-hidden="true" />
+              HOT
+            </span>
+          )}
         </Link>
       </li>
     )
@@ -124,6 +133,8 @@ export default async function ProductsPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <ScrollToTopOnCategoryChange category={category} />
+      <FloatingProductSearch category={category} search={search} sort={sort} />
       <Breadcrumbs items={breadcrumbs} />
 
       {/* Slim header: title + centered search (Shopee-style) */}
@@ -134,7 +145,7 @@ export default async function ProductsPage({ searchParams }: Props) {
           </h1>
           <p className="mt-1 hidden text-sm text-zinc-600 sm:block">Browse products with Ecoshift item codes across all brands. Add items to your quote and we&rsquo;ll send pricing</p>
 
-          <form method="GET" action="/products" role="search" className="mt-4 flex items-center gap-2">
+          <form id="products-search-form" method="GET" action="/products" role="search" className="mt-4 flex items-center gap-2">
             {category && <input type="hidden" name="category" value={category} />}
             {sort !== 'name-asc' && <input type="hidden" name="sort" value={sort} />}
             <div className="relative flex-1">

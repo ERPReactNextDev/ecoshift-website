@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server'
-import { extractProductFamilies, getAllProducts } from '@/lib/products'
+import { extractProductCategories, getAllProducts } from '@/lib/products'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
   try {
-    const categories = extractProductFamilies(await getAllProducts())
+    const categories = extractProductCategories(await getAllProducts())
     return NextResponse.json(
       { categories },
       { headers: { 'Cache-Control': 'no-store' } }

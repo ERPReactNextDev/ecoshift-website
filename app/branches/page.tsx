@@ -3,9 +3,10 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
 import { regions, allBranches, mapsUrl, mapsEmbedUrl, CONTACT, type BranchKind } from '@/lib/branches'
+import { SITE_URL } from '@/lib/site'
 import { eyebrow, h2, panelGreen } from '@/lib/ui'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 export const metadata: Metadata = {
   title: 'Branches',
   description: 'Find an Ecoshift Corporation branch near you, with offices and warehouses across Luzon, Visayas, and Mindanao',

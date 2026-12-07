@@ -1,0 +1,8 @@
+/* TEAM */
+Company: Ecoshift Corporation
+Location: Philippines
+Contact: info@ecoshiftcorp.com
+
+/* SITE */
+Built with Next.js
+Product catalog and company information: https://ecoshift-corporation.vercel.app

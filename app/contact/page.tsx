@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, Paperclip, Phone } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import FileUpload from '@/components/kokonutui/file-upload'
 import PageHero, { Glow } from '@/components/PageHero'
 import { branchNames, CONTACT } from '@/lib/branches'
-import { btnGreen, btnOutline, field, fieldLabel, panelGreen } from '@/lib/ui'
+import { btnGreen, btnOutline, field, fieldLabel } from '@/lib/ui'
 
 export default function ContactPage() {
   const [name, setName] = useState('')
@@ -134,33 +134,32 @@ export default function ContactPage() {
 
         {/* Side column */}
         <div className="space-y-5 lg:col-span-2">
-          <div className={`${panelGreen} p-6 sm:p-8`}>
-            <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
-            <h2 className="relative text-xl font-extrabold tracking-tight text-zinc-900">Direct contact</h2>
-            <ul className="relative mt-5 space-y-3 text-sm">
-              <li>
-                <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-3 text-zinc-600 hover:text-brand-700">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600"><Mail className="h-5 w-5" aria-hidden="true" /></span>
-                  <span className="break-all">{CONTACT.email}</span>
+          <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8">
+            <h2 className="text-xl font-extrabold tracking-tight text-zinc-900">Direct contact</h2>
+            <ul className="mt-5 space-y-4 text-sm">
+              <li className="border-b border-zinc-100 pb-3">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500">Email</span>
+                <a href={`mailto:${CONTACT.email}`} className="mt-1 block break-all text-zinc-700 hover:text-brand-700">
+                  {CONTACT.email}
                 </a>
               </li>
-              <li>
-                <a href={CONTACT.phoneHref} className="flex items-center gap-3 text-zinc-600 hover:text-brand-700">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600"><Phone className="h-5 w-5" aria-hidden="true" /></span>
+              <li className="border-b border-zinc-100 pb-3">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500">Phone</span>
+                <a href={CONTACT.phoneHref} className="mt-1 block text-zinc-700 hover:text-brand-700">
                   {CONTACT.phone}
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-zinc-600">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600"><Clock className="h-5 w-5" aria-hidden="true" /></span>
-                {CONTACT.hours}
+              <li>
+                <span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500">Business hours</span>
+                <span className="mt-1 block text-zinc-700">
+                  {CONTACT.hours}
+                </span>
               </li>
             </ul>
           </div>
 
           <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-zinc-900">
-              <Paperclip className="h-5 w-5 text-brand-600" aria-hidden="true" /> Attach files
-            </h2>
+            <h2 className="text-lg font-extrabold tracking-tight text-zinc-900">Attach files</h2>
             <p className="mt-1 text-sm text-zinc-500">Plans, photos, or specs help us respond faster</p>
             <div className="mt-4">
               <FileUpload maxFiles={3} acceptedFileTypes={['image/*', '.pdf']} />
@@ -168,17 +167,15 @@ export default function ContactPage() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-6">
-              <MapPin className="h-6 w-6 text-brand-600" aria-hidden="true" />
-              <h2 className="mt-3 text-lg font-bold text-zinc-900">Prefer to visit?</h2>
+            <div className="rounded-3xl border border-zinc-200 bg-white p-6">
+              <h2 className="text-lg font-bold text-zinc-900">Prefer to visit?</h2>
               <p className="mt-1 text-sm text-zinc-600">We have branches across Luzon, Visayas, and Mindanao</p>
-              <Link href="/branches" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline">View branches <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/branches" className="mt-4 inline-flex text-sm font-bold text-brand-700 hover:underline">View branches</Link>
             </div>
-            <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-6">
-              <Paperclip className="h-6 w-6 text-brand-600" aria-hidden="true" />
-              <h2 className="mt-3 text-lg font-bold text-zinc-900">Looking for a quote?</h2>
+            <div className="rounded-3xl border border-zinc-200 bg-white p-6">
+              <h2 className="text-lg font-bold text-zinc-900">Looking for a quote?</h2>
               <p className="mt-1 text-sm text-zinc-600">Add LED and solar products to your quote basket</p>
-              <Link href="/products" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline">Browse products <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/products" className="mt-4 inline-flex text-sm font-bold text-brand-700 hover:underline">Browse products</Link>
             </div>
           </div>
         </div>

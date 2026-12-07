@@ -1,33 +1,19 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-  ArrowRight,
-  BatteryCharging,
-  CalendarDays,
-  ClipboardList,
-  Headset,
-  Leaf,
-  Lightbulb,
-  MapPin,
-  Recycle,
-  ShieldCheck,
-  Sun,
-  Wrench,
-  Zap
-} from 'lucide-react'
-import { getFeaturedProducts, getAllProducts, extractProductFamilies } from '@/lib/products'
+import { ArrowRight, Sun } from 'lucide-react'
+import { getFeaturedProducts } from '@/lib/products'
+import { SITE_URL } from '@/lib/site'
 import { getBlogPosts } from '@/lib/blog-data'
 import ProductCard from '@/components/ProductCard'
-import HomeCategoryTabs from '@/components/HomeCategoryTabs'
 import HeroBanner from '@/components/HeroBanner'
 import ClientsSection from '@/components/ClientSection'
 import Reveal from '@/components/Reveal'
-import { eyebrow, h2, btnAmber, btnGhostDark, panelGreen, panelEyebrow, panelH2, panelCard } from '@/lib/ui'
+import { eyebrow, h2, btnAmber, btnGhostDark, panelEyebrow, panelH2 } from '@/lib/ui'
 
 export const dynamic = 'force-dynamic'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 
 export const metadata: Metadata = {
   alternates: { canonical: siteUrl },
@@ -35,15 +21,14 @@ export const metadata: Metadata = {
 }
 
 const perks = [
-  { Icon: ClipboardList, title: 'Quote in 30 minutes', text: 'Build a request and we send pricing' },
-  { Icon: MapPin, title: 'Nationwide branches', text: 'Luzon, Visayas, and Mindanao' },
-  { Icon: Wrench, title: 'Installation support', text: 'In-house technical team' },
-  { Icon: Headset, title: 'After-sales service', text: 'We stay with you after delivery' }
+  { title: 'Quote in 30 minutes', text: 'Build a request and we send pricing' },
+  { title: 'Nationwide branches', text: 'Luzon, Visayas, and Mindanao' },
+  { title: 'Installation support', text: 'In-house technical team' },
+  { title: 'After-sales service', text: 'We stay with you after delivery' }
 ]
 
 const lines = [
   {
-    Icon: Lightbulb,
     tag: 'LED Lighting',
     cta: 'Explore Our LED Lights',
     title: 'Bright light, small energy bill',
@@ -52,7 +37,6 @@ const lines = [
     featured: true
   },
   {
-    Icon: Sun,
     tag: 'Solar Lights',
     cta: 'Explore Our Solar Lights',
     title: 'Powered by the sun, free from the grid',
@@ -63,10 +47,10 @@ const lines = [
 ]
 
 const impact = [
-  { Icon: Zap, title: 'Use less energy', text: 'LED technology delivers the same light for a fraction of the power' },
-  { Icon: BatteryCharging, title: 'Powered by the Sun', text: 'Solar lights turn daylight into night-time safety' },
-  { Icon: Recycle, title: 'Last longer, waste less', text: 'Durable products mean fewer replacements and less waste' },
-  { Icon: ShieldCheck, title: 'Backed by service', text: 'Design, project management, and installation by our in-house team' }
+  { title: 'Use less energy', text: 'LED technology delivers the same light for a fraction of the power' },
+  { title: 'Powered by the Sun', text: 'Solar lights turn daylight into night-time safety' },
+  { title: 'Last longer, waste less', text: 'Durable products mean fewer replacements and less waste' },
+  { title: 'Backed by service', text: 'Design, project management, and installation by our in-house team' }
 ]
 
 function formatDate(iso: string | null) {
@@ -75,20 +59,10 @@ function formatDate(iso: string | null) {
 }
 
 export default async function HomePage() {
-  const [featuredProducts, allProducts, blogPosts] = await Promise.all([
+  const [featuredProducts, blogPosts] = await Promise.all([
     getFeaturedProducts(8),
-    getAllProducts(),
     getBlogPosts()
   ])
-  const categories = extractProductFamilies(allProducts)
-  const categoryCounts: Record<string, number> = {}
-  const categoryImages: Record<string, string> = {}
-  for (const product of allProducts) {
-    const category = product.productFamily.trim()
-    if (!category) continue
-    categoryCounts[category] = (categoryCounts[category] ?? 0) + 1
-    if (product.mainImage && !categoryImages[category]) categoryImages[category] = product.mainImage
-  }
   const latestPosts = blogPosts.slice(0, 3)
 
   return (
@@ -99,56 +73,20 @@ export default async function HomePage() {
       {/* Store perks */}
       <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8" aria-label="Why shop with Ecoshift">
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {perks.map(({ Icon, title, text }) => (
-            <li key={title} className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 sm:p-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 sm:h-11 sm:w-11">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-bold leading-tight text-zinc-900">{title}</span>
-                <span className="mt-0.5 hidden text-xs leading-snug text-zinc-500 sm:block">{text}</span>
-              </span>
+          {perks.map(({ title, text }) => (
+            <li key={title} className="rounded-xl border border-zinc-200 bg-white p-4">
+              <p className="text-sm font-bold leading-tight text-zinc-900">{title}</p>
+              <p className="mt-1 text-xs leading-snug text-zinc-500">{text}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Shop by category */}
-      {categories.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 sm:pt-20 lg:px-8" aria-labelledby="category-heading">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className={eyebrow}>Browse</p>
-                <h2 id="category-heading" className={h2}>Shop by Product Category</h2>
-              </div>
-              <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
-                All products <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
-          <div className="mt-8">
-            <HomeCategoryTabs
-              categories={categories}
-              categoryCounts={categoryCounts}
-              categoryImages={categoryImages}
-            />
-          </div>
-        </section>
-      )}
-
       {/* Featured Products */}
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8" aria-labelledby="featured-heading">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className={eyebrow}>Featured</p>
-              <h2 id="featured-heading" className={h2}>Featured products</h2>
-            </div>
-            <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
-              View all <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <p className={eyebrow}>Featured</p>
+          <h2 id="featured-heading" className={h2}>Featured products</h2>
         </Reveal>
         {featuredProducts.length > 0 ? (
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-5">
@@ -166,6 +104,11 @@ export default async function HomePage() {
             <p className="mt-3">Products will appear here once configured</p>
           </div>
         )}
+        <div className="mt-8 flex justify-center">
+          <Link href="/products" className={`${btnAmber} min-h-11 px-6`}>
+            Show more <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
       {/* LED + Solar product lines */}
@@ -175,46 +118,28 @@ export default async function HomePage() {
           <h2 id="lines-heading" className={h2}>Two ways to light up a greener future</h2>
         </Reveal>
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
-          {lines.map(({ Icon, tag, cta, title, text, points, featured }, i) => (
+          {lines.map(({ tag, cta, title, text, points, featured }, i) => (
             <Reveal key={tag} delay={i * 100} className="h-full">
               <div
-                className={`group relative h-full overflow-hidden rounded-3xl border p-8 transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-900/10 sm:p-10 ${
+                className={`h-full rounded-2xl border p-8 transition-colors duration-200 hover:border-brand-400 sm:p-10 ${
                   featured
-                    ? 'border-brand-200 bg-gradient-to-br from-brand-50 via-white to-emerald-50'
-                    : 'border-brand-100 bg-white'
+                    ? 'border-brand-200 bg-brand-50'
+                    : 'border-zinc-200 bg-white'
                 }`}
               >
-                <div
-                  className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand-300/25 blur-3xl transition-opacity group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-                <Icon
-                  className="pointer-events-none absolute -bottom-8 -right-8 h-52 w-52 text-brand-900/[0.05]"
-                  aria-hidden="true"
-                />
-                <span
-                  className={`relative inline-flex h-14 w-14 items-center justify-center rounded-2xl ${
-                    featured ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/25' : 'bg-brand-50 text-brand-700'
-                  }`}
-                >
-                  <Icon className="h-7 w-7" aria-hidden="true" />
-                </span>
-                <p className="relative mt-6 text-xs font-bold uppercase tracking-[0.18em] text-brand-700">{tag}</p>
-                <h3 className="relative mt-2 text-2xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-3xl">{title}</h3>
-                <p className="relative mt-3 max-w-md text-sm leading-relaxed text-zinc-600 sm:text-base">{text}</p>
-                <ul className="relative mt-5 space-y-2 text-sm font-medium text-zinc-800">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">{tag}</p>
+                <h3 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-3xl">{title}</h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600 sm:text-base">{text}</p>
+                <ul className="mt-5 list-inside list-disc space-y-2 text-sm font-medium text-zinc-800 marker:text-brand-600">
                   {points.map(p => (
-                    <li key={p} className="flex items-center gap-2">
-                      <Leaf className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                      {p}
-                    </li>
+                    <li key={p}>{p}</li>
                   ))}
                 </ul>
                 <Link
                   href="/products"
-                  className="relative mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline"
+                  className="mt-7 inline-flex text-sm font-bold text-brand-700 underline-offset-4 hover:underline"
                 >
-                  {cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  {cta}
                 </Link>
               </div>
             </Reveal>
@@ -224,25 +149,20 @@ export default async function HomePage() {
 
       {/* Eco impact */}
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8" aria-labelledby="impact-heading">
-        <div className={`${panelGreen} px-5 py-10 sm:px-10 sm:py-14 lg:px-14`}>
-          <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
-          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
+        <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-5 py-10 sm:px-10 sm:py-14 lg:px-14">
           <Reveal>
-            <p className={`relative ${panelEyebrow}`}>Good for business, good for the planet</p>
-            <h2 id="impact-heading" className={`relative max-w-2xl ${panelH2}`}>
+            <p className={panelEyebrow}>Good for business, good for the planet</p>
+            <h2 id="impact-heading" className={`max-w-2xl ${panelH2}`}>
               Lighting that <span className="text-brand-600">cares</span> for the environment
             </h2>
           </Reveal>
-          <ul className="relative mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {impact.map(({ Icon, title, text }, i) => (
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {impact.map(({ title, text }, i) => (
               <li key={title}>
                 <Reveal delay={i * 80} className="h-full">
-                  <div className={panelCard}>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 font-bold text-zinc-900">{title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{text}</p>
+                  <div className="h-full rounded-xl border border-zinc-200 bg-white p-5">
+                    <h3 className="font-bold text-zinc-900">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-600">{text}</p>
                   </div>
                 </Reveal>
               </li>
@@ -273,7 +193,7 @@ export default async function HomePage() {
               <li key={post.id}>
                 <Reveal delay={i * 80} className="h-full">
                   <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10">
-                    <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br from-brand-100 via-brand-50 to-emerald-100">
+                    <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-zinc-100">
                       {post.coverImage ? (
                         <Image
                           src={post.coverImage}
@@ -283,18 +203,11 @@ export default async function HomePage() {
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       ) : (
-                        <>
-                          <div className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-white/60 blur-2xl" aria-hidden="true" />
-                          <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(#16a34a_1px,transparent_1px)] [background-size:18px_18px]" aria-hidden="true" />
-                          <Leaf className="relative h-12 w-12 text-brand-600 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" aria-hidden="true" />
-                        </>
+                        <span className="text-sm font-semibold text-zinc-400">Ecoshift Journal</span>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
-                      <p className="flex items-center gap-1.5 text-xs font-medium text-zinc-500">
-                        <CalendarDays className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
-                        {formatDate(post.publishedAt)}
-                      </p>
+                      <p className="text-xs font-medium text-zinc-500">{formatDate(post.publishedAt)}</p>
                       <h3 className="mt-2 text-lg font-bold leading-snug text-zinc-900 transition-colors group-hover:text-brand-700">
                         <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
                           {post.title}
@@ -306,8 +219,8 @@ export default async function HomePage() {
                           <span key={tag} className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">{tag}</span>
                         ))}
                       </div>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-brand-700">
-                        Read article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      <span className="mt-auto inline-flex pt-5 text-sm font-bold text-brand-700">
+                        Read article
                       </span>
                     </div>
                   </article>
@@ -321,9 +234,8 @@ export default async function HomePage() {
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="cta-heading">
         <Reveal>
-          <div className={`${panelGreen} px-6 py-12 text-center sm:px-12 sm:py-16`}>
-            <div className="pointer-events-none absolute left-1/2 top-0 h-48 w-[36rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-300/30 blur-3xl" aria-hidden="true" />
-            <div className="relative mx-auto max-w-3xl">
+          <div className="rounded-3xl border border-zinc-200 bg-brand-50 px-6 py-12 text-center sm:px-12 sm:py-16">
+            <div className="mx-auto max-w-3xl">
               <h2 id="cta-heading" className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
                 Ready to save on <span className="italic text-brand-700">energy</span>?
               </h2>
@@ -331,7 +243,7 @@ export default async function HomePage() {
                 Build a quote request with the LED and solar products you need and our team will get back to you with pricing</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/products" className={btnAmber}>
-                  Customize Your Order <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Customize Your Order
                 </Link>
                 <Link href="/contact" className={btnGhostDark}>Inquire to Our Team</Link>
               </div>

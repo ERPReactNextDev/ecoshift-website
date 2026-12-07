@@ -24,9 +24,10 @@ import AboutExperience from '@/components/about/AboutExperience'
 import { LegacyJourney } from '@/components/about/Journey'
 import type { AboutData, IconKey } from '@/components/about/world/data'
 import type { Milestone, Region } from '@/components/about/Scenes'
+import { SITE_URL } from '@/lib/site'
 import { panelGreen, btnAmber, btnGhostDark } from '@/lib/ui'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 
 export const metadata: Metadata = {
   title: 'About Us',

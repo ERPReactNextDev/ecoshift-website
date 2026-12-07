@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
-import { ArrowRight, ChevronDown, Menu, ShoppingCart, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Flame, Menu, ShoppingCart, X } from 'lucide-react'
 import { useQuote } from '@/lib/quote-context'
 
 const NAV = [
@@ -261,11 +261,17 @@ export default function Header() {
                                   onMouseDown={event => event.preventDefault()}
                                   onMouseEnter={() => setActiveCategoryIndex(index)}
                                   onClick={() => selectProductCategory(category)}
-                                  className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm capitalize text-zinc-700 transition-colors hover:bg-brand-50 hover:text-brand-800 ${
+                                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm capitalize text-zinc-700 transition-colors hover:bg-brand-50 hover:text-brand-800 ${
                                     index === activeCategoryIndex ? 'bg-brand-50 text-brand-800' : ''
                                   }`}
                                 >
-                                  {category.toLowerCase()}
+                                  <span>{category.toLowerCase()}</span>
+                                  {category.toLowerCase() === 'promos' && (
+                                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-red-700 ring-1 ring-inset ring-red-200">
+                                      <Flame className="h-3 w-3" aria-hidden="true" />
+                                      HOT
+                                    </span>
+                                  )}
                                 </button>
                               ))}
                               {filteredCategories.length === 0 && (

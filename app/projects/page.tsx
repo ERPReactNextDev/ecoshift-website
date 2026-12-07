@@ -14,9 +14,10 @@ import {
 import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
+import { SITE_URL } from '@/lib/site'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 export const metadata: Metadata = {
   title: 'Projects',
   description: 'Explore our portfolio of energy-efficient lighting projects across commercial, industrial, retail, healthcare, and institutional sectors in the Philippines',

@@ -1,0 +1,14 @@
+# Ecoshift Corporation
+
+> Energy-efficient lighting and electrical solutions for businesses and communities across the Philippines.
+
+## Public pages
+
+- Products: https://ecoshift-corporation.vercel.app/products
+- Projects: https://ecoshift-corporation.vercel.app/projects
+- Branches: https://ecoshift-corporation.vercel.app/branches
+- About: https://ecoshift-corporation.vercel.app/about
+- Contact: https://ecoshift-corporation.vercel.app/contact
+- Blog: https://ecoshift-corporation.vercel.app/blog
+
+For current product specifications, availability, and pricing, contact Ecoshift Corporation directly.

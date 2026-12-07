@@ -1,16 +1,50 @@
 import type { Product, TechnicalSpec, TechnicalSpecGroup, ProductSeo } from './types'
 import { ECOSHIFT_JARIES_API_KEY, JARIES_API_URL } from './jaries-api'
 
+export const PROMO_CATEGORY = 'promos'
+const PROMO_ITEM_CODE_PREFIX = /^\s*\[BD\]\s*/i
+
+export function parsePromoItemCode(itemCode: string) {
+  const prefix = PROMO_ITEM_CODE_PREFIX.exec(itemCode)
+  return {
+    isPromo: Boolean(prefix),
+    code: prefix ? itemCode.slice(prefix[0].length).trim() : itemCode.trim()
+  }
+}
+
+export function isPromoProduct(product: Pick<Product, 'itemCode' | 'itemCodes'>): boolean {
+  return parsePromoItemCode(product.itemCodes?.ECOSHIFT || product.itemCode).isPromo
+}
+
+function asText(value: unknown): string {
+  if (typeof value === 'string') return value.trim()
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+  return ''
+}
+
 // Builds a Product from an already-decoded JARIS record.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
-  const itemCodes = parsed.itemCodes && typeof parsed.itemCodes === 'object'
+  const rawItemCodes = parsed.itemCodes && typeof parsed.itemCodes === 'object'
     ? parsed.itemCodes
     : {}
-  const ecoshiftItemCode = itemCodes.ECOSHIFT || parsed.ecoItemCode
-  const itemCode = typeof ecoshiftItemCode === 'string' ? ecoshiftItemCode.trim() : ''
-  const id = parsed.id || fallbackId || parsed.slug || itemCode || parsed.itemDescription || ''
-  const name = parsed.name || parsed.title || parsed.itemDescription || itemCode || id
+  const itemCodes: Record<string, string> = {}
+  for (const [key, value] of Object.entries(rawItemCodes)) {
+    const text = asText(value)
+    if (text) itemCodes[key] = text
+  }
+  const itemCode = itemCodes.ECOSHIFT || asText(parsed.ecoItemCode)
+  const candidateSlug = asText(parsed.slug)
+  const parsedSlug = ['object-object', '[object object]'].includes(candidateSlug.toLowerCase())
+    ? ''
+    : candidateSlug
+  const description = asText(parsed.itemDescription) || asText(parsed.description) || asText(parsed.shortDescription)
+  const id = asText(parsed.id) || fallbackId || parsedSlug || itemCode || description
+  const name = asText(parsed.name) || asText(parsed.title) || description || itemCode || id
+  const productClass = asText(parsed.productClass) || asText(parsed.category) || asText(parsed.class)
+  const productFamily = asText(parsed.productFamily)
+  const brand = asText(parsed.brand)
+  const shortDescription = asText(parsed.shortDescription) || asText(parsed.description).slice(0, 160)
 
   // images handling
   let images: string[] = []
@@ -66,15 +100,15 @@ function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
   return {
     id,
     name,
-    slug: parsed.slug || id,
+    slug: parsedSlug || id,
     itemCode,
     itemCodes,
-    itemDescription: parsed.itemDescription || parsed.description || parsed.shortDescription || parsed.name || '',
-    shortDescription: parsed.shortDescription || parsed.description?.slice?.(0, 160) || '',
-    productClass: parsed.productClass || parsed.category || parsed.class || '',
-    productFamily: parsed.productFamily || '',
+    itemDescription: description || name,
+    shortDescription,
+    productClass,
+    productFamily,
     productUsage,
-    brand: parsed.brand || '',
+    brand,
     mainImage,
     baseImage: parsed.baseImage || '',
     galleryImages: Array.isArray(parsed.galleryImages) ? parsed.galleryImages : galleryImages,
@@ -82,7 +116,7 @@ function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
     regularPrice: Number(parsed.regularPrice ?? parsed.price ?? parsed.regular_price ?? 0),
     salePrice: Number(parsed.salePrice ?? parsed.sale_price ?? 0),
     promoPrice: parsed.promoPrice ?? parsed.promo_price,
-    status: parsed.status || (parsed.isActive === false ? 'draft' : (parsed.inStock === false ? 'out_of_stock' : 'published')),
+    status: asText(parsed.status) || (parsed.isActive === false ? 'draft' : (parsed.inStock === false ? 'out_of_stock' : 'published')),
     seo,
     websites: Array.isArray(parsed.websites) ? parsed.websites : [],
     createdAt: createdAt ? (typeof createdAt === 'string' ? createdAt : String(createdAt)) : null,
@@ -104,7 +138,7 @@ const g = globalThis as unknown as {
   __ecoProducts?: { data: Product[]; ts: number; version: number }
   __ecoProductsInflight?: Promise<Product[]>
 }
-const PRODUCT_CACHE_VERSION = 2
+const PRODUCT_CACHE_VERSION = 3
 
 // Fetch every allowed record in pages so large catalogs don't require one huge response.
 async function loadFromJaries(apiKey: string): Promise<Product[]> {
@@ -204,7 +238,11 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Product
   const { productFamily, search, sort = 'name-asc', page = 1, perPage = 24 } = filters
   let products = [...await fetchAllProducts()]
 
-  if (productFamily) products = products.filter(p => p.productFamily === productFamily)
+  if (productFamily?.toLowerCase() === PROMO_CATEGORY) {
+    products = products.filter(isPromoProduct)
+  } else if (productFamily) {
+    products = products.filter(p => p.productFamily === productFamily)
+  }
   if (search) {
     const term = search.trim().toLowerCase()
     const codeTerm = term.replace(/[^a-z0-9]/g, '')
@@ -273,4 +311,10 @@ export async function getRelatedProducts(
 
 export function extractProductFamilies(products: Product[]): string[] {
   return [...new Set(products.map(p => p.productFamily).filter(Boolean))].sort()
+}
+
+export function extractProductCategories(products: Product[]): string[] {
+  const categories = extractProductFamilies(products)
+    .filter(category => category.toLowerCase() !== PROMO_CATEGORY)
+  return products.some(isPromoProduct) ? [PROMO_CATEGORY, ...categories] : categories
 }

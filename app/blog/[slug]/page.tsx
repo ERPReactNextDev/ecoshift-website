@@ -5,9 +5,10 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, CalendarDays, Leaf, UserRound } from 'lucide-react'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { getBlogPosts } from '@/lib/blog-data'
+import { SITE_URL } from '@/lib/site'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 
 interface Props { params: Promise<{ slug: string }> }
 

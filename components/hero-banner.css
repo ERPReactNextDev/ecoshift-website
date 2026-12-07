@@ -1,6 +1,5 @@
 .hb {
   --ink: #f7fbf8;
-  --green: #2c9858;
   --green-deep: #8bd1a3;
   --dur: 6500ms;
   position: relative;
@@ -170,15 +169,15 @@
   background: var(--green);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
   color: #fff;
-  font: 700 15px/1 var(--hb-font), "Segoe UI", system-ui, sans-serif;
+  font: 800 15px/1 var(--hb-font), "Segoe UI", system-ui, sans-serif;
   text-decoration: none;
   transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
 }
 
 .hb .cta:hover {
   transform: translateY(-2px);
-  border-color: #187f48;
-  background: #187f48;
+  border-color: var(--green-d);
+  background: var(--green-d);
 }
 
 .hb .cta:focus-visible,
@@ -228,12 +227,12 @@
 .hb .dot::before,
 .hb .dot::after {
   position: absolute;
-  top: 12px;
+  top: 10px;
   left: 0;
   display: block;
   width: 100%;
-  height: 3px;
-  border-radius: 3px;
+  height: 5px;
+  border-radius: 5px;
   content: "";
 }
 

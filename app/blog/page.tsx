@@ -6,8 +6,9 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
 import BlogPageTransition from '@/components/BlogPageTransition'
 import { getBlogPosts } from '@/lib/blog-data'
+import { SITE_URL } from '@/lib/site'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 const POSTS_PER_PAGE = 3
 export const dynamic = 'force-dynamic'
 

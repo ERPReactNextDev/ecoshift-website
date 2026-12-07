@@ -3,21 +3,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Product } from '@/lib/types'
+import { parsePromoItemCode } from '@/lib/products'
 import AddToQuoteButton from './AddToQuoteButton'
 
-const PROMO = /^\s*\[BD\]\s*/i
-
-function parseCode(raw: string) {
-  return { isPromo: PROMO.test(raw), code: raw.replace(PROMO, '') }
-}
-
 export default function ProductCard({ product }: { product: Product }) {
-  const img  = product.mainImage || '/og-default.webp'
   const href = `/products/${product.slug}`
   const desc = product.itemDescription.length > 100
     ? product.itemDescription.slice(0, 97) + '…'
     : product.itemDescription
-  const { isPromo, code } = parseCode(product.itemCode ?? '')
+  const { isPromo, code } = parsePromoItemCode(product.itemCodes?.ECOSHIFT || product.itemCode || '')
   const hasPrice = product.regularPrice > 0
 
   return (
@@ -29,14 +23,20 @@ export default function ProductCard({ product }: { product: Product }) {
         aria-hidden="true"
         className="relative block aspect-[4/3] overflow-hidden bg-zinc-100"
       >
-        <Image
-          src={img}
-          alt=""
-          fill
-          sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
-          loading="lazy"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-        />
+        {product.mainImage ? (
+          <Image
+            src={product.mainImage}
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
+            loading="lazy"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        ) : (
+          <span className="absolute inset-0 flex items-center justify-center bg-zinc-100">
+            <Image src="/logo/ecoshift.png" alt="" width={180} height={48} className="h-auto w-2/3 object-contain opacity-70" />
+          </span>
+        )}
 
         {/* Product family — flush top-left, no pill */}
         {product.productFamily && (
@@ -47,8 +47,8 @@ export default function ProductCard({ product }: { product: Product }) {
 
         {/* Promo badge — top-right, flat, no pill */}
         {isPromo && (
-          <span className="absolute right-0 top-0 bg-brand-600 px-2.5 py-1 text-[0.6rem] font-extrabold uppercase tracking-widest text-white">
-            Promo
+          <span className="absolute right-0 top-0 bg-red-600 px-2.5 py-1 text-[0.6rem] font-extrabold uppercase tracking-widest text-white">
+            HOT
           </span>
         )}
       </Link>
