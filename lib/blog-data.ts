@@ -50,5 +50,38 @@ export const blogPosts: BlogPost[] = [
     publishedAt: '2026-05-03',
     tags: ['Lumens', 'Wattage', 'Efficacy', 'Lighting Basics'],
     ogImage: '/og-default.webp'
+  },
+  {
+    slug: 'solar-street-lighting-for-barangays',
+    title: 'Solar Street Lighting for Barangays: A Practical Guide',
+    excerpt: 'How solar-powered streetlights cut electricity bills and maintenance costs for local government units — sizing, placement, and what to look for.',
+    content: '<p>For many barangays and subdivisions, extending the electrical grid is expensive and slow. Solar streetlights offer a faster, more affordable path to safe, well-lit communities.</p><h2>Why Solar Makes Sense</h2><p>Solar fixtures need no trenching, no wiring, and no monthly electricity bill. A properly sized system pays for itself within a few years through eliminated energy and maintenance costs.</p><h2>Sizing the System</h2><p>Match panel wattage and battery capacity to your lighting hours and weather patterns. A typical all-night fixture needs a 60–100W panel and a 40–60Ah lithium battery.</p><h2>Placement Tips</h2><p>Install poles where panels get 6+ hours of direct sun, keep lights 8–12 meters high on main roads, and angle fixtures to minimize glare for drivers and pedestrians.</p><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80" alt="City street illuminated by modern lighting at night" /><h2>Maintenance</h2><p>Plan for panel cleaning every few months and battery replacement every 4–6 years. Choose fixtures with replaceable parts to avoid full-unit swaps.</p>',
+    author: 'Ecoshift Team',
+    publishedAt: '2026-10-08',
+    tags: ['Solar', 'Street Lighting', 'LGU', 'Outdoor'],
+    image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80',
+    ogImage: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80'
+  },
+  {
+    slug: 'led-vs-fluorescent-upgrade',
+    title: 'LED vs. Fluorescent: Is It Time to Upgrade?',
+    excerpt: 'A side-by-side comparison of LED and fluorescent lighting covering energy use, lifespan, light quality, and total cost of ownership.',
+    content: '<p>Many offices and commercial spaces still run on T8 fluorescent tubes. Here is how LED compares across the metrics that matter.</p><h2>Energy Efficiency</h2><p>An 18W LED tube replaces a 36W fluorescent and delivers similar or better light output — roughly 50% less energy for the same brightness.</p><h2>Lifespan</h2><p>Quality LEDs last 25,000–50,000 hours versus 10,000–15,000 for fluorescents, and they do not suffer lumen depreciation or flicker as they age.</p><h2>Light Quality</h2><p>Modern LEDs offer high CRI options (90+) for accurate color rendering, instant full brightness with no warm-up, and zero UV emission.</p><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80" alt="Modern office interior with bright, even lighting" /><h2>Total Cost</h2><p>Factor in lamp price, labor for relamping, and disposal. LEDs usually win on total cost of ownership within 2–3 years despite a higher upfront price.</p>',
+    author: 'Ecoshift Team',
+    publishedAt: '2026-09-18',
+    tags: ['LED', 'Fluorescent', 'Retrofit', 'Comparison'],
+    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80',
+    ogImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80'
+  },
+  {
+    slug: 'understanding-ip-ratings-outdoor',
+    title: 'Understanding IP Ratings for Outdoor Lighting',
+    excerpt: 'What IP65, IP66, and IP67 actually mean for your fixtures — and why the rating matters for Philippine weather.',
+    content: '<p>IP (Ingress Protection) ratings tell you how well a fixture resists dust and water. For outdoor lighting in the Philippines, the rating is one of the most important specs to check.</p><h2>Reading the Code</h2><p>The first digit covers solids (6 = dust-tight), the second covers liquids (6 = powerful jets, 7 = temporary immersion, 8 = continuous immersion).</p><h2>What You Need Outdoors</h2><p>For general outdoor use — gardens, facades, carports — IP65 is the minimum. For floodlights exposed to heavy rain or near bodies of water, choose IP66 or IP67.</p><h2>Beyond the Rating</h2><p>A high IP rating does not guarantee longevity. Look for UV-stabilized housings, corrosion-resistant materials, and proper cable glands — cheap fixtures often fail at the seams first.</p><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200&q=80" alt="Outdoor city lighting at night" /><h2>Quick Rule</h2><p>Under eaves or covered areas: IP44+ is acceptable. Fully exposed: IP65 minimum. Near pools, docks, or flood-prone zones: IP67 or higher.</p>',
+    author: 'Ecoshift Team',
+    publishedAt: '2026-08-27',
+    tags: ['IP Rating', 'Outdoor', 'Waterproof', 'Buying Guide'],
+    image: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200&q=80',
+    ogImage: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200&q=80'
   }
 ]

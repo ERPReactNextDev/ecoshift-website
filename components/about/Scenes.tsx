@@ -61,7 +61,7 @@ function Caption({ eyebrow, title, text, i, n, children }: { eyebrow: string; ti
 /** Visual on top for phones, text on the left for desktop */
 function Split({ caption, children }: { caption: ReactNode; children: ReactNode }) {
   return (
-    <div className="relative h-full overflow-hidden rounded-3xl bg-[#04110a] text-white">
+    <div className="relative h-full overflow-hidden bg-[#04110a] text-white">
       <div className="grid h-full grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-1">
         <div className="relative order-1 min-h-0 overflow-hidden lg:order-2">{children}</div>
         <div className="order-2 lg:order-1">{caption}</div>
@@ -85,7 +85,7 @@ function StoryStage({ p, milestones }: { p: number; milestones: Milestone[] }) {
   const tx = w / 2 - (f * itemW + itemW / 2)
 
   return (
-    <div className="relative h-full overflow-hidden rounded-3xl bg-[#04110a] text-white">
+    <div className="relative h-full overflow-hidden bg-[#04110a] text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_50%_at_50%_100%,rgba(250,204,21,0.14),transparent)]" />
       <p className="absolute left-5 top-5 z-10 text-xs font-bold uppercase tracking-[0.18em] text-amber-300 sm:left-8 sm:top-7">How it started</p>
       <p className="absolute right-5 top-5 z-10 font-mono text-xs text-zinc-400 sm:right-8 sm:top-7">
@@ -368,7 +368,7 @@ function TruckStage({ p }: { p: number }) {
   const step = TRUCK_STEPS[i]
 
   return (
-    <div className="relative h-full overflow-hidden rounded-3xl bg-gradient-to-b from-sky-950 via-sky-800 to-amber-200 text-white">
+    <div className="relative h-full overflow-hidden bg-gradient-to-b from-sky-950 via-sky-800 to-amber-200 text-white">
       <div ref={ref} className="absolute inset-0">
         <svg viewBox={`0 0 ${vw} ${VH}`} preserveAspectRatio="xMidYMax meet" className="absolute inset-0 h-full w-full" role="img" aria-label="A long truck trailer loaded with streetlight poles">
           <defs>
@@ -533,7 +533,7 @@ function ReachStage({ p, regions }: { p: number; regions: Region[] }) {
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name} ${b.address}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5 transition-colors hover:border-amber-300/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  className="group flex items-start justify-between gap-3 border border-white/10 bg-white/5 px-3.5 py-2.5 transition-colors hover:border-amber-300/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold">

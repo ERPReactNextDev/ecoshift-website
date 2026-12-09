@@ -113,6 +113,7 @@ export interface BlogPost {
   author: string
   publishedAt: string
   tags: string[]
+  image?: string
   ogImage?: string
 }
 

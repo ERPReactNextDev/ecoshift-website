@@ -4,20 +4,17 @@ import Link from 'next/link'
 import {
   ArrowRight,
   BadgeCheck,
-  ClipboardList,
+  Check,
   Headset,
-  Leaf,
-  Lightbulb,
   MapPin,
   MessageSquare,
   Phone,
-  Wrench,
-  Zap
+  Wrench
 } from 'lucide-react'
 import { getProductBySlug, getRelatedProducts } from '@/lib/products'
 import { STORE_BRAND, ECOSHIFT_PATTERN } from '@/lib/store'
 import { CONTACT } from '@/lib/branches'
-import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
+import { btnOutline, btnOutlineWhite, btnPrimary, btnWhite, card, cardHover, eyebrow } from '@/lib/home-ui'
 import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AddToQuoteButton from '@/components/AddToQuoteButton'
@@ -61,6 +58,13 @@ const assurances = [
   { Icon: MapPin, title: 'Nationwide support', text: 'Branches and warehouses in Luzon, Visayas, and Mindanao.' },
   { Icon: Wrench, title: 'Design to installation', text: 'Dialux simulation, project management, and in-house installation.' },
   { Icon: Headset, title: 'After-sales service', text: 'Our team stays with you after delivery.' }
+]
+
+const whyPoints = [
+  'Energy-efficient, durable, and future-ready',
+  'Branches and warehouses across the Philippines',
+  'B2B pricing through our quote-request system',
+  'Lighting design and installation services available'
 ]
 
 export default async function ProductDetailPage({ params }: Props) {
@@ -122,121 +126,105 @@ export default async function ProductDetailPage({ params }: Props) {
       : undefined
   }
 
+  const sectionHeading = 'mt-2 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl'
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 pb-28 sm:px-6 sm:py-8 lg:px-8 lg:pb-10">
+    <div className="w-full px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-        {/* Gallery with magnifier */}
+      <section className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        {/* Gallery */}
         <div className="lg:col-span-7">
           <ProductGallery images={allImages} name={product.name} />
         </div>
 
-        {/* Info — stays in view while the page scrolls on desktop */}
+        {/* Info: stays in view while the page scrolls on desktop */}
         <div className="lg:col-span-5">
-          <div className="flex flex-col gap-5 lg:sticky lg:top-24">
+          <div className="flex flex-col gap-5 lg:sticky lg:top-28">
             <div className="flex flex-wrap items-center gap-2">
               {product.productFamily && (
                 <Link
                   href={`/products?category=${encodeURIComponent(product.productFamily)}`}
-                  className="inline-flex w-fit items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700 transition-colors hover:bg-brand-200"
+                  className="inline-flex w-fit items-center border border-brand-200 bg-transparent px-2.5 py-1 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-50"
                 >
                   {product.productFamily}
                 </Link>
               )}
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
-                <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <BadgeCheck className="h-4 w-4 text-brand-600" strokeWidth={1.5} aria-hidden="true" />
                 Official {STORE_BRAND}
               </span>
             </div>
 
-            <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">
               {product.name}
             </h1>
 
             {ecoCode && (
-              <p className="w-fit rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-sm text-zinc-600">
-                <span className="text-xs font-semibold uppercase tracking-wide text-zinc-400">Item code </span>
-                <span className="font-mono font-medium text-zinc-800">{ecoCode}</span>
+              <p className="text-sm text-[#5a7060]">
+                Item code: <span className="font-mono text-ink">{ecoCode}</span>
               </p>
             )}
 
-            {intro && <p className="line-clamp-4 leading-relaxed text-zinc-600">{intro}</p>}
+            {intro && <p className="line-clamp-4 text-base leading-relaxed text-slate-600">{intro}</p>}
 
             {/* At a glance */}
             {quickSpecs.length > 0 && (
-              <dl className="grid grid-cols-2 gap-2.5">
+              <dl className="grid grid-cols-2 gap-3">
                 {quickSpecs.map((s, i) => (
-                  <div key={`${s.name}-${i}`} className="rounded-2xl border border-zinc-200 bg-white p-3.5">
-                    <dt className="flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-zinc-400">
-                      <Zap className="h-3 w-3 text-brand-600" aria-hidden="true" />
-                      <span className="truncate">{s.name}</span>
-                    </dt>
-                    <dd className="mt-1 break-words text-sm font-bold text-zinc-900">{s.value}</dd>
+                  <div key={`${s.name}-${i}`} className="border border-[#d1d9d4] bg-white p-3.5">
+                    <dt className="truncate text-xs text-[#5a7060]">{s.name}</dt>
+                    <dd className="mt-1 break-words text-sm font-semibold text-ink">{s.value}</dd>
                   </div>
                 ))}
               </dl>
             )}
 
             {/* Price + CTA */}
-            <div id="quote-card" className="scroll-mt-24 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
-              <div className="h-1.5 bg-gradient-to-r from-brand-600 via-emerald-500 to-brand-400" aria-hidden="true" />
-              <div className="bg-gradient-to-b from-white to-brand-50/60 p-5 sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  {hasPrice ? 'Price' : 'Pricing'}
-                </p>
-                <div className="mt-1">
-                  {hasPrice ? (
-                    <span className="text-3xl font-extrabold tracking-tight text-zinc-900">
-                      ₱{product.regularPrice.toLocaleString('en-PH', { minimumFractionDigits: 2 })}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight text-brand-700">
-                      <span className="h-2 w-2 rounded-full bg-brand-500" aria-hidden="true" />
-                      Price on Request
-                    </span>
-                  )}
-                </div>
+            <div id="quote-card" className={`${card} scroll-mt-28 p-5 sm:p-6`}>
+              <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#5a7060]">
+                {hasPrice ? 'Price' : 'Pricing'}
+              </p>
+              <div className="mt-1">
+                {hasPrice ? (
+                  <span className="text-3xl font-semibold tracking-tight text-ink">
+                    ₱{product.regularPrice.toLocaleString('en-PH', { minimumFractionDigits: 2 })}
+                  </span>
+                ) : (
+                  <span className="text-xl font-semibold tracking-tight text-ink">Provided per quote</span>
+                )}
+              </div>
 
-                <div className="mt-5">
-                  <AddToQuoteButton product={product} variant="stepper" />
-                </div>
+              <div className="mt-5">
+                <AddToQuoteButton product={product} variant="stepper" />
+              </div>
 
-                <p className="mt-3 text-xs leading-relaxed text-zinc-500">
-                  Add this to your quote request and our team will get back to you with pricing.{' '}
-                  <Link href="/quote" className="inline-flex items-center gap-0.5 font-semibold text-brand-700 hover:underline">
-                    View quote <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                  </Link>
-                </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-500">
+                Add this to your quote request and our team will get back to you with pricing.{' '}
+                <Link href="/quote" className="inline-flex items-center gap-0.5 font-medium text-brand-700 underline-offset-4 hover:underline">
+                  View quote <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </p>
 
-                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-zinc-200/70 pt-4">
-                  <Link
-                    href={inquiryHref}
-                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                  >
-                    <MessageSquare className="h-4 w-4" aria-hidden="true" /> Ask a question
-                  </Link>
-                  <a
-                    href={CONTACT.phoneHref}
-                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                  >
-                    <Phone className="h-4 w-4" aria-hidden="true" /> Call us
-                  </a>
-                </div>
+              <div className="mt-5 grid grid-cols-2 gap-2 border-t border-[#d1d9d4] pt-5">
+                <Link href={inquiryHref} className={`${btnOutline} px-3`}>
+                  <MessageSquare className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> Ask a question
+                </Link>
+                <a href={CONTACT.phoneHref} className={`${btnOutline} px-3`}>
+                  <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> Call us
+                </a>
               </div>
             </div>
 
             {/* Assurances */}
-            <ul className="space-y-3 rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+            <ul className="space-y-4 border-t border-[#d1d9d4] pt-5">
               {assurances.map(({ Icon, title, text }) => (
                 <li key={title} className="flex gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700 shadow-sm">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" strokeWidth={1.5} aria-hidden="true" />
                   <span className="text-sm leading-snug">
-                    <span className="block font-bold text-zinc-900">{title}</span>
-                    <span className="text-zinc-600">{text}</span>
+                    <span className="block font-semibold text-slate-700">{title}</span>
+                    <span className="text-slate-600">{text}</span>
                   </span>
                 </li>
               ))}
@@ -247,13 +235,13 @@ export default async function ProductDetailPage({ params }: Props) {
 
       {/* In-page navigation */}
       {sections.length > 1 && (
-        <nav aria-label="Product sections" className="mt-10 sm:mt-14">
-          <ul className="-mx-4 flex gap-2 overflow-x-auto border-b border-zinc-200 px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <nav aria-label="Product sections" className="mt-14 lg:mt-20">
+          <ul className="-mx-4 flex gap-6 overflow-x-auto border-b border-[#d1d9d4] px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
             {sections.map(s => (
               <li key={s.id} className="shrink-0">
                 <a
                   href={`#${s.id}`}
-                  className="inline-flex min-h-10 items-center rounded-full border border-zinc-200 bg-white px-4 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                  className="inline-flex min-h-11 items-center border-b-2 border-transparent text-sm font-medium text-[#5a7060] transition-colors hover:border-brand-600 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
                 >
                   {s.label}
                 </a>
@@ -265,34 +253,25 @@ export default async function ProductDetailPage({ params }: Props) {
 
       {/* Overview */}
       {hasOverview && (
-        <section id="overview" className="mt-10 scroll-mt-24 sm:mt-14" aria-labelledby="overview-heading">
-          <div className="grid gap-6 lg:grid-cols-5">
+        <section id="overview" className="mt-12 scroll-mt-28 lg:mt-16" aria-labelledby="overview-heading">
+          <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
             <div className="lg:col-span-3">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Overview</p>
-              <h2 id="overview-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-                About this product
-              </h2>
-              <p className="mt-4 whitespace-pre-line leading-relaxed text-zinc-600">{product.itemDescription}</p>
+              <p className={eyebrow}>Overview</p>
+              <h2 id="overview-heading" className={sectionHeading}>About this product</h2>
+              <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-slate-600">{product.itemDescription}</p>
             </div>
 
-            <div className={`${panelGreen} p-6 sm:p-8 lg:col-span-2`}>
-              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
-              <Leaf className="pointer-events-none absolute -bottom-6 -right-6 h-36 w-36 text-brand-900/[0.05]" aria-hidden="true" />
-              <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Why choose {STORE_BRAND}</p>
-              <ul className="relative mt-4 space-y-3 text-sm text-zinc-600">
-                {[
-                  'Energy-efficient, durable, and future-ready',
-                  'Branches and warehouses across the Philippines',
-                  'Competitive B2B pricing through our quote-request system',
-                  'Lighting design and installation services available'
-                ].map(t => (
+            <div className="h-fit border border-[#d1d9d4] bg-[#f4f7f5] p-6 sm:p-8 lg:col-span-2">
+              <p className={eyebrow}>Why choose {STORE_BRAND}</p>
+              <ul className="mt-4 space-y-3 text-sm text-slate-600">
+                {whyPoints.map(t => (
                   <li key={t} className="flex gap-2.5">
-                    <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
                     {t}
                   </li>
                 ))}
               </ul>
-              <Link href="/quote" className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline">
+              <Link href="/quote" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 underline-offset-4 hover:underline">
                 Start your quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -302,47 +281,37 @@ export default async function ProductDetailPage({ params }: Props) {
 
       {/* Applications */}
       {hasUsage && (
-        <section id="applications" className="mt-12 scroll-mt-24 sm:mt-16" aria-labelledby="applications-heading">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Best for</p>
-          <h2 id="applications-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-            Where you can use it
-          </h2>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <section id="applications" className="mt-16 scroll-mt-28 lg:mt-20" aria-labelledby="applications-heading">
+          <p className={eyebrow}>Best for</p>
+          <h2 id="applications-heading" className={sectionHeading}>Where you can use it</h2>
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {product.productUsage.map(u => (
-              <li key={u} className="group flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500/40 hover:shadow-lg hover:shadow-brand-900/10">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white">
-                  <Lightbulb className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="text-sm font-semibold leading-snug text-zinc-800">{u}</span>
+              <li key={u} className="flex items-center gap-2.5 border border-[#d1d9d4] bg-white px-4 py-3.5">
+                <Check className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                <span className="text-sm font-medium leading-snug text-slate-700">{u}</span>
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      {/* Technical Specs */}
+      {/* Technical specs */}
       {hasSpecs && (
-        <section id="specs" className="mt-12 scroll-mt-24 sm:mt-16" aria-labelledby="specs-heading">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Details</p>
-          <h2 id="specs-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-            Technical specifications
-          </h2>
+        <section id="specs" className="mt-16 scroll-mt-28 lg:mt-20" aria-labelledby="specs-heading">
+          <p className={eyebrow}>Details</p>
+          <h2 id="specs-heading" className={sectionHeading}>Technical specifications</h2>
 
-          <div className="mt-6 grid gap-5 lg:grid-cols-2">
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
             {product.technicalSpecs.map((group, gi) => (
-              <div key={gi} className="overflow-hidden rounded-3xl border border-zinc-200 bg-white">
-                <h3 className="flex items-center gap-2 bg-brand-600 px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-white">
-                  <Zap className="h-4 w-4 text-brand-100" aria-hidden="true" />
+              <div key={gi} className="overflow-hidden border border-[#d1d9d4] bg-white">
+                <h3 className="border-b border-[#d1d9d4] bg-[#f4f7f5] px-5 py-3.5 text-sm font-semibold text-slate-700">
                   {group.specGroup}
                 </h3>
-                <dl>
+                <dl className="divide-y divide-slate-100">
                   {group.specs.map((spec, si) => (
-                    <div
-                      key={si}
-                      className={`grid grid-cols-1 gap-0.5 px-5 py-3 text-sm sm:grid-cols-5 sm:gap-4 ${si % 2 === 1 ? 'bg-zinc-50' : 'bg-white'}`}
-                    >
-                      <dt className="font-semibold text-zinc-800 sm:col-span-2">{spec.name}</dt>
-                      <dd className="break-words text-zinc-600 sm:col-span-3">{spec.value}</dd>
+                    <div key={si} className="grid grid-cols-1 gap-0.5 px-5 py-3 text-sm sm:grid-cols-5 sm:gap-4">
+                      <dt className="font-medium text-slate-700 sm:col-span-2">{spec.name}</dt>
+                      <dd className="break-words text-slate-600 sm:col-span-3">{spec.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -354,26 +323,24 @@ export default async function ProductDetailPage({ params }: Props) {
 
       {/* Related */}
       {hasRelated && (
-        <section id="related" className="mt-14 scroll-mt-24 sm:mt-20" aria-labelledby="related-heading">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <section id="related" className="mt-16 scroll-mt-28 lg:mt-24" aria-labelledby="related-heading">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Keep exploring</p>
-              <h2 id="related-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-                Related products
-              </h2>
+              <p className={eyebrow}>Keep exploring</p>
+              <h2 id="related-heading" className={sectionHeading}>Related products</h2>
             </div>
             {product.productFamily && (
               <Link
                 href={`/products?category=${encodeURIComponent(product.productFamily)}`}
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
               >
                 View all <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             )}
           </div>
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             {relatedProducts.map(p => (
-              <li key={p.id}>
+              <li key={p.id} className="h-full">
                 <ProductCard product={p} />
               </li>
             ))}
@@ -382,39 +349,34 @@ export default async function ProductDetailPage({ params }: Props) {
       )}
 
       {/* Lead CTA */}
-      <section className="mt-14 sm:mt-20" aria-labelledby="product-cta">
-        <div className={`${panelGreen} px-6 py-12 text-center sm:px-12 sm:py-14`}>
-          <div className="pointer-events-none absolute left-1/2 top-0 h-48 w-[36rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
-          <div className="relative mx-auto max-w-2xl">
-            <ClipboardList className="mx-auto h-8 w-8 text-brand-600" aria-hidden="true" />
-            <h2 id="product-cta" className="mt-3 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-              Planning a project or bulk order?
-            </h2>
-            <p className="mt-3 text-zinc-600">
-              Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote.
-            </p>
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/quote" className={btnAmber}>Request a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link href={inquiryHref} className={btnGhostDark}>Talk to Our Team</Link>
-            </div>
+      <section className="mt-20 lg:mt-24" aria-labelledby="product-cta">
+        <div className="bg-brand-600 px-6 py-12 text-center sm:px-12 sm:py-14">
+          <h2 id="product-cta" className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            Planning a project or bulk order?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/85">
+            Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote.
+          </p>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/quote" className={btnWhite}>
+              Request a quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link href={inquiryHref} className={btnOutlineWhite}>Talk to our team</Link>
           </div>
         </div>
       </section>
 
       {/* Mobile sticky action bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
-        <div className="mx-auto flex max-w-7xl items-center gap-3">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#d1d9d4] bg-white px-4 py-3 shadow-[0_-2px_8px_rgba(0,0,0,0.06)] lg:hidden">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-zinc-500">{product.name}</p>
-            <p className="text-sm font-extrabold text-zinc-900">
-              {hasPrice ? `₱${product.regularPrice.toLocaleString('en-PH', { minimumFractionDigits: 2 })}` : 'Price on Request'}
+            <p className="truncate text-xs text-[#5a7060]">{product.name}</p>
+            <p className="text-sm font-semibold text-ink">
+              {hasPrice ? `₱${product.regularPrice.toLocaleString('en-PH', { minimumFractionDigits: 2 })}` : 'Price per quote'}
             </p>
           </div>
-          <a
-            href="#quote-card"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand-600 px-5 text-sm font-bold text-white shadow-md shadow-brand-600/20 transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-          >
-            Add to quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <a href="#quote-card" className={`${btnPrimary} shrink-0`}>
+            Add to quote
           </a>
         </div>
       </div>

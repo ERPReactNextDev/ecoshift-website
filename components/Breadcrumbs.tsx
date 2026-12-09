@@ -16,14 +16,14 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <>
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">
+        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[#5a7060]">
           {items.map((item, i) => (
             <li key={i} className="flex items-center gap-1.5">
               {i > 0 && (
-                <span aria-hidden="true" className="text-zinc-400">/</span>
+                <span aria-hidden="true" className="text-[#d1d9d4]">/</span>
               )}
               {item.href && i < items.length - 1 ? (
-                <Link href={item.href} className="transition-colors hover:text-brand-700">
+                <Link href={item.href} className="transition-colors hover:text-brand-600">
                   {item.label}
                 </Link>
               ) : (

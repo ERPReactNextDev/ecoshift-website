@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import PageHero, { Glow } from '@/components/PageHero'
+import PageHeader from '@/components/Pageheader'
+import { pageWrap } from '@/lib/home-ui'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
 export const metadata: Metadata = {
@@ -9,20 +10,20 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/privacy` }
 }
 
+// TODO: replace with the real "last updated" date. Using today's date makes the policy look updated on every visit.
+const LAST_UPDATED = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className={pageWrap}>
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
 
-      <PageHero
-        eyebrow="Legal"
-        title={<>Your data, <Glow>handled with care</Glow></>}
-        description={`Last updated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`}
-        compact
-      />
+      <div className="mt-10 lg:mt-14">
+        <PageHeader eyebrow="Legal" title="Privacy policy" description={`Last updated: ${LAST_UPDATED}`} />
+      </div>
 
-      <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10">
-        <div className="prose prose-zinc max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-h2:mt-10 prose-h2:text-2xl first:prose-h2:mt-0 prose-a:text-brand-700 prose-li:marker:text-brand-600">
+      <div className="mt-10 max-w-3xl border-t border-[#d1d9d4] pt-10">
+        <div className="prose prose-slate max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-ink prose-h2:mt-10 prose-h2:text-2xl first:prose-h2:mt-0 prose-p:text-[#5a7060] prose-a:text-brand-700 prose-a:underline-offset-4 prose-li:marker:text-brand-600">
           <p>Ecoshift Corporation is committed to protecting your privacy. This policy explains what data we collect, how we use it, and your rights.</p>
           <h2>Data We Collect</h2>
           <ul>

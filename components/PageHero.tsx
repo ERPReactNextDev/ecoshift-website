@@ -13,22 +13,18 @@ type Props = {
 
 /**
  * Light green hero used by every inner page. Keeps the same eco visual language
- * (soft green glow, dotted grid, rounded-3xl, sun / LED bulb / leaf motifs) but on
+ * (soft green glow, rounded-3xl, sun / LED bulb / leaf motifs) but on
  * a bright, airy background to match the environment-first brand.
  */
 export default function PageHero({ eyebrow, title, description, children, compact = false }: Props) {
   return (
     <section
-      className={`relative mt-5 overflow-hidden rounded-3xl border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-emerald-50 px-5 sm:px-10 lg:px-14 ${
+      className={`relative mt-5 overflow-hidden border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-emerald-50 px-5 sm:px-10 lg:px-14 ${
         compact ? 'py-10 sm:py-12' : 'py-12 sm:py-16 lg:py-20'
       }`}
     >
       <div className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#16a34a_1px,transparent_1px)] [background-size:22px_22px]"
-        aria-hidden="true"
-      />
 
       {/* Eco motifs */}
       <div className="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 lg:block" aria-hidden="true">

@@ -4,50 +4,53 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { ArrowRight, Menu, ShoppingCart, X } from 'lucide-react'
+import { Menu, ShoppingCart, X } from 'lucide-react'
+import HeaderSearch from '@/components/HeaderSearch'
 import { useQuote } from '@/lib/quote-context'
+import { btnPrimary } from '@/lib/home-ui'
 
 const NAV = [
-  { href: '/products',  label: 'Products' },
-  { href: '/about',     label: 'About' },
-  { href: '/projects',  label: 'Projects' },
-  { href: '/blog',      label: 'Blog' },
-  { href: '/branches',  label: 'Branches' },
-  { href: '/contact',   label: 'Contact' },
+  { href: '/products', label: 'Products' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/branches', label: 'Branches' },
+  { href: '/contact', label: 'Contact' }
 ]
 
 function active(pathname: string, href: string) {
-  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/')
+  return pathname === href || pathname.startsWith(href + '/')
 }
 
 export default function Header() {
   const { count } = useQuote()
-  const pathname  = usePathname()
-  const [open, setOpen]       = useState(false)
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
-  // Transparent → white on scroll
+  // Shadow and bg appear only after scrolling
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close mobile menu on route change
   useEffect(() => { setOpen(false) }, [pathname])
 
-  // Lock scroll while mobile menu is open
+  // Lock scroll while the mobile menu is open
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', esc)
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', esc) }
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', esc)
+    }
   }, [open])
 
-  // Close on desktop breakpoint
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)')
     const fn = () => mq.matches && setOpen(false)
@@ -57,37 +60,37 @@ export default function Header() {
 
   const qLabel = count > 0 ? (count > 99 ? '99+' : String(count)) : null
 
-  // When scrolled: solid white with bottom border
-  // When at top: fully transparent, no border
-  const headerClass = scrolled
-    ? 'bg-white/98 border-b border-rule shadow-sm backdrop-blur-md'
-    : 'bg-transparent border-b border-transparent'
-
-  // Nav link colors — always dark regardless of scroll state
-  // Only the header background transitions (transparent → white)
-  const navTextBase  = 'text-zinc-700 hover:text-ink'
-  const navTextActive = 'text-brand-700'
-
   return (
     <>
-      {/* ── Top bar ── */}
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerClass}`}>
-        <div className="container flex h-20 items-center gap-4">
-
-          {/* Logo */}
-          <Link href="/" className="shrink-0" aria-label="Ecoshift Corporation — Home">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300 ${
+          scrolled
+            ? 'border-slate-200/80 bg-white/90 shadow-[0_4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md'
+            : 'bg-transparent'
+        }`}
+      >
+        <div className="flex h-24 items-center gap-4 px-4 sm:px-6 lg:px-8">
+          {/* Logo — white outline via masked layer + soft drop shadow */}
+          <Link href="/" className="relative inline-block h-11 shrink-0" aria-label="Ecoshift Corporation, home">
+            <span
+              aria-hidden="true"
+              className={`absolute -inset-[3px] bg-white transition-opacity duration-300 [mask-image:url(/logo/ecoshift.png)] [mask-size:contain] [mask-position:center] [mask-repeat:no-repeat] [-webkit-mask-image:url(/logo/ecoshift.png)] [-webkit-mask-size:contain] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] ${
+                scrolled ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
             <Image
               src="/logo/ecoshift.png"
               alt="Ecoshift Corporation"
               width={200}
               height={52}
               priority
-              className="h-12 w-auto object-contain"
+              className={`relative h-11 w-auto object-contain transition-all duration-300 ${
+                scrolled ? '' : 'drop-shadow-[0_2px_5px_rgba(0,0,0,0.35)]'
+              }`}
             />
           </Link>
 
-          {/* ── Desktop nav ── */}
-          <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-px lg:flex">
+          <nav aria-label="Main" className="hidden flex-1 items-center justify-start gap-1 pl-8 lg:flex">
             {NAV.map(({ href, label }) => {
               const on = active(pathname, href)
               return (
@@ -95,74 +98,100 @@ export default function Header() {
                   key={href}
                   href={href}
                   aria-current={on ? 'page' : undefined}
-                  className={`relative px-4 py-2 text-sm font-semibold transition-colors ${
-                    on ? navTextActive : navTextBase
+                  className={`px-4 py-2 text-[15px] font-medium underline-offset-[10px] decoration-2 transition-colors hover:underline ${
+                    scrolled
+                      ? on
+                        ? 'text-brand-700 underline decoration-brand-600 hover:decoration-brand-600'
+                        : 'text-slate-700 hover:text-brand-700 hover:decoration-brand-600'
+                      : on
+                        ? 'text-white underline decoration-white/60 hover:decoration-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.7)]'
+                        : 'text-white hover:text-white/80 hover:decoration-white/60 [text-shadow:0_1px_6px_rgba(0,0,0,0.7)]'
                   }`}
                 >
                   {label}
-                  {on && (
-                    <span
-                      className="absolute inset-x-4 -bottom-px h-[2px] bg-brand-600"
-                      aria-hidden="true"
-                    />
-                  )}
                 </Link>
               )
             })}
           </nav>
 
-          {/* ── Right actions ── */}
           <div className="ml-auto flex items-center gap-2">
-            {/* Quote basket */}
+            <HeaderSearch scrolled={scrolled} />
             <Link
               href="/quote"
-              className="relative flex h-10 items-center gap-1.5 border border-rule bg-white/80 px-3.5 text-sm font-semibold text-ink transition-colors hover:border-brand-600 hover:text-brand-700 backdrop-blur-sm"
-              style={{ borderRadius: 'var(--radius)' }}
-              aria-label={`Quote basket${count > 0 ? ` — ${count} items` : ''}`}
+              className={`relative flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 ${
+                scrolled
+                  ? 'border border-slate-200 bg-white text-slate-700 hover:border-brand-600 hover:text-brand-700'
+                  : 'border border-white/40 bg-white/10 text-white shadow-[0_2px_10px_rgba(0,0,0,0.25)] backdrop-blur-sm [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] hover:bg-white/20 hover:border-white/60'
+              }`}
+              aria-label={`Quote basket${count > 0 ? `, ${count} items` : ''}`}
             >
-              <ShoppingCart className="h-4 w-4" />
+              <ShoppingCart className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span className="hidden sm:inline">Quote</span>
               {qLabel && (
-                <span
-                  className="flex h-4 min-w-[1rem] items-center justify-center bg-brand-600 px-0.5 text-[0.6rem] font-extrabold text-white"
-                  style={{ borderRadius: 'var(--radius)' }}
-                >
+                <span className="flex h-5 min-w-[1.25rem] items-center justify-center rounded bg-brand-600 px-1 text-xs font-medium text-white">
                   {qLabel}
                 </span>
               )}
             </Link>
 
-            {/* Primary CTA */}
-            <Link href="/quote" className="btn hidden lg:inline-flex">
+            <Link
+              href="/quote"
+              onClick={(e) => {
+                if (pathname === '/') {
+                  e.preventDefault()
+                  window.dispatchEvent(new CustomEvent('ecoshift:open-quote'))
+                }
+              }}
+              className={`${btnPrimary} hidden rounded-full lg:inline-flex`}
+            >
               Request a Quote
-              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
 
-            {/* Hamburger */}
             <button
               type="button"
               onClick={() => setOpen(o => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-10 w-10 items-center justify-center border border-rule bg-white/80 text-ink backdrop-blur-sm transition-colors hover:border-brand-600 hover:text-brand-700 lg:hidden"
-              style={{ borderRadius: 'var(--radius)' }}
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 lg:hidden ${
+                scrolled
+                  ? 'border border-slate-200 bg-white text-slate-700 hover:border-brand-600 hover:text-brand-700'
+                  : 'border border-white/40 bg-white/10 text-white shadow-[0_2px_10px_rgba(0,0,0,0.25)] backdrop-blur-sm [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] hover:bg-white/20'
+              }`}
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile drawer ── */}
+      {/* Mobile drawer — slides in from the right */}
+      <div
+        aria-hidden={!open}
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 lg:hidden ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
       <div
         id="mobile-menu"
         aria-hidden={!open}
-        className={`fixed inset-x-0 top-20 z-40 border-b border-rule bg-paper transition-all duration-200 lg:hidden ${
-          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0 pointer-events-none'
+        className={`fixed right-0 top-0 z-50 flex h-full w-72 max-w-[85vw] flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 ease-in-out lg:hidden ${
+          open ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <nav aria-label="Mobile" className="container flex flex-col divide-y divide-rule pb-6">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+          <span className="text-sm font-bold uppercase tracking-wider text-slate-800">Menu</span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+        <nav aria-label="Mobile" className="flex flex-1 flex-col divide-y divide-slate-200 overflow-y-auto px-5">
           {NAV.map(({ href, label }) => {
             const on = active(pathname, href)
             return (
@@ -170,25 +199,28 @@ export default function Header() {
                 key={href}
                 href={href}
                 aria-current={on ? 'page' : undefined}
-                className={`flex items-center justify-between py-4 text-base font-semibold transition-colors ${
-                  on ? 'text-brand-700' : 'text-ink'
-                }`}
+                className={`py-4 text-base font-medium ${on ? 'text-brand-700' : 'text-slate-700'}`}
               >
-                <span className="flex items-center gap-2">
-                  {on && <span className="inline-block h-1.5 w-1.5 bg-brand-600" aria-hidden="true" />}
-                  {label}
-                </span>
-                <ArrowRight className="h-4 w-4 text-zinc-400" />
+                {label}
               </Link>
             )
           })}
-          <div className="pt-5">
-            <Link href="/quote" className="btn w-full justify-center">
-              Request a Quote
-              {count > 0 && <span className="ml-1 opacity-75">({qLabel})</span>}
-            </Link>
-          </div>
         </nav>
+        <div className="border-t border-slate-200 p-5">
+          <Link
+            href="/quote"
+            onClick={(e) => {
+              if (pathname === '/') {
+                e.preventDefault()
+                setOpen(false)
+                window.dispatchEvent(new CustomEvent('ecoshift:open-quote'))
+              }
+            }}
+            className={`${btnPrimary} w-full rounded-full`}
+          >
+            Request a Quote{qLabel ? ` (${qLabel})` : ''}
+          </Link>
+        </div>
       </div>
     </>
   )

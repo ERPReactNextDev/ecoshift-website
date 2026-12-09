@@ -1,0 +1,7 @@
+{
+  "task_id": "task-oko-redesign",
+  "task_description": "Revise ALL pages and components of the Ecoshift Corporation Next.js website to use an ÖKO-inspired design system with Ecoshift's green-based brand palette. UI-only change — all existing logic (quote basket, Supabase, Jaries API) is preserved.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}

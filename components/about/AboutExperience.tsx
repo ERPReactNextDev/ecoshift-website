@@ -6,7 +6,7 @@ import type { AboutData } from './world/data'
 
 const World3D = dynamic(() => import('./World3D'), {
   ssr: false,
-  loading: () => <div className="mt-5 flex h-[70svh] items-center justify-center rounded-3xl bg-[#04110a] text-sm font-semibold text-zinc-300">Loading 3D scene…</div>
+  loading: () => <div className="mt-5 flex h-[70svh] items-center justify-center bg-[#04110a] text-sm font-semibold text-zinc-300">Loading 3D scene…</div>
 })
 
 /** WebGL2 + no reduced-motion + not on a data saver. Anything else gets the regular page. */

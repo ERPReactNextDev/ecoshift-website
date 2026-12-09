@@ -70,7 +70,7 @@ const ICONS: Record<IconKey, LucideIcon> = {
 }
 
 const kindLabel = { office: 'Office', warehouse: 'Warehouse', branch: 'Branch' } as const
-const glass = 'rounded-2xl border border-white/10 bg-black/50 backdrop-blur-md'
+const glass = 'border border-white/10 bg-black/50 backdrop-blur-md'
 
 function Chip({ children, active }: { children: ReactNode; active?: boolean }) {
   return (
@@ -98,7 +98,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
   pRef.current = p
   const labelRefs = useRef<(HTMLElement | null)[]>([])
   const [ready, setReady] = useState(false)
-  const { milestones, regions, durability } = data
+  const { milestones = [], regions = [], durability = [] } = data ?? {}
 
   useEffect(() => {
     let cancelled = false
@@ -113,7 +113,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
         world = createWorld({
           canvas: canvasRef.current,
           getProgress: () => pRef.current,
-          milestoneCount: milestones.length,
+          milestoneCount: milestones?.length ?? 0,
           labelEls: labelRefs.current
         })
         setReady(true)
@@ -224,7 +224,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name} ${b.address}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 transition-colors hover:border-amber-300/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="group flex items-start justify-between gap-3 border border-white/10 bg-white/5 px-3 py-2 transition-colors hover:border-amber-300/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
               >
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold">
@@ -330,7 +330,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
               const Icon = ICONS[c.icon]
               return (
                 <li key={c.title} className={`${glass} p-3 sm:p-5`} style={item(k)}>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-emerald-500 text-white sm:h-11 sm:w-11">
+                  <span className="flex h-9 w-9 items-center justify-center bg-gradient-to-br from-brand-600 to-emerald-500 text-white sm:h-11 sm:w-11">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-2 text-sm font-bold sm:mt-3 sm:text-lg">{c.title}</h3>
@@ -376,7 +376,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
     page = (
       <div className={`${shell} justify-end`}>
         <div className="grid gap-2 sm:gap-4 lg:grid-cols-5">
-          <div className="rounded-2xl bg-gradient-to-br from-brand-600/90 to-emerald-600/90 p-4 shadow-xl backdrop-blur-md sm:p-8 lg:col-span-3" style={item(0)}>
+          <div className="bg-gradient-to-br from-brand-600/90 to-emerald-600/90 p-4 shadow-xl backdrop-blur-md sm:p-8 lg:col-span-3" style={item(0)}>
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-emerald-100">Our mission</p>
             <p className="mt-2 text-base font-bold leading-snug tracking-tight sm:mt-3 sm:text-2xl lg:text-3xl">{data.mission}</p>
           </div>
@@ -406,7 +406,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
             return (
               <li key={c.title} className={`${glass} p-3 sm:p-6`} style={item(k)}>
                 <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-amber-300 sm:h-14 sm:w-14 sm:rounded-2xl">
+                  <span className="flex h-10 w-10 items-center justify-center bg-white/10 text-amber-300 sm:h-14 sm:w-14">
                     <Icon className="h-5 w-5 sm:h-7 sm:w-7" aria-hidden="true" />
                   </span>
                   <span className="text-3xl font-extrabold text-white/15 sm:text-5xl">{c.step}</span>
@@ -426,7 +426,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
         <ul className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
           {data.community.map((c, k) => (
             <li key={c.tag} style={item(k)}>
-              <figure className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-gradient-to-br from-brand-900 to-emerald-900 sm:aspect-[4/3]">
+              <figure className="relative aspect-[16/11] overflow-hidden bg-gradient-to-br from-brand-900 to-emerald-900 sm:aspect-[4/3]">
                 <Image src={c.image} alt="" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" aria-hidden="true" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
@@ -464,7 +464,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
   }
 
   return (
-    <div className="relative h-full overflow-hidden rounded-3xl bg-[#04110a] text-white">
+    <div className="relative h-full overflow-hidden bg-[#04110a] text-white">
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="Interactive 3D tour of Ecoshift: from our first lamp to roadside installation" />
 
       {!ready && (
@@ -506,7 +506,7 @@ function Stage({ p, data, onFail }: Props & { p: number }) {
       {page && <div className="absolute inset-0 z-10">{page}</div>}
 
       {card && (
-        <div className="pointer-events-auto absolute inset-x-3 bottom-3 z-10 rounded-2xl border border-white/10 bg-black/55 p-4 backdrop-blur-md sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[27rem] sm:p-5">
+        <div className="pointer-events-auto absolute inset-x-3 bottom-3 z-10 border border-white/10 bg-black/55 p-4 backdrop-blur-md sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[27rem] sm:p-5">
           <p className={eyebrowCls}>{card.eyebrow}</p>
           <div key={`${chapter.id}-${card.step}`} style={{ animation: 'ecoFade .45s ease both' }}>
             <h3 className="mt-1 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">{card.title}</h3>

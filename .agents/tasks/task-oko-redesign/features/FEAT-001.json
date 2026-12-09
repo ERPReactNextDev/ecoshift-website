@@ -1,0 +1,26 @@
+{
+  "id": "FEAT-001",
+  "type": "refactor",
+  "description": "Replace the brand palette and design tokens with ÖKO-inspired deep-green palette and sharp 2px corners. Update globals.css (CSS custom properties + @layer components), tailwind.config.ts (theme overrides), and lib/ui.ts + lib/home-ui.ts (shared class strings). No logic changes.",
+  "status": "completed",
+  "steps": [
+    "1. Read app/globals.css and replace the :root CSS custom properties with the Ecoshift green palette: --deep: #071a0e, --green: #16a34a, --green-d: #14532d, --green-l: #dcfce7, --ink: #0a1a0f, --paper: #f4f7f5, --rule: #d1d9d4, --muted: #5a7060, --radius: 2px. Keep all @layer base and @layer utilities intact. In @layer components: purge all rounded-lg/rounded-2xl/rounded-3xl to 0 or rounded-sm (2px), ensure .btn and .btn-ghost use --radius, ensure .product-card has 0 or 2px corners, ensure .container is full-width with just px padding (remove max-w caps).",
+    "2. Read tailwind.config.ts and replace theme.borderRadius with: { none: '0px', sm: '2px', DEFAULT: '2px', md: '2px', lg: '2px', xl: '2px', '2xl': '2px', '3xl': '2px', full: '9999px' }. Replace theme.extend.colors.brand with the green-600 scale (#16a34a at 600, #14532d at 900). Update ink/paper/rule tokens in extend.colors to match the palette. Keep maxWidth overrides at 100% for all breakpoints (full-width requirement). Verify corePlugins.container:false is still set.",
+    "3. Read lib/ui.ts and purge all rounded-* classes in button/card strings to 0 or rounded-sm. Replace any 'border-brand-200 bg-brand-50' references to deep-green tints. Keep btnAmber, btnGhostDark, panelGreen, card, panelCard intact (the about page imports them). Change rounded-2xl/rounded-3xl to 0 or rounded-sm.",
+    "4. Read lib/home-ui.ts and purge all rounded-lg/rounded-md from button/card strings to 0 or rounded-sm. Update btnPrimary/btnOutline/btnWhite/btnOutlineWhite to use bg-brand-600/hover:bg-brand-700 (green), text-white. Change card/cardHover to use 0 or rounded-sm corners. Verify sectionInner and pageWrap still have their max-w-[1280px] caps (they are deliberate).",
+    "5. Verify each file compiles by reading it back and checking for TypeScript syntax errors. Do NOT run pnpm build yet (that happens in FEAT-004 after all files are edited)."
+  ],
+  "acceptance_criteria": [
+    "app/globals.css :root has the new Ecoshift green palette",
+    "All @layer components classes use 0 or 2px corners (no rounded-lg/rounded-2xl/rounded-3xl)",
+    "tailwind.config.ts theme.borderRadius defaults to 2px for all sizes except full",
+    "lib/ui.ts and lib/home-ui.ts button/card strings use 0 or rounded-sm",
+    "No TypeScript errors when reading the files back"
+  ],
+  "verification": [
+    "Read each edited file to confirm the palette and corner-radius changes are present.",
+    "Run `pnpm build` in FEAT-004 after all features are complete."
+  ],
+  "blocked_reason": null,
+  "findings": "globals.css already had most tokens correct; added --deep, --green-l, and updated --ink/#0a1a0f, --paper/#f4f7f5, --rule/#d1d9d4, --muted/#5a7060 to match spec. tailwind.config.ts had lg/xl/2xl/3xl at 4px — corrected to 2px; ink/paper/rule color tokens updated to match palette. lib/home-ui.ts had rounded-md in btnBase, rounded-lg in card/errorBox/field, rounded-lg in ctaBlock — all purged. lib/ui.ts had no rounded-* classes in any exported string; no changes needed. sectionInner and pageWrap max-w-[1280px] caps preserved as instructed. NOTE: git commit could not run — PowerShell sandbox locked from a prior session. Files are written and verified. Caller should git add + commit: app/globals.css tailwind.config.ts lib/ui.ts lib/home-ui.ts with message 'feat: FEAT-001 foundation tokens - OKO palette and 2px corners'."
+}

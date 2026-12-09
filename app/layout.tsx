@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import './globals.css'
 import { QuoteProvider } from '@/lib/quote-context'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ScrollToTop from '@/components/ScrollToTop'
+import RouteProgress from '@/components/RouteProgress'
 import Script from 'next/script'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
@@ -56,10 +58,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <QuoteProvider>
           <div className="flex flex-col min-h-screen">
             <Header />
-            <main className="flex-1 pt-20">{children}</main>
+            <main className="flex-1 pt-24">{children}</main>
             <Footer />
           </div>
           <ScrollToTop />
+          <Suspense fallback={null}>
+            <RouteProgress />
+          </Suspense>
         </QuoteProvider>
 
         {gaId && (

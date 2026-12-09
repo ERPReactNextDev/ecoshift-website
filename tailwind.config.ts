@@ -8,43 +8,41 @@ const config: Config = {
     './lib/**/*.{js,ts,jsx,tsx,mdx}'
   ],
   theme: {
-    // Sharp corners everywhere — no rounded by default
     borderRadius: {
       none:    '0px',
-      sm:      '2px',
-      DEFAULT: '2px',
-      md:      '2px',
-      lg:      '4px',
-      xl:      '4px',
-      '2xl':   '4px',
-      '3xl':   '4px',
-      full:    '9999px'  // pill — use deliberately
+      sm:      '0.25rem',
+      DEFAULT: '0.25rem',
+      md:      '0.375rem',
+      lg:      '0.5rem',
+      xl:      '0.75rem',
+      '2xl':   '1rem',
+      '3xl':   '1.5rem',
+      full:    '9999px'
     },
 
-    // Override ALL built-in max-width caps so max-w-* = full width
     maxWidth: {
       none:        'none',
-      xs:          '100%',
-      sm:          '100%',
-      md:          '100%',
-      lg:          '100%',
-      xl:          '100%',
-      '2xl':       '100%',
-      '3xl':       '100%',
-      '4xl':       '100%',
-      '5xl':       '100%',
-      '6xl':       '100%',
-      '7xl':       '100%',
+      xs:          '20rem',
+      sm:          '24rem',
+      md:          '28rem',
+      lg:          '32rem',
+      xl:          '36rem',
+      '2xl':       '42rem',
+      '3xl':       '48rem',
+      '4xl':       '56rem',
+      '5xl':       '64rem',
+      '6xl':       '72rem',
+      '7xl':       '80rem',
       full:        '100%',
       min:         'min-content',
       max:         'max-content',
       fit:         'fit-content',
-      prose:       '65ch',           // keep prose readable
-      'screen-sm': '100%',
-      'screen-md': '100%',
-      'screen-lg': '100%',
-      'screen-xl': '100%',
-      'screen-2xl':'100%',
+      prose:       '65ch',
+      'screen-sm': '640px',
+      'screen-md': '768px',
+      'screen-lg': '1024px',
+      'screen-xl': '1280px',
+      'screen-2xl':'1536px',
     },
 
     extend: {
@@ -62,9 +60,9 @@ const config: Config = {
           900: '#14532d',
           950: '#052e16'
         },
-        ink:   '#0e1a14',
-        paper: '#f5f4f0',
-        rule:  '#d4d0c8',
+        ink:   '#0a1a0f',
+        paper: '#f4f7f5',
+        rule:  '#d1d9d4',
       },
       fontFamily: {
         mono: ['ui-monospace', 'Cascadia Code', 'Fira Code', 'monospace']

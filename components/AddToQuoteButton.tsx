@@ -40,41 +40,41 @@ export default function AddToQuoteButton({ product, variant = 'stepper' }: Props
     )
   }
 
-  // Nothing in the quote yet: single call-to-action
+  // Nothing in the quote yet: single call-to-action (same size and style on every card)
   if (quantity === 0) {
     return (
       <button
         type="button"
         onClick={() => handleQuantityChange(1)}
         aria-label={`Add ${product.name} to quote`}
-        className="group/btn flex w-full items-center justify-center gap-2 bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1"
+        className="flex h-11 w-full items-center justify-center gap-2 rounded-sm bg-brand-600 px-4 text-sm font-medium text-white transition-colors hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2"
       >
-        <ShoppingCart className="h-4 w-4 transition-transform group-hover/btn:-rotate-6" aria-hidden="true" />
+        <ShoppingCart className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         Add to Quote
       </button>
     )
   }
 
-  // Already in the quote: quantity stepper
+  // Already in the quote: quantity stepper (same height as the button above, so cards don't jump)
   return (
     <div
       role="group"
       aria-label={`${product.name} quantity`}
-      className="flex items-stretch overflow-hidden border border-brand-600/30 bg-brand-50 text-brand-800"
+      className="flex h-11 items-stretch overflow-hidden rounded-sm border border-brand-600/40 bg-brand-50 text-brand-700"
     >
       <button
         type="button"
         onClick={() => handleQuantityChange(quantity - 1)}
         aria-label={quantity === 1 ? `Remove ${product.name} from quote` : 'Decrease quantity'}
-        className="flex w-11 items-center justify-center transition-colors hover:bg-brand-100 hover:text-red-600 focus:outline-none focus-visible:bg-brand-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
+        className="flex w-11 items-center justify-center transition-colors hover:bg-brand-100 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-300"
       >
         {quantity === 1 ? <Trash2 className="h-4 w-4" aria-hidden="true" /> : <Minus className="h-4 w-4" aria-hidden="true" />}
       </button>
 
-      <div className="flex flex-1 flex-col items-center justify-center py-1.5 leading-none" aria-live="polite">
-        <span className="text-sm font-bold tabular-nums">{quantity}</span>
-        <span className="mt-0.5 flex items-center gap-0.5 text-[0.62rem] font-semibold uppercase tracking-wide text-brand-700/80">
-          <Check className="h-2.5 w-2.5" aria-hidden="true" /> In quote
+      <div className="flex flex-1 items-center justify-center gap-1.5 text-sm" aria-live="polite">
+        <span className="font-semibold tabular-nums">{quantity}</span>
+        <span className="flex items-center gap-1 text-xs font-medium text-brand-700/80">
+          <Check className="h-3 w-3" aria-hidden="true" /> In quote
         </span>
       </div>
 
@@ -83,7 +83,7 @@ export default function AddToQuoteButton({ product, variant = 'stepper' }: Props
         onClick={() => handleQuantityChange(quantity + 1)}
         disabled={quantity >= MAX_QTY}
         aria-label="Increase quantity"
-        className="flex w-11 items-center justify-center transition-colors hover:bg-brand-100 focus:outline-none focus-visible:bg-brand-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex w-11 items-center justify-center transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-300 disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Plus className="h-4 w-4" aria-hidden="true" />
       </button>

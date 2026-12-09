@@ -6,13 +6,15 @@
 /* Design tokens                                                        */
 /* ------------------------------------------------------------------ */
 :root {
+  --deep:    #071a0e;
   --green:   #16a34a;
   --green-d: #14532d;
-  --ink:     #0e1a14;
-  --paper:   #f5f4f0;
-  --rule:    #d4d0c8;
-  --muted:   #6b7280;
-  --radius:  2px;
+  --green-l: #dcfce7;
+  --ink:     #0a1a0f;
+  --paper:   #f4f7f5;
+  --rule:    #d1d9d4;
+  --muted:   #5a7060;
+  --radius:  0.5rem;
 }
 
 /* ------------------------------------------------------------------ */
@@ -178,3 +180,17 @@
 ::-webkit-scrollbar-track { background: var(--paper); }
 ::-webkit-scrollbar-thumb { background: var(--rule); }
 ::-webkit-scrollbar-thumb:hover { background: #a8a8a0; }
+
+/* ------------------------------------------------------------------ */
+/* Marquee (clients logo strip)                                        */
+/* ------------------------------------------------------------------ */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 50s linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee 60s linear infinite reverse;
+}
