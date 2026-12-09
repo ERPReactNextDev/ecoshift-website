@@ -146,7 +146,7 @@ async function fetchSiteConnections(): Promise<SiteConnectionsResult> {
 // Next.js data cache: the root layout awaits this on every page, so cache the
 // Supabase lookup across requests/restarts instead of hitting the DB each time.
 const fetchSiteConnectionsCached = unstable_cache(fetchSiteConnections, ['site-connections'], {
-  revalidate: 300
+  revalidate: 60
 })
 
 export async function getSiteConnections(force = false): Promise<SiteConnectionsResult> {
