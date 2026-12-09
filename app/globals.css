@@ -195,6 +195,35 @@
     border-color: var(--green);
     box-shadow: 0 4px 20px 0 rgba(22, 163, 74, 0.10);
   }
+  .product-card-quote-actions {
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.5rem);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+  .product-card:focus-within .product-card-quote-actions {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .product-card:hover .product-card-quote-actions {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  }
+  @media (hover: none) {
+    .product-card-quote-actions {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  }
 
   /* Section container — full width with consistent padding */
   .container {

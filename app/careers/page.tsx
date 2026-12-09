@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ArrowUpRight, Clock, Leaf, MapPin } from 'lucide-react'
+import { ArrowUpRight, Clock, MapPin } from 'lucide-react'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
@@ -51,11 +51,12 @@ export default async function CareersPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} path="/careers" />
 
       <PageHero
-        variant="green"
+        variant="light"
         eyebrow="Careers at Ecoshift"
-        title={<>Help us light the way to a <Glow light>greener future</Glow></>}
+        title={<>Help us light the way to a <Glow>greener future</Glow></>}
         description="We're always looking for talented people who share our commitment to sustainable energy"
         compact
+        showDecorativeRings={false}
       >
         <a href="#openings" className={btnAmber}>
           See open roles
@@ -119,12 +120,10 @@ export default async function CareersPage() {
       {/* General application */}
       <section className="mt-16 sm:mt-24" aria-labelledby="general-app">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-emerald-600 px-6 py-12 text-center sm:px-12 sm:py-14">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-48 w-[36rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
-            <div className="relative mx-auto max-w-2xl">
-              <Leaf className="mx-auto h-8 w-8 text-emerald-200" aria-hidden="true" />
-              <h2 id="general-app" className="mt-3 text-3xl font-extrabold tracking-tight text-white">Don&rsquo;t see the right role?</h2>
-              <p className="mt-3 text-brand-50">Send us your resume and we&rsquo;ll reach out when a matching position opens</p>
+          <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-5 py-10 sm:px-10 sm:py-14">
+            <div className="max-w-3xl">
+              <h2 id="general-app" className="text-3xl font-extrabold tracking-tight text-zinc-900">Don&rsquo;t see the right role?</h2>
+              <p className="mt-3 text-zinc-600">Send us your resume and we&rsquo;ll reach out when a matching position opens</p>
               <a
                 href="mailto:careers@ecoshift.com?subject=General%20Application"
                 className={`${btnAmber} mt-7`}

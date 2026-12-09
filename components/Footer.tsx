@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 const EXPLORE = [
   { label: 'All Products',    href: '/products' },
-  { label: 'Request a Quote', href: '/quote' },
+  { label: 'Get a Free Quote', href: '/quote' },
   { label: 'Projects',        href: '/projects' },
   { label: 'Blog',            href: '/blog' },
 ]
@@ -125,7 +125,7 @@ export default function Footer() {
               Need a quote for your next project? We&rsquo;ll respond within one business day
             </p>
             <Link href="/quote" className="btn w-full justify-center">
-              Request a Quote
+              Get a Free Quote
             </Link>
           </div>
         </div>

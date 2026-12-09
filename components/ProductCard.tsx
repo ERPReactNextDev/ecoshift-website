@@ -30,7 +30,7 @@ export default function ProductCard({ product }: { product: Product }) {
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
             loading="lazy"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="object-contain transition-transform duration-300 ease-out group-hover:scale-105"
           />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center bg-zinc-100">
@@ -54,7 +54,7 @@ export default function ProductCard({ product }: { product: Product }) {
       </Link>
 
       {/* ── Info block ── */}
-      <div className="flex flex-1 flex-col gap-1.5 p-4">
+      <div className="flex flex-1 flex-col gap-1.5 p-4 pb-20">
         {/* Mono item code */}
         {code && (
           <p className="mono-tag">{code}</p>
@@ -75,21 +75,17 @@ export default function ProductCard({ product }: { product: Product }) {
           <p className="flex-1 text-xs leading-relaxed text-zinc-500 line-clamp-2">{desc}</p>
         )}
 
-        {/* Price — hard divider, not a card */}
-        <div className="mt-auto border-t border-rule pt-3">
-          {hasPrice ? (
+        {/* Only show a price when one is available. */}
+        {hasPrice && (
+          <div className="mt-auto border-t border-rule pt-3">
             <span className="text-base font-extrabold tracking-tight text-ink">
               ₱{product.regularPrice.toLocaleString('en-PH', { minimumFractionDigits: 2 })}
             </span>
-          ) : (
-            <span className="text-sm font-bold text-brand-700">Price on request</span>
-          )}
-        </div>
-
-        {/* CTA — relative z-index above the stretched link */}
-        <div className="relative z-10 mt-2">
-          <AddToQuoteButton product={product} variant="stepper" />
-        </div>
+          </div>
+        )}
+      </div>
+      <div className="product-card-quote-actions">
+        <AddToQuoteButton product={product} variant="stepper" />
       </div>
     </article>
   )
