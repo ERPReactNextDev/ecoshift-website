@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 export async function GET() {
   try {
-    const { url, state } = getGSCAuthUrl()
+    const { url, state } = await getGSCAuthUrl()
     return NextResponse.json({ url, state })
   } catch (error) {
     console.error('GSC auth error:', error)
