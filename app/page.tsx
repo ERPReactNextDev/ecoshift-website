@@ -121,23 +121,23 @@ export default async function HomePage() {
           {lines.map(({ tag, cta, title, text, points, featured }, i) => (
             <Reveal key={tag} delay={i * 100} className="h-full">
               <div
-                className={`h-full rounded-2xl border p-8 transition-colors duration-200 hover:border-brand-400 sm:p-10 ${
+                className={`h-full rounded-2xl border p-8 transition-colors duration-200 sm:p-10 ${
                   featured
-                    ? 'border-brand-200 bg-brand-50'
-                    : 'border-zinc-200 bg-white'
+                    ? 'border-brand-600 bg-brand-600 text-white hover:border-brand-700 hover:bg-brand-700'
+                    : 'border-zinc-200 bg-zinc-50 text-zinc-900 hover:border-brand-300'
                 }`}
               >
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">{tag}</p>
-                <h3 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-3xl">{title}</h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600 sm:text-base">{text}</p>
-                <ul className="mt-5 list-inside list-disc space-y-2 text-sm font-medium text-zinc-800 marker:text-brand-600">
+                <p className={`text-xs font-bold uppercase tracking-[0.18em] ${featured ? 'text-emerald-100' : 'text-brand-700'}`}>{tag}</p>
+                <h3 className={`mt-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl ${featured ? 'text-white' : 'text-zinc-900'}`}>{title}</h3>
+                <p className={`mt-3 max-w-md text-sm leading-relaxed sm:text-base ${featured ? 'text-white/85' : 'text-zinc-600'}`}>{text}</p>
+                <ul className={`mt-5 list-inside list-disc space-y-2 text-sm font-medium ${featured ? 'text-white marker:text-emerald-200' : 'text-zinc-800 marker:text-brand-600'}`}>
                   {points.map(p => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
                 <Link
                   href="/products"
-                  className="mt-7 inline-flex text-sm font-bold text-brand-700 underline-offset-4 hover:underline"
+                  className={`mt-7 inline-flex text-sm font-bold underline-offset-4 hover:underline ${featured ? 'text-white' : 'text-brand-700'}`}
                 >
                   {cta}
                 </Link>
@@ -234,7 +234,7 @@ export default async function HomePage() {
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="cta-heading">
         <Reveal>
-          <div className="rounded-3xl border border-zinc-200 bg-brand-50 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-6 py-12 text-center sm:px-12 sm:py-16">
             <div className="mx-auto max-w-3xl">
               <h2 id="cta-heading" className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
                 Ready to save on <span className="italic text-brand-700">energy</span>?

@@ -311,7 +311,7 @@ export default async function ProductsPage({ searchParams }: Props) {
         {/* Desktop: filter sidebar on the RIGHT. Scrolls on its own. */}
         {productCategories.length > 0 && (
           <aside className="hidden lg:block" aria-label="Product filters">
-            <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-3">
+            <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-3">
               {productCategories.length > 0 && (
                 <nav aria-label="Product categories">
                   <div className="sticky -top-3 z-20 -mx-3 -mt-3 border-b border-zinc-100 bg-white px-3 pb-2 pt-3">

@@ -99,9 +99,10 @@ async function loadBlogPosts(): Promise<BlogPost[]> {
     headers: { 'X-API-Key': ECOSHIFT_JARIES_API_KEY },
     cache: 'no-store'
   })
+
   if (!response.ok) {
-    const body = await response.text()
-    throw new Error(`JARIS blogs API ${response.status}: ${body.slice(0, 200)}`)
+    // Hindi na dina-dump ang buong HTML sa log; origin at path lang ang ipapakita
+    throw new Error(`JARIS blogs API ${response.status} at ${url.origin}${url.pathname}`)
   }
 
   const payload: unknown = await response.json()
@@ -126,8 +127,16 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
         return data
       })
       .catch(error => {
-        console.error('[blogs] Scoped JARIS API load failed:', error)
-        throw error
+        // console.warn imbes na console.error para hindi lumabas ang red overlay
+        console.warn(
+          '[blogs] load failed, using fallback:',
+          error instanceof Error ? error.message.slice(0, 200) : error
+        )
+        // Gamitin ang huling good data, o empty array kung wala pa
+        const fallback = g.__ecoBlogs?.data ?? []
+        // I-cache ang fallback para hindi paulit-ulit tinatamaan ang API
+        g.__ecoBlogs = { data: fallback, ts: Date.now() }
+        return fallback
       })
       .finally(() => {
         g.__ecoBlogsInflight = undefined

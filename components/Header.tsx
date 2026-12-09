@@ -131,7 +131,7 @@ export default function Header() {
     <>
       {/* ── Top bar ── */}
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerClass}`}>
-        <div className="container flex h-[4.5rem] items-center gap-4">
+        <div className="mx-auto flex h-[4.5rem] w-full max-w-none items-center gap-4 px-4 sm:px-6 lg:px-8">
 
           {/* Logo */}
           <Link href="/" className="shrink-0" aria-label="Ecoshift Corporation — Home">
@@ -262,8 +262,8 @@ export default function Header() {
                                   onMouseDown={event => event.preventDefault()}
                                   onMouseEnter={() => setActiveCategoryIndex(index)}
                                   onClick={() => selectProductCategory(category)}
-                                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm capitalize text-zinc-700 transition-colors hover:bg-brand-50 hover:text-brand-800 ${
-                                    index === activeCategoryIndex ? 'bg-brand-50 text-brand-800' : ''
+                                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm capitalize transition-colors hover:bg-brand-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                                    index === activeCategoryIndex ? 'bg-brand-600 text-white' : 'text-zinc-700'
                                   }`}
                                 >
                                   <span>{category.toLowerCase()}</span>

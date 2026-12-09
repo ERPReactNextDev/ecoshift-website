@@ -43,8 +43,9 @@ export default async function CareersPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} />
 
       <PageHero
+        variant="green"
         eyebrow="Careers at Ecoshift"
-        title={<>Help us light the way to a <Glow>greener future</Glow></>}
+        title={<>Help us light the way to a <Glow light>greener future</Glow></>}
         description="We're always looking for talented people who share our commitment to sustainable energy"
         compact
       >
