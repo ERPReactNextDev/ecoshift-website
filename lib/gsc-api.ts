@@ -178,55 +178,6 @@ export async function fetchGSCAnalytics(
 
   const data = await response.json()
   const rows = data.rows || []
-}
-
-/**
- * Save GSC config to database
- */
-export async function setGSCConfig(
-  clientId: string,
-  clientSecret: string,
-  siteUrl: string
-): Promise<{ success: boolean; error?: string }> {
-  if (!clientId.trim() || !clientSecret.trim()) {
-    return { success: false, error: 'Client ID and Client Secret are required' }
-  }
-
-  const { error } = await supabaseAdmin
-    .from('gsc_config')
-    .upsert(
-      {
-        client_id: clientId.trim(),
-        client_secret: clientSecret.trim(),
-        site_url: siteUrl.trim() || 'sc-domain:ecoshift-corporation.vercel.app',
-        updated_at: new Date().toISOString()
-      },
-      { onConflict: 'id' }
-    )
-
-  if (error) {
-    console.error('Failed to save GSC config:', error)
-    return { success: false, error: error.message }
-  }
-
-  return { success: true }
-}
-
-/**
- * Get current GSC config (without secrets)
- */
-export async function getGSCConfigPublic(): Promise<{ configured: boolean; siteUrl: string }> {
-  const { data, error } = await supabaseAdmin
-    .from('gsc_config')
-    .select('site_url')
-    .single()
-
-  if (error || !data) {
-    return { configured: false, siteUrl: '' }
-  }
-
-  return { configured: true, siteUrl: data.site_url }
-}
 
   // Calculate totals
   let totalImpressions = 0
@@ -305,4 +256,52 @@ export async function getGSCConfigPublic(): Promise<{ configured: boolean; siteU
     topPages,
     topQueries
   }
+}
+
+/**
+ * Save GSC config to database
+ */
+export async function setGSCConfig(
+  clientId: string,
+  clientSecret: string,
+  siteUrl: string
+): Promise<{ success: boolean; error?: string }> {
+  if (!clientId.trim() || !clientSecret.trim()) {
+    return { success: false, error: 'Client ID and Client Secret are required' }
+  }
+
+  const { error } = await supabaseAdmin
+    .from('gsc_config')
+    .upsert(
+      {
+        client_id: clientId.trim(),
+        client_secret: clientSecret.trim(),
+        site_url: siteUrl.trim() || 'sc-domain:ecoshift-corporation.vercel.app',
+        updated_at: new Date().toISOString()
+      },
+      { onConflict: 'id' }
+    )
+
+  if (error) {
+    console.error('Failed to save GSC config:', error)
+    return { success: false, error: error.message }
+  }
+
+  return { success: true }
+}
+
+/**
+ * Get current GSC config (without secrets)
+ */
+export async function getGSCConfigPublic(): Promise<{ configured: boolean; siteUrl: string }> {
+  const { data, error } = await supabaseAdmin
+    .from('gsc_config')
+    .select('site_url')
+    .single()
+
+  if (error || !data) {
+    return { configured: false, siteUrl: '' }
+  }
+
+  return { configured: true, siteUrl: data.site_url }
 }
