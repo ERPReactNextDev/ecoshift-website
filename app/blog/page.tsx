@@ -7,15 +7,24 @@ import Reveal from '@/components/Reveal'
 import BlogPageTransition from '@/components/BlogPageTransition'
 import { getBlogPosts } from '@/lib/blog-data'
 import { SITE_URL } from '@/lib/site'
+import { buildSocialMeta } from '@/lib/social-meta'
 
 const siteUrl = SITE_URL
 const POSTS_PER_PAGE = 3
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
+const { openGraph, twitter } = buildSocialMeta({
+  path: '/blog',
+  title: 'Blog | Ecoshift Corporation',
+  description: 'Insights and guides on energy-efficient lighting, LED retrofits, smart lighting controls, and best practices',
+  type: 'website'
+})
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'Insights and guides on energy-efficient lighting, LED retrofits, smart lighting controls, and best practices',
-  alternates: { canonical: `${siteUrl}/blog` }
+  alternates: { canonical: `${siteUrl}/blog` },
+  openGraph,
+  twitter
 }
 
 interface Props {
@@ -58,7 +67,7 @@ export default async function BlogPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} path="/blog" />
 
       <header className="mt-4 sm:mt-5">
         <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-700">

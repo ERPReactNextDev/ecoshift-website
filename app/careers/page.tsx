@@ -4,15 +4,23 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
 import { SITE_URL } from '@/lib/site'
+import { buildSocialMeta } from '@/lib/social-meta'
 import { eyebrow, h2, btnGreen, btnAmber } from '@/lib/ui'
 import { getCareerVacancies, type CareerVacancy } from '@/lib/careers'
 import Link from 'next/link'
 
 const siteUrl = SITE_URL
+const { openGraph, twitter } = buildSocialMeta({
+  path: '/careers',
+  title: 'Careers | Ecoshift Corporation',
+  description: 'Join the Ecoshift Corporation team. Explore open positions in sales, engineering, project coordination, and operations across our branches nationwide'
+})
 export const metadata: Metadata = {
   title: 'Careers',
   description: 'Join the Ecoshift Corporation team. Explore open positions in sales, engineering, project coordination, and operations across our branches nationwide',
-  alternates: { canonical: `${siteUrl}/careers` }
+  alternates: { canonical: `${siteUrl}/careers` },
+  openGraph,
+  twitter
 }
 
 function toTitleCase(value: string): string {
@@ -40,7 +48,7 @@ export default async function CareersPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} path="/careers" />
 
       <PageHero
         variant="green"

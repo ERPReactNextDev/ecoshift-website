@@ -10,17 +10,25 @@ import MobileCategoryFilter from '@/components/MobileCategoryFilter'
 import FloatingProductSearch from '@/components/FloatingProductSearch'
 import ScrollToTopOnCategoryChange from '@/components/ScrollToTopOnCategoryChange'
 import { SITE_URL } from '@/lib/site'
+import { buildSocialMeta } from '@/lib/social-meta'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 const siteUrl = SITE_URL
 
+const { openGraph, twitter } = buildSocialMeta({
+  path: '/products',
+  title: 'Products | Ecoshift Corporation',
+  description: 'Browse LED and solar lighting products with Ecoshift item codes across all brands. Filter by category or search by name, then request a quote',
+  type: 'website'
+})
 export const metadata: Metadata = {
   title: 'Products',
   description: 'Browse LED and solar lighting products with Ecoshift item codes across all brands. Filter by category or search by name, then request a quote',
   alternates: { canonical: `${siteUrl}/products` },
-  openGraph: { title: 'Products | Ecoshift Corporation', url: `${siteUrl}/products` }
+  openGraph,
+  twitter
 }
 
 const PER_PAGE = 24
@@ -135,7 +143,7 @@ export default async function ProductsPage({ searchParams }: Props) {
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <ScrollToTopOnCategoryChange category={category} />
       <FloatingProductSearch category={category} search={search} sort={sort} />
-      <Breadcrumbs items={breadcrumbs} />
+      <Breadcrumbs items={breadcrumbs} path="/products" />
 
       {/* Slim header: title + centered search (Shopee-style) */}
       <section className={`${panelGreen} mt-4 px-4 py-5 sm:px-10 sm:py-8`}>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, Sun } from 'lucide-react'
 import { getFeaturedProducts } from '@/lib/products'
 import { SITE_URL } from '@/lib/site'
+import { buildSocialMeta } from '@/lib/social-meta'
 import { getBlogPosts } from '@/lib/blog-data'
 import ProductCard from '@/components/ProductCard'
 import HeroBanner from '@/components/HeroBanner'
@@ -11,13 +12,20 @@ import ClientsSection from '@/components/ClientSection'
 import Reveal from '@/components/Reveal'
 import { eyebrow, h2, btnAmber, btnGhostDark, panelEyebrow, panelH2 } from '@/lib/ui'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 const siteUrl = SITE_URL
 
+const { openGraph, twitter } = buildSocialMeta({
+  path: '/',
+  title: 'Ecoshift Corporation — Energy-Efficient Lighting & Electrical Solutions',
+  description: 'Energy-efficient lighting and electrical solutions for businesses across the Philippines.',
+  type: 'website'
+})
 export const metadata: Metadata = {
   alternates: { canonical: siteUrl },
-  openGraph: { url: siteUrl }
+  openGraph,
+  twitter
 }
 
 const perks = [
@@ -60,7 +68,7 @@ function formatDate(iso: string | null) {
 
 export default async function HomePage() {
   const [featuredProducts, blogPosts] = await Promise.all([
-    getFeaturedProducts(8),
+    getFeaturedProducts(8).catch(() => []),
     getBlogPosts()
   ])
   const latestPosts = blogPosts.slice(0, 3)

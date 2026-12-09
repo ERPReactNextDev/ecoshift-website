@@ -23,6 +23,9 @@ import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AddToQuoteButton from '@/components/AddToQuoteButton'
 import ProductGallery from '@/components/ProductGallery'
+import SchemaGraph from '@/components/SchemaGraph'
+import { productEntity } from '@/lib/schema-framework'
+import { buildSocialMeta } from '@/lib/social-meta'
 
 const siteUrl = SITE_URL
 
@@ -45,16 +48,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const product = await getProductBySlug(slug)
   if (!product) return {}
+  const title = product.seo?.title || product.name
+  const description = product.seo?.description || product.itemDescription || ''
+  const { openGraph, twitter } = buildSocialMeta({
+    path: `/products/${slug}`,
+    title,
+    description,
+    image: getOgImages(product)?.[0]?.url ?? null,
+    type: 'product'
+  })
   return {
-    title: product.seo?.title || product.name,
-    description: product.seo?.description || product.itemDescription,
+    title,
+    description,
     alternates: { canonical: `${siteUrl}/products/${slug}` },
-    openGraph: {
-      title: product.seo?.title || product.name,
-      description: product.seo?.description || product.itemDescription,
-      url: `${siteUrl}/products/${slug}`,
-      images: getOgImages(product)
-    }
+    openGraph,
+    twitter
   }
 }
 
@@ -105,28 +113,28 @@ export default async function ProductDetailPage({ params }: Props) {
     { label: product.name }
   ]
 
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
+  const productEntity_ = productEntity({
+    slug,
     name: product.name,
     description: product.itemDescription || product.shortDescription,
-    image: allImages.length ? allImages : undefined,
+    images: allImages.length ? allImages : undefined,
     sku: ecoCode,
-    brand: { '@type': 'Brand', name: STORE_BRAND },
-    offers: hasPrice
-      ? {
-          '@type': 'Offer',
-          price: product.regularPrice,
-          priceCurrency: 'PHP',
-          url: `${siteUrl}/products/${slug}`
-        }
-      : undefined
-  }
+    brandName: STORE_BRAND,
+    price: hasPrice ? product.regularPrice : undefined,
+    availability: 'InStock'
+  })
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 pb-28 sm:px-6 sm:py-8 lg:px-8 lg:pb-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <Breadcrumbs items={breadcrumbs} />
+      <SchemaGraph
+        path={`/products/${slug}`}
+        title={product.name}
+        description={product.shortDescription || product.itemDescription}
+        breadcrumbs={breadcrumbs}
+        pageEntity={productEntity_}
+        includeSite={false}
+      />
+      <Breadcrumbs items={breadcrumbs} schema={false} />
 
       <section className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Gallery with magnifier */}

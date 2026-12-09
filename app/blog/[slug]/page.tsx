@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, CalendarDays, Leaf, UserRound } from 'lucide-react'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import SchemaGraph from '@/components/SchemaGraph'
+import { articleEntity } from '@/lib/schema-framework'
+import { buildSocialMeta } from '@/lib/social-meta'
 import { getBlogPosts } from '@/lib/blog-data'
 import { SITE_URL } from '@/lib/site'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
@@ -17,17 +20,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const blogPosts = await getBlogPosts()
   const post = blogPosts.find(p => p.slug === slug)
   if (!post) return {}
+  const title = post.seo.title
+  const description = post.seo.description || post.excerpt
+  const { openGraph, twitter } = buildSocialMeta({
+    path: `/blog/${slug}`,
+    title,
+    description,
+    image: post.coverImage || null,
+    type: 'article',
+    author: post.author,
+    publishedAt: post.publishedAt,
+    // text approximated from excerpt for reading-time Slack tag
+    articleText: post.excerpt
+  })
   return {
-    title: post.seo.title,
-    description: post.seo.description || post.excerpt,
+    title,
+    description,
     alternates: { canonical: `${siteUrl}/blog/${slug}` },
-    openGraph: {
-      title: post.seo.title,
-      description: post.seo.description || post.excerpt,
-      url: `${siteUrl}/blog/${slug}`,
-      type: 'article',
-      images: post.coverImage ? [{ url: post.coverImage }] : undefined
-    }
+    openGraph,
+    twitter
   }
 }
 
@@ -44,21 +55,33 @@ export default async function BlogPostPage({ params }: Props) {
 
   const related = blogPosts.filter(p => p.slug !== slug && p.tags.some(t => post.tags.includes(t))).slice(0, 3)
 
-  const blogSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+  const blogBreadcrumbs = [
+    { label: 'Home', href: '/' },
+    { label: 'Blog', href: '/blog' },
+    { label: post.title, href: `/blog/${slug}` }
+  ]
+
+  const article = articleEntity({
+    path: `/blog/${slug}`,
     headline: post.title,
     description: post.excerpt,
-    author: { '@type': 'Organization', name: post.author },
-    datePublished: post.publishedAt || undefined,
-    image: post.coverImage || undefined,
-    url: `${siteUrl}/blog/${slug}`
-  }
+    image: post.coverImage || null,
+    authorName: post.author,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt
+  })
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: post.title }]} />
+      <SchemaGraph
+        path={`/blog/${slug}`}
+        title={post.title}
+        description={post.excerpt}
+        breadcrumbs={blogBreadcrumbs}
+        pageEntity={article}
+        includeSite={false}
+      />
+      <Breadcrumbs items={blogBreadcrumbs} schema={false} />
 
       {/* Article header */}
       <header className={`${panelGreen} mt-5 px-5 py-10 sm:px-10 sm:py-14 lg:px-14`}>

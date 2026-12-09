@@ -3,18 +3,26 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import PageHero, { Glow } from '@/components/PageHero'
 import { CookiePreferencesButton } from '@/components/CookieConsent'
 import { SITE_URL } from '@/lib/site'
+import { buildSocialMeta } from '@/lib/social-meta'
 
 const siteUrl = SITE_URL
+const { openGraph, twitter } = buildSocialMeta({
+  path: '/privacy',
+  title: 'Privacy Policy | Ecoshift Corporation',
+  description: 'Read the Ecoshift Corporation privacy policy to understand how we collect, use, and protect your data'
+})
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Read the Ecoshift Corporation privacy policy to understand how we collect, use, and protect your data',
-  alternates: { canonical: `${siteUrl}/privacy` }
+  alternates: { canonical: `${siteUrl}/privacy` },
+  openGraph,
+  twitter
 }
 
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} path="/privacy" />
 
       <PageHero
         eyebrow="Legal"

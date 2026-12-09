@@ -1,4 +1,5 @@
 import { ECOSHIFT_JARIES_API_KEY, JARIES_API_URL } from './jaries-api'
+import { unstable_cache } from 'next/cache'
 
 export interface CareerVacancy {
   id: string
@@ -12,7 +13,7 @@ export interface CareerVacancy {
   updatedAt: string | null
 }
 
-const CAREER_CACHE_TTL = 30 * 1000
+const CAREER_CACHE_TTL = 60 * 1000
 
 const g = globalThis as unknown as {
   __ecoCareers?: { data: CareerVacancy[]; ts: number }
@@ -75,8 +76,8 @@ async function loadCareerVacancies(): Promise<CareerVacancy[]> {
     cache: 'no-store'
   })
   if (!response.ok) {
-    const body = await response.text()
-    throw new Error(`JARIS careers API ${response.status}: ${body.slice(0, 200)}`)
+    console.warn(`[careers] JARIS API ${response.status} — careers endpoint not available`)
+    return []
   }
 
   const payload: unknown = await response.json()
@@ -89,18 +90,24 @@ async function loadCareerVacancies(): Promise<CareerVacancy[]> {
     .filter((vacancy): vacancy is CareerVacancy => vacancy !== null)
 }
 
+const loadCareerVacanciesCached = unstable_cache(loadCareerVacancies, ['ecoshift-jaries-careers'], {
+  revalidate: 300
+})
+
 export async function getCareerVacancies(): Promise<CareerVacancy[]> {
   const cached = g.__ecoCareers
   if (cached && Date.now() - cached.ts < CAREER_CACHE_TTL) return cached.data
 
   if (!g.__ecoCareersInflight) {
-    g.__ecoCareersInflight = loadCareerVacancies()
+    g.__ecoCareersInflight = loadCareerVacanciesCached()
       .then(data => {
         g.__ecoCareers = { data, ts: Date.now() }
         return data
       })
       .catch(error => {
         console.error('[careers] Scoped JARIS API load failed:', error)
+        // Serve the last good data instead of failing the request
+        if (g.__ecoCareers) return g.__ecoCareers.data
         throw error
       })
       .finally(() => {
@@ -108,5 +115,6 @@ export async function getCareerVacancies(): Promise<CareerVacancy[]> {
       })
   }
 
-  return g.__ecoCareersInflight
+  // Stale-while-revalidate: serve expired data instantly, refresh in background
+  return cached ? cached.data : g.__ecoCareersInflight
 }

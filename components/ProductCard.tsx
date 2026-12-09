@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Product } from '@/lib/types'
-import { parsePromoItemCode } from '@/lib/products'
+import { parsePromoItemCode } from '@/lib/product-utils'
 import AddToQuoteButton from './AddToQuoteButton'
 
 export default function ProductCard({ product }: { product: Product }) {

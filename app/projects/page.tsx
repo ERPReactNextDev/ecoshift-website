@@ -15,13 +15,26 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
 import { SITE_URL } from '@/lib/site'
+import { buildSocialMeta } from '@/lib/social-meta'
 import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 
 const siteUrl = SITE_URL
+
+const projectsDescription =
+  'Explore our portfolio of energy-efficient lighting projects across commercial, industrial, retail, healthcare, and institutional sectors in the Philippines'
+
+const { openGraph, twitter } = buildSocialMeta({
+  path: '/projects',
+  title: 'Projects | Ecoshift Corporation',
+  description: projectsDescription
+})
+
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Explore our portfolio of energy-efficient lighting projects across commercial, industrial, retail, healthcare, and institutional sectors in the Philippines',
-  alternates: { canonical: `${siteUrl}/projects` }
+  description: projectsDescription,
+  alternates: { canonical: `${siteUrl}/projects` },
+  openGraph,
+  twitter
 }
 
 const projects: { title: string; client: string; category: string; description: string; Icon: LucideIcon }[] = [
@@ -38,7 +51,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Projects' }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Projects' }]} path="/projects" />
 
       <PageHero
         eyebrow="Our portfolio"

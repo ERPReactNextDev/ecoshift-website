@@ -25,15 +25,26 @@ import { LegacyJourney } from '@/components/about/Journey'
 import type { AboutData, IconKey } from '@/components/about/world/data'
 import type { Milestone, Region } from '@/components/about/Scenes'
 import { SITE_URL } from '@/lib/site'
+import { buildSocialMeta } from '@/lib/social-meta'
 import { panelGreen, btnAmber, btnGhostDark } from '@/lib/ui'
 
 const siteUrl = SITE_URL
 
+const aboutDescription =
+  'Ecoshift Corporation is a fast-growing provider of innovative, energy-efficient lighting solutions in the Philippines since 2011, with branches in Luzon, Visayas, and Mindanao'
+
+const { openGraph, twitter } = buildSocialMeta({
+  path: '/about',
+  title: 'About Us | Ecoshift Corporation',
+  description: aboutDescription
+})
+
 export const metadata: Metadata = {
   title: 'About Us',
-  description:
-    'Ecoshift Corporation is a fast-growing provider of innovative, energy-efficient lighting solutions in the Philippines since 2011, with branches in Luzon, Visayas, and Mindanao',
-  alternates: { canonical: `${siteUrl}/about` }
+  description: aboutDescription,
+  alternates: { canonical: `${siteUrl}/about` },
+  openGraph,
+  twitter
 }
 
 const FOUNDED = 2011
@@ -200,7 +211,7 @@ export default function AboutPage() {
   return (
     <div className="eco-motion mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <style>{keyframes}</style>
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} path="/about" />
       <AboutExperience
         data={data}
         fallback={

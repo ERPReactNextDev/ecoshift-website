@@ -1,21 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
-import { redirectMap } from '@/lib/redirects'
+import { getEdgeRedirectMap } from '@/lib/redirects-client'
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  // 301 redirects
-  const target = redirectMap[pathname]
+  // Redirect manager: merged static + DB-backed redirects (60s cache)
+  const redirects = await getEdgeRedirectMap(request.nextUrl.origin)
+  const target = redirects[pathname]
   if (target) {
-    return NextResponse.redirect(new URL(target, request.url), 301)
+    return NextResponse.redirect(
+      new URL(target.destination, request.url),
+      target.statusCode
+    )
   }
 
   // RBAC for /admin/* (except the public login and the first-run setup page)
   if (
     pathname.startsWith('/admin') &&
     pathname !== '/admin/login' &&
-    pathname !== '/admin/register'
+    pathname !== '/admin/register' &&
+    pathname !== '/admin/reset-password'
   ) {
     const response = NextResponse.next()
 
@@ -38,20 +43,27 @@ export async function middleware(request: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser()
 
     if (!user) {
+      console.log('[middleware] No user found, redirecting to login')
       return NextResponse.redirect(new URL('/admin/login', request.url))
     }
 
     // Check role via profiles table
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', user.id)
       .single()
 
+    if (profileError) {
+      console.error('[middleware] Profile query error:', profileError)
+    }
+
     if (profile?.role !== 'staff' && profile?.role !== 'admin') {
+      console.log('[middleware] Invalid role:', profile?.role, 'redirecting to login')
       return NextResponse.redirect(new URL('/admin/login?error=unauthorized', request.url))
     }
 
+    console.log('[middleware] Access granted for user:', user.email, 'role:', profile?.role)
     return response
   }
 
@@ -60,6 +72,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|og-default.webp).*)'
+    '/((?!api/|_next/static|_next/image|favicon.ico|.*\\..*).*)'
   ]
 }

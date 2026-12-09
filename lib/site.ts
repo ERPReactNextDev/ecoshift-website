@@ -24,3 +24,5 @@ export const SITE_URL =
   normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) ??
   normalizeSiteUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL) ??
   FALLBACK_SITE_URL
+
+export const SITE_NAME = 'Ecoshift Corporation'

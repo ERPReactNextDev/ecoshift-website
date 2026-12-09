@@ -22,30 +22,38 @@ export default async function ContactSubmissionsPage({ searchParams }: Props) {
 
   return (
     <div className="space-y-6">
-      <div><h1 className="text-2xl font-bold text-zinc-900">Contact Submissions</h1><p className="text-sm text-zinc-500 mt-1">{total} total</p></div>
+      <div>
+        <h1 className="text-2xl font-bold text-zinc-900">Contact Submissions</h1>
+        <p className="text-sm text-zinc-600 mt-1">{total} total</p>
+      </div>
       <form method="GET" className="flex flex-wrap gap-3 items-end">
-        <div className="flex flex-col gap-1 flex-1 min-w-[200px]"><label htmlFor="search" className="text-xs font-medium text-zinc-600">Search</label>
-          <input id="search" type="search" name="search" defaultValue={search} placeholder="Name, email, subject…" className="rounded-xl border border-zinc-300 px-3 py-2 text-sm" /></div>
-        <button type="submit" className="btn-primary px-4 py-2 text-sm">Search</button>
-        {search && <Link href="/admin/contact-submissions" className="btn-secondary px-4 py-2 text-sm">Clear</Link>}
+        <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
+          <label htmlFor="search" className="text-xs font-medium text-zinc-600">Search</label>
+          <input id="search" type="search" name="search" defaultValue={search} placeholder="Name, email, subject…"
+            className="rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 placeholder:text-zinc-400 px-3 py-2 text-sm" />
+        </div>
+        <button type="submit" className="rounded-xl bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 text-sm font-medium transition-colors">Search</button>
+        {search && <Link href="/admin/contact-submissions" className="rounded-xl border border-zinc-200 text-zinc-600 hover:bg-zinc-100 px-4 py-2 text-sm transition-colors">Clear</Link>}
       </form>
       <div className="bg-white rounded-2xl border border-zinc-200 overflow-hidden">
         {(submissions?.length ?? 0) > 0 ? (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-zinc-200">
-              <thead className="bg-zinc-50"><tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-500 uppercase">Name</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-500 uppercase">Email</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-500 uppercase">Subject</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-500 uppercase">Message</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-500 uppercase">Date</th>
-              </tr></thead>
-              <tbody className="bg-white divide-y divide-zinc-100">
+              <thead className="bg-zinc-50">
+                <tr>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-600 uppercase tracking-wide">Name</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-600 uppercase tracking-wide">Email</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-600 uppercase tracking-wide">Subject</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-600 uppercase tracking-wide">Message</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-zinc-600 uppercase tracking-wide">Date</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-200">
                 {submissions!.map(s => (
-                  <tr key={s.id} className="hover:bg-zinc-50">
-                    <td className="px-4 py-3 text-sm font-medium text-zinc-900">{s.name}</td>
+                  <tr key={s.id} className="hover:bg-zinc-50 transition-colors">
+                    <td className="px-4 py-3 text-sm font-medium text-zinc-700">{s.name}</td>
                     <td className="px-4 py-3 text-sm"><a href={`mailto:${s.email}`} className="text-brand-600 hover:underline">{s.email}</a></td>
-                    <td className="px-4 py-3 text-sm text-zinc-600">{s.subject ?? '—'}</td>
+                    <td className="px-4 py-3 text-sm text-zinc-500">{s.subject ?? '—'}</td>
                     <td className="px-4 py-3 text-sm text-zinc-500 max-w-xs truncate" title={s.message}>{s.message}</td>
                     <td className="px-4 py-3 text-sm text-zinc-500 whitespace-nowrap">{formatDate(s.created_at)}</td>
                   </tr>

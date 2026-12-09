@@ -1,7 +1,8 @@
 import type { BlogPost, BlogSection } from './types'
 import { ECOSHIFT_JARIES_API_KEY, JARIES_API_URL } from './jaries-api'
+import { unstable_cache } from 'next/cache'
 
-const BLOG_CACHE_TTL = 30 * 1000
+const BLOG_CACHE_TTL = 60 * 1000
 
 const g = globalThis as unknown as {
   __ecoBlogs?: { data: BlogPost[]; ts: number }
@@ -116,12 +117,16 @@ async function loadBlogPosts(): Promise<BlogPost[]> {
   return ensureUniqueSlugs(posts)
 }
 
+const loadBlogPostsCached = unstable_cache(loadBlogPosts, ['ecoshift-jaries-blogs'], {
+  revalidate: 300
+})
+
 export async function getBlogPosts(): Promise<BlogPost[]> {
   const cached = g.__ecoBlogs
   if (cached && Date.now() - cached.ts < BLOG_CACHE_TTL) return cached.data
 
   if (!g.__ecoBlogsInflight) {
-    g.__ecoBlogsInflight = loadBlogPosts()
+    g.__ecoBlogsInflight = loadBlogPostsCached()
       .then(data => {
         g.__ecoBlogs = { data, ts: Date.now() }
         return data

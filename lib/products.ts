@@ -1,20 +1,9 @@
 import type { Product, TechnicalSpec, TechnicalSpecGroup, ProductSeo } from './types'
 import { ECOSHIFT_JARIES_API_KEY, JARIES_API_URL } from './jaries-api'
+import { unstable_cache } from 'next/cache'
+import { PROMO_CATEGORY, isPromoProduct } from './product-utils'
 
-export const PROMO_CATEGORY = 'promos'
-const PROMO_ITEM_CODE_PREFIX = /^\s*\[BD\]\s*/i
-
-export function parsePromoItemCode(itemCode: string) {
-  const prefix = PROMO_ITEM_CODE_PREFIX.exec(itemCode)
-  return {
-    isPromo: Boolean(prefix),
-    code: prefix ? itemCode.slice(prefix[0].length).trim() : itemCode.trim()
-  }
-}
-
-export function isPromoProduct(product: Pick<Product, 'itemCode' | 'itemCodes'>): boolean {
-  return parsePromoItemCode(product.itemCodes?.ECOSHIFT || product.itemCode).isPromo
-}
+export { PROMO_CATEGORY, parsePromoItemCode, isPromoProduct } from './product-utils'
 
 function asText(value: unknown): string {
   if (typeof value === 'string') return value.trim()
@@ -132,7 +121,10 @@ function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
 //   3. serve expired scoped data while refreshing it in the background,
 //   4. never replace a complete catalog with a failed/partial load.
 // ---------------------------------------------------------------------------
-const CACHE_TTL = 30 * 1000 // in-memory freshness
+const CACHE_TTL = 60 * 1000 // in-memory freshness
+// Next.js data cache: survives restarts and is shared by every page/route,
+// so a cold server doesn't block on the full paginated JARIS load.
+const CATALOG_REVALIDATE = 300 // seconds
 
 const g = globalThis as unknown as {
   __ecoProducts?: { data: Product[]; ts: number; version: number }
@@ -182,6 +174,12 @@ async function loadFromJaries(apiKey: string): Promise<Product[]> {
   return products
 }
 
+const loadCatalogCached = unstable_cache(
+  (apiKey: string) => loadFromJaries(apiKey),
+  ['ecoshift-jaries-products-catalog'],
+  { revalidate: CATALOG_REVALIDATE }
+)
+
 async function fetchAllProducts(): Promise<Product[]> {
   if (!ECOSHIFT_JARIES_API_KEY) {
     throw new Error('ECOSHIFT_JARIES_API_KEY is required to load the Ecoshift product catalog')
@@ -194,7 +192,7 @@ async function fetchAllProducts(): Promise<Product[]> {
 
   // Share a single in-flight load between concurrent callers
   if (!g.__ecoProductsInflight) {
-    g.__ecoProductsInflight = loadFromJaries(ECOSHIFT_JARIES_API_KEY)
+    g.__ecoProductsInflight = loadCatalogCached(ECOSHIFT_JARIES_API_KEY)
       .then(data => {
         g.__ecoProducts = { data, ts: Date.now(), version: PRODUCT_CACHE_VERSION }
         return data

@@ -187,3 +187,67 @@ create policy "users read own profile" on public.profiles for select
 -- role changes should be done via SQL or dashboard by an admin)
 create policy "users update own profile" on public.profiles for update
   using (auth.uid() = id);
+
+
+-- Cornerstone content (SEO checker)
+create table if not exists public.cornerstone_pages (
+  id uuid primary key default gen_random_uuid(),
+  page_path text unique not null,          -- e.g. /products/ergonomic-chairs
+  page_title text,                         -- display title shown in admin
+  page_type text,                          -- 'page' | 'product' | 'blog'
+  marked_at timestamptz default now()
+);
+alter table public.cornerstone_pages enable row level security;
+
+-- SEO task list (definitions in lib/seo-tasks.ts; this stores done state)
+create table if not exists public.seo_tasks (
+  task_key text primary key,
+  done boolean not null default false,
+  updated_at timestamptz default now()
+);
+alter table public.seo_tasks enable row level security;
+
+-- Site connections (verification codes managed from admin)
+create table if not exists public.site_connections (
+  platform text primary key,
+  code text not null,
+  updated_at timestamptz default now()
+);
+alter table public.site_connections enable row level security;
+
+-- Redirect manager (merged with static map in lib/redirects.ts)
+create table if not exists public.redirects (
+  id uuid primary key default gen_random_uuid(),
+  source text unique not null,
+  destination text not null,
+  status_code integer not null default 301 check (status_code in (301, 302)),
+  note text,
+  created_at timestamptz default now()
+);
+alter table public.redirects enable row level security;
+
+-- Bot blocker (AI training directives, rendered into robots.txt)
+create table if not exists public.bot_rules (
+  user_agent text primary key,
+  allowed boolean not null default true,
+  updated_at timestamptz default now()
+);
+alter table public.bot_rules enable row level security;
+
+-- Product SEO overrides (admin-managed, overrides Jaries catalog data)
+create table if not exists public.product_seo_overrides (
+  slug text primary key,
+  seo_title text,
+  seo_description text,
+  seo_canonical text,
+  seo_robots text,
+  og_title text,
+  og_description text,
+  og_image text,
+  twitter_title text,
+  twitter_description text,
+  twitter_image text,
+  updated_at timestamptz default now(),
+  updated_by uuid references auth.users(id)
+);
+alter table public.product_seo_overrides enable row level security;

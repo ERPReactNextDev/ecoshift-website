@@ -4,13 +4,21 @@ import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
 import { regions, allBranches, mapsUrl, mapsEmbedUrl, CONTACT, type BranchKind } from '@/lib/branches'
 import { SITE_URL } from '@/lib/site'
+import { buildSocialMeta } from '@/lib/social-meta'
 import { eyebrow, h2, panelGreen } from '@/lib/ui'
 
 const siteUrl = SITE_URL
+const { openGraph, twitter } = buildSocialMeta({
+  path: '/branches',
+  title: 'Branches | Ecoshift Corporation',
+  description: 'Find an Ecoshift Corporation branch near you, with offices and warehouses across Luzon, Visayas, and Mindanao'
+})
 export const metadata: Metadata = {
   title: 'Branches',
   description: 'Find an Ecoshift Corporation branch near you, with offices and warehouses across Luzon, Visayas, and Mindanao',
-  alternates: { canonical: `${siteUrl}/branches` }
+  alternates: { canonical: `${siteUrl}/branches` },
+  openGraph,
+  twitter
 }
 
 const kindLabel: Record<BranchKind, string> = { office: 'Head office', warehouse: 'Warehouse', branch: 'Branch' }
@@ -18,7 +26,7 @@ const kindLabel: Record<BranchKind, string> = { office: 'Head office', warehouse
 export default function BranchesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Branches' }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Branches' }]} path="/branches" />
 
       <PageHero
         eyebrow="Nationwide reach"

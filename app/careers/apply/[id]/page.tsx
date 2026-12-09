@@ -43,7 +43,7 @@ export default async function CareerApplicationPage({
         { label: 'Home', href: '/' },
         { label: 'Careers', href: '/careers' },
         { label: 'Apply' }
-      ]} />
+      ]} path={`/careers/apply/${id}`} />
 
       <Link
         href="/careers#openings"
