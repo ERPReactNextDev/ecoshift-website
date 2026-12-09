@@ -5,16 +5,22 @@ import { SlidersHorizontal, X } from "lucide-react";
 
 interface MobileCategoryFilterProps {
   activeCategory: string;
-  idPrefix: string;
   children: ReactNode;
 }
 
 export default function MobileCategoryFilter({
   activeCategory,
-  idPrefix,
   children,
 }: MobileCategoryFilterProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrollTopVisible, setIsScrollTopVisible] = useState(false)
+
+  useEffect(() => {
+    const updateScrollTopVisibility = () => setIsScrollTopVisible(window.scrollY > 400)
+    updateScrollTopVisibility()
+    window.addEventListener("scroll", updateScrollTopVisibility, { passive: true })
+    return () => window.removeEventListener("scroll", updateScrollTopVisibility)
+  }, [])
 
   useEffect(() => {
     if (!isOpen) return
@@ -32,22 +38,17 @@ export default function MobileCategoryFilter({
     }
   }, [isOpen])
 
-  const dialogId = `mobile-product-categories-${idPrefix}`
-  const titleId = `mobile-product-category-title-${idPrefix}`
-
   return (
-    <section className="shrink-0 lg:hidden">
+    <section className="lg:hidden">
       <button
         type="button"
         aria-expanded={isOpen}
-        aria-controls={dialogId}
+        aria-controls="mobile-product-categories"
+        aria-label={activeCategory ? `Product categories, currently ${activeCategory}` : "Product categories"}
         onClick={() => setIsOpen((open) => !open)}
-        className="inline-flex min-h-9 max-w-[40vw] items-center gap-1.5 bg-brand-600 px-2.5 text-xs font-semibold uppercase text-white shadow-sm transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:min-h-10 sm:max-w-48 sm:gap-2 sm:px-3 sm:text-sm"
+        className={`fixed bottom-6 ${isScrollTopVisible ? "right-20" : "right-6"} z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-700 shadow-md transition-[right,color,background-color] hover:bg-brand-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2`}
       >
-        <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
-        <span className="min-w-0 truncate">
-          {activeCategory || "Categories"}
-        </span>
+        <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
       </button>
       {isOpen && (
         <>
@@ -58,15 +59,15 @@ export default function MobileCategoryFilter({
             onClick={() => setIsOpen(false)}
           />
           <section
-            id={dialogId}
+            id="mobile-product-categories"
             role="dialog"
             aria-modal="true"
-            aria-labelledby={titleId}
+            aria-labelledby="mobile-product-category-title"
             className="fixed inset-x-3 bottom-4 z-50 flex h-[70dvh] max-h-[36rem] min-h-0 flex-col overflow-hidden border border-zinc-200 bg-white shadow-2xl"
           >
             <div className="flex shrink-0 items-center justify-between border-b border-zinc-100 px-4 py-3">
               <div className="min-w-0">
-                <h2 id={titleId} className="text-base font-bold text-zinc-900">
+                <h2 id="mobile-product-category-title" className="text-base font-bold text-zinc-900">
                   Product Category
                 </h2>
                 {activeCategory && (

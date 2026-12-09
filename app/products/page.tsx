@@ -139,37 +139,26 @@ export default async function ProductsPage({ searchParams }: Props) {
         page={page}
         perPage={PER_PAGE}
         sortOptions={SORT_OPTIONS}
-        categoryOptions={categoryOptions}
       />
       <Breadcrumbs items={breadcrumbs} />
+
+      {/* Mobile / tablet: collapsible filter (auto-closes after choosing). Hidden on desktop. */}
+      {productCategories.length > 0 && (
+        <MobileCategoryFilter activeCategory={category}>{categoryList}</MobileCategoryFilter>
+      )}
 
       <div className="mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
         {/* Main column */}
         <div className="min-w-0">
           {/* Result summary + active filters */}
           <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-2 xl:flex-row xl:items-center">
-              <div className="flex min-w-0 items-center gap-2 xl:order-1">
-                <p className="min-w-0 truncate text-xs text-zinc-500 sm:text-sm xl:shrink-0" aria-live="polite">
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
+              <div className="flex min-w-0 items-center justify-between gap-2 xl:contents">
+                <p className="min-w-0 truncate text-xs text-zinc-500 sm:text-sm xl:order-1 xl:shrink-0" aria-live="polite">
                   {total === 0
                     ? 'No products found'
                     : `Showing ${(page - 1) * PER_PAGE + 1}–${Math.min(page * PER_PAGE, total)} of ${total} product${total !== 1 ? 's' : ''}`}
                 </p>
-                {productCategories.length > 0 && (
-                  <MobileCategoryFilter activeCategory={category} idPrefix="inline">
-                    {categoryList}
-                  </MobileCategoryFilter>
-                )}
-              </div>
-              <div className="flex min-w-0 items-center gap-2 xl:contents">
-                <section className="min-w-0 flex-1 xl:order-2" aria-label="Product search">
-                  <h1 className="sr-only">{STORE_BRAND} LED and solar lighting</h1>
-                  <ProductSearchBox
-                    formId="products-search-form"
-                    category={category}
-                    sort={sort}
-                  />
-                </section>
                 <form method="GET" action="/products" className="flex shrink-0 items-center gap-1 xl:order-3 sm:gap-2">
                   {category && <input type="hidden" name="category" value={category} />}
                   {search && <input type="hidden" name="search" value={search} />}
@@ -178,7 +167,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                     id="sort-products"
                     name="sort"
                     defaultValue={sort}
-                    className="h-9 w-[7rem] shrink-0 rounded-lg border border-zinc-200 bg-white px-2 text-xs text-zinc-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30 sm:h-10 sm:w-auto sm:min-w-36 sm:px-3 sm:text-sm"
+                    className="h-9 w-[7.5rem] shrink-0 rounded-lg border border-zinc-200 bg-white px-2 text-xs text-zinc-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30 sm:h-10 sm:w-auto sm:min-w-36 sm:px-3 sm:text-sm"
                   >
                     {SORT_OPTIONS.map(option => (
                       <option key={option.value} value={option.value}>{option.label}</option>
@@ -192,6 +181,14 @@ export default async function ProductsPage({ searchParams }: Props) {
                   </button>
                 </form>
               </div>
+              <section className="min-w-0 xl:order-2 xl:flex-1" aria-label="Product search">
+                <h1 className="sr-only">{STORE_BRAND} LED and solar lighting</h1>
+                <ProductSearchBox
+                  formId="products-search-form"
+                  category={category}
+                  sort={sort}
+                />
+              </section>
             </div>
 
             {hasFilters && (
