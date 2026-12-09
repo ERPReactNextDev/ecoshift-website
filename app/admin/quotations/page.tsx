@@ -1,16 +1,6 @@
 import Link from 'next/link'
 import { supabaseAdmin } from '@/lib/supabase-server'
 
-interface AnalyticsData {
-  pageVisits: number
-  uniquePages: number
-  clicks: number
-  clicksByType: Record<string, number>
-  generalVisits: number
-  topPages: Array<{ path: string; count: number }>
-  period: string
-}
-
 const STATUSES = ['pending', 'reviewed', 'quoted', 'won', 'lost'] as const
 
 const statusStyle: Record<string, { badge: string; bar: string }> = {
@@ -43,17 +33,6 @@ function initials(name: string) {
   return (name || '?').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
 }
 
-async function getAnalyticsData(): Promise<AnalyticsData | null> {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-    const res = await fetch(`${baseUrl}/api/admin/analytics?days=30`, { cache: 'no-store' })
-    if (!res.ok) return null
-    return await res.json()
-  } catch {
-    return null
-  }
-}
-
 function Badge({ status }: { status: string }) {
   return (
     <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ring-1 ring-inset ${(statusStyle[status] ?? fallbackStyle).badge}`}>
@@ -68,8 +47,6 @@ export default async function AdminQuotationsPage({ searchParams }: Props) {
   const search = params.search ?? ''
   const page = Math.max(1, parseInt(params.page ?? '1', 10) || 1)
   const perPage = 20
-
-  const analytics = await getAnalyticsData()
 
   let query = supabaseAdmin.from('quotations').select('*', { count: 'exact' }).order('created_at', { ascending: false })
   if (status) query = query.eq('status', status)
@@ -102,13 +79,6 @@ export default async function AdminQuotationsPage({ searchParams }: Props) {
     { label: 'Won', value: won ?? 0, sub: 'converted' }
   ]
 
-  const web = [
-    { label: 'Page visits', value: analytics?.pageVisits ?? 0 },
-    { label: 'Unique pages', value: analytics?.uniquePages ?? 0 },
-    { label: 'Clicks', value: analytics?.clicks ?? 0 },
-    { label: 'Visitors', value: analytics?.generalVisits ?? 0 }
-  ]
-
   return (
     <div className="space-y-6">
       <div className="flex items-end justify-between">
@@ -129,69 +99,33 @@ export default async function AdminQuotationsPage({ searchParams }: Props) {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        {/* Status distribution */}
-        <section className="lg:col-span-2 bg-white rounded-2xl border border-zinc-200 shadow-sm p-5">
-          <h2 className="text-sm font-semibold text-zinc-900">Status breakdown</h2>
-          {distTotal > 0 ? (
-            <>
-              <div className="flex h-2.5 rounded-full overflow-hidden bg-zinc-100 mt-4">
-                {STATUSES.filter(s => statusDist[s]).map(s => (
-                  <div key={s} className={statusStyle[s].bar} style={{ width: `${(statusDist[s] / distTotal) * 100}%` }} />
-                ))}
-              </div>
-              <ul className="mt-4 space-y-2">
-                {STATUSES.filter(s => statusDist[s]).map(s => (
-                  <li key={s} className="flex items-center justify-between text-sm">
-                    <span className="flex items-center gap-2 text-zinc-600 capitalize">
-                      <span className={`h-2 w-2 rounded-full ${statusStyle[s].bar}`} />{s}
-                    </span>
-                    <span className="text-zinc-900 font-medium tabular-nums">
-                      {statusDist[s]} <span className="text-zinc-400 font-normal">· {Math.round((statusDist[s] / distTotal) * 100)}%</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <p className="text-sm text-zinc-500 mt-4">No quotations yet.</p>
-          )}
-        </section>
-
-        {/* Website analytics */}
-        <section className="lg:col-span-3 bg-white rounded-2xl border border-zinc-200 shadow-sm p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-zinc-900">Website traffic</h2>
-            <span className="text-xs text-zinc-400">{analytics?.period || 'Last 30 days'}</span>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
-            {web.map(w => (
-              <div key={w.label}>
-                <div className="text-2xl font-bold text-zinc-900 tabular-nums">{w.value}</div>
-                <div className="text-xs text-zinc-500">{w.label}</div>
-              </div>
-            ))}
-          </div>
-
-          {analytics && analytics.topPages.length > 0 ? (
-            <div className="mt-5 border-t border-zinc-100 pt-4">
-              <div className="text-xs font-medium text-zinc-500 mb-2">Most visited</div>
-              <ul className="space-y-1.5">
-                {analytics.topPages.slice(0, 5).map(p => (
-                  <li key={p.path} className="flex items-center justify-between text-sm">
-                    <span className="text-zinc-600 truncate">{p.path}</span>
-                    <span className="text-zinc-900 font-medium tabular-nums ml-3">{p.count}</span>
-                  </li>
-                ))}
-              </ul>
+      {/* Status distribution */}
+      <section className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5">
+        <h2 className="text-sm font-semibold text-zinc-900">Status breakdown</h2>
+        {distTotal > 0 ? (
+          <>
+            <div className="flex h-2.5 rounded-full overflow-hidden bg-zinc-100 mt-4">
+              {STATUSES.filter(s => statusDist[s]).map(s => (
+                <div key={s} className={statusStyle[s].bar} style={{ width: `${(statusDist[s] / distTotal) * 100}%` }} />
+              ))}
             </div>
-          ) : (
-            <p className="mt-5 border-t border-zinc-100 pt-4 text-sm text-zinc-500">
-              No traffic recorded yet. Data appears here once visitors open the website.
-            </p>
-          )}
-        </section>
-      </div>
+            <ul className="mt-4 space-y-2">
+              {STATUSES.filter(s => statusDist[s]).map(s => (
+                <li key={s} className="flex items-center justify-between text-sm">
+                  <span className="flex items-center gap-2 text-zinc-600 capitalize">
+                    <span className={`h-2 w-2 rounded-full ${statusStyle[s].bar}`} />{s}
+                  </span>
+                  <span className="text-zinc-900 font-medium tabular-nums">
+                    {statusDist[s]} <span className="text-zinc-400 font-normal">· {Math.round((statusDist[s] / distTotal) * 100)}%</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="text-sm text-zinc-500 mt-4">No quotations yet.</p>
+        )}
+      </section>
 
       {/* Filters + table */}
       <section className="bg-white rounded-2xl border border-zinc-200 shadow-sm overflow-hidden">

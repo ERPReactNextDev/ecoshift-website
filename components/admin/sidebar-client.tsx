@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
+  LayoutDashboard,
   ClipboardList,
   MessageSquare,
   Package,
@@ -30,6 +31,12 @@ interface NavGroup {
 
 const NAV_GROUPS: NavGroup[] = [
   {
+    label: 'Overview',
+    items: [
+      { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard }
+    ]
+  },
+  {
     label: 'Inbox',
     items: [
       { label: 'Quotations', href: '/admin/quotations', icon: ClipboardList, badgeKey: 'quotations' },
@@ -53,7 +60,8 @@ interface Props {
 }
 
 function isActive(pathname: string, href: string) {
-  if (href === '/admin/quotations') return pathname === '/admin' || pathname.startsWith('/admin/quotations')
+  if (href === '/admin/dashboard') return pathname === '/admin' || pathname === '/admin/dashboard'
+  if (href === '/admin/quotations') return pathname.startsWith('/admin/quotations')
   return pathname.startsWith(href)
 }
 
@@ -74,7 +82,7 @@ function SidebarBody({
     <div className="flex h-full flex-col">
       {/* Brand */}
       <div className={`h-14 shrink-0 flex items-center border-b border-zinc-200 ${collapsed ? 'justify-center' : 'px-4'}`}>
-        <Link href="/admin/quotations" onClick={onNavigate} className="flex items-center gap-2.5 min-w-0" aria-label="Ecoshift admin home">
+        <Link href="/admin/dashboard" onClick={onNavigate} className="flex items-center gap-2.5 min-w-0" aria-label="Ecoshift admin home">
           <span className="h-8 w-8 shrink-0 rounded-lg bg-brand-600 flex items-center justify-center">
             <Leaf className="h-4 w-4 text-white" strokeWidth={2} />
           </span>

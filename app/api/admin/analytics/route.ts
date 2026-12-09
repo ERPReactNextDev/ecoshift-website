@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabase-server'
+import { supabaseAdmin } from '@/lib/supabase-server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -20,19 +21,18 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const supabase = await createSupabaseServerClient()
     const { searchParams } = request.nextUrl
     const days = parseInt(searchParams.get('days') || '30', 10)
     const startDate = new Date(Date.now() - days * 86400000).toISOString()
 
-    // Get page visits count
-    const { count: pageVisitsCount } = await supabase
+    // Get page visits count (use supabaseAdmin to bypass RLS)
+    const { count: pageVisitsCount } = await supabaseAdmin
       .from('page_visits')
       .select('*', { count: 'exact', head: true })
       .gte('created_at', startDate)
 
     // Get unique page visits (by session)
-    const { data: uniquePageVisits } = await supabase
+    const { data: uniquePageVisits } = await supabaseAdmin
       .from('page_visits')
       .select('page_path, session_id')
       .gte('created_at', startDate)
@@ -43,13 +43,13 @@ export async function GET(request: NextRequest) {
     }
 
     // Get clicks count
-    const { count: clicksCount } = await supabase
+    const { count: clicksCount } = await supabaseAdmin
       .from('clicks')
       .select('*', { count: 'exact', head: true })
       .gte('created_at', startDate)
 
     // Get clicks by type
-    const { data: clicksByType } = await supabase
+    const { data: clicksByType } = await supabaseAdmin
       .from('clicks')
       .select('click_type')
       .gte('created_at', startDate)
@@ -60,13 +60,13 @@ export async function GET(request: NextRequest) {
     }
 
     // Get general visits (unique sessions)
-    const { count: generalVisitsCount } = await supabase
+    const { count: generalVisitsCount } = await supabaseAdmin
       .from('general_visits')
       .select('*', { count: 'exact', head: true })
       .gte('created_at', startDate)
 
     // Get top pages
-    const { data: topPagesData } = await supabase
+    const { data: topPagesData } = await supabaseAdmin
       .from('page_visits')
       .select('page_path')
       .gte('created_at', startDate)
