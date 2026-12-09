@@ -1,7 +1,18 @@
 -- Google Search Console integration
--- Stores GSC credentials and cached analytics data
+-- Stores GSC OAuth app credentials and tokens, plus cached analytics data
 
--- GSC credentials (OAuth tokens)
+-- GSC OAuth app credentials (Client ID/Secret from Google Cloud Console)
+create table if not exists public.gsc_config (
+  id uuid primary key default gen_random_uuid(),
+  client_id text not null,
+  client_secret text not null,
+  site_url text not null default 'sc-domain:ecoshift-corporation.vercel.app',
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+alter table public.gsc_config enable row level security;
+
+-- GSC OAuth tokens (access/refresh tokens from OAuth flow)
 create table if not exists public.gsc_credentials (
   id uuid primary key default gen_random_uuid(),
   access_token text not null,
@@ -29,6 +40,15 @@ create table if not exists public.gsc_analytics (
 alter table public.gsc_analytics enable row level security;
 
 -- RLS policies - only staff/admin can read/write
+create policy "staff read gsc_config" on public.gsc_config for select using (
+  exists (select 1 from public.profiles p where p.id = auth.uid() and p.role in ('staff','admin'))
+);
+create policy "staff write gsc_config" on public.gsc_config for insert with check (
+  exists (select 1 from public.profiles p where p.id = auth.uid() and p.role in ('staff','admin'))
+);
+create policy "staff update gsc_config" on public.gsc_config for update using (
+  exists (select 1 from public.profiles p where p.id = auth.uid() and p.role in ('staff','admin'))
+);
 create policy "staff read gsc_credentials" on public.gsc_credentials for select using (
   exists (select 1 from public.profiles p where p.id = auth.uid() and p.role in ('staff','admin'))
 );

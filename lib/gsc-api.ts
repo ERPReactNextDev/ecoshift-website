@@ -3,8 +3,8 @@
  * Fetches search analytics data from GSC
  */
 
-const GSC_CLIENT_ID = process.env.GSC_CLIENT_ID
-const GSC_CLIENT_SECRET = process.env.GSC_CLIENT_SECRET
+import { supabaseAdmin } from './supabase-server'
+
 const GSC_REDIRECT_URI = process.env.GSC_REDIRECT_URI || `${process.env.NEXT_PUBLIC_SITE_URL}/api/admin/gsc/callback`
 
 export interface GSCAnalytics {
@@ -36,18 +36,37 @@ export interface GSCAuthUrl {
 }
 
 /**
+ * Get GSC config from database
+ */
+async function getGSCConfig(): Promise<{ clientId: string; clientSecret: string; siteUrl: string } | null> {
+  const { data, error } = await supabaseAdmin
+    .from('gsc_config')
+    .select('client_id, client_secret, site_url')
+    .single()
+
+  if (error || !data) return null
+
+  return {
+    clientId: data.client_id,
+    clientSecret: data.client_secret,
+    siteUrl: data.site_url
+  }
+}
+
+/**
  * Generate OAuth 2.0 authorization URL for Google Search Console
  */
-export function getGSCAuthUrl(): GSCAuthUrl {
-  if (!GSC_CLIENT_ID) {
-    throw new Error('GSC_CLIENT_ID not configured')
+export async function getGSCAuthUrl(): Promise<GSCAuthUrl> {
+  const config = await getGSCConfig()
+  if (!config) {
+    throw new Error('GSC not configured. Please add credentials in SEO settings.')
   }
 
   const state = crypto.randomUUID()
   const scope = ['https://www.googleapis.com/auth/webmasters.readonly'].join(' ')
 
   const params = new URLSearchParams({
-    client_id: GSC_CLIENT_ID,
+    client_id: config.clientId,
     redirect_uri: GSC_REDIRECT_URI,
     scope,
     response_type: 'code',
@@ -70,16 +89,17 @@ export async function exchangeGSCCode(code: string): Promise<{
   refresh_token: string
   expires_in: number
 }> {
-  if (!GSC_CLIENT_ID || !GSC_CLIENT_SECRET) {
-    throw new Error('GSC credentials not configured')
+  const config = await getGSCConfig()
+  if (!config) {
+    throw new Error('GSC not configured. Please add credentials in SEO settings.')
   }
 
   const response = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
-      client_id: GSC_CLIENT_ID,
-      client_secret: GSC_CLIENT_SECRET,
+      client_id: config.clientId,
+      client_secret: config.clientSecret,
       code,
       grant_type: 'authorization_code',
       redirect_uri: GSC_REDIRECT_URI
@@ -101,16 +121,17 @@ export async function refreshGSCAccessToken(refreshToken: string): Promise<{
   access_token: string
   expires_in: number
 }> {
-  if (!GSC_CLIENT_ID || !GSC_CLIENT_SECRET) {
-    throw new Error('GSC credentials not configured')
+  const config = await getGSCConfig()
+  if (!config) {
+    throw new Error('GSC not configured. Please add credentials in SEO settings.')
   }
 
   const response = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
-      client_id: GSC_CLIENT_ID,
-      client_secret: GSC_CLIENT_SECRET,
+      client_id: config.clientId,
+      client_secret: config.clientSecret,
       refresh_token: refreshToken,
       grant_type: 'refresh_token'
     })
@@ -157,6 +178,55 @@ export async function fetchGSCAnalytics(
 
   const data = await response.json()
   const rows = data.rows || []
+}
+
+/**
+ * Save GSC config to database
+ */
+export async function setGSCConfig(
+  clientId: string,
+  clientSecret: string,
+  siteUrl: string
+): Promise<{ success: boolean; error?: string }> {
+  if (!clientId.trim() || !clientSecret.trim()) {
+    return { success: false, error: 'Client ID and Client Secret are required' }
+  }
+
+  const { error } = await supabaseAdmin
+    .from('gsc_config')
+    .upsert(
+      {
+        client_id: clientId.trim(),
+        client_secret: clientSecret.trim(),
+        site_url: siteUrl.trim() || 'sc-domain:ecoshift-corporation.vercel.app',
+        updated_at: new Date().toISOString()
+      },
+      { onConflict: 'id' }
+    )
+
+  if (error) {
+    console.error('Failed to save GSC config:', error)
+    return { success: false, error: error.message }
+  }
+
+  return { success: true }
+}
+
+/**
+ * Get current GSC config (without secrets)
+ */
+export async function getGSCConfigPublic(): Promise<{ configured: boolean; siteUrl: string }> {
+  const { data, error } = await supabaseAdmin
+    .from('gsc_config')
+    .select('site_url')
+    .single()
+
+  if (error || !data) {
+    return { configured: false, siteUrl: '' }
+  }
+
+  return { configured: true, siteUrl: data.site_url }
+}
 
   // Calculate totals
   let totalImpressions = 0

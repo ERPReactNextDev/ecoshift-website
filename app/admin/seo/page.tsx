@@ -15,6 +15,7 @@ import SiteConnections from './site-connections'
 import RedirectManager from './redirect-manager'
 import BotBlocker from './bot-blocker'
 import SeoTabs from './SeoTabs'
+import { GSCConfig } from '@/components/admin/GSCConfig'
 
 interface Props {
   searchParams: Promise<{ url?: string; keywords?: string }>
@@ -430,6 +431,8 @@ export default async function AdminSEOPage({ searchParams }: Props) {
           setupError={siteConnections.error}
         />
       </Card>
+
+      <GSCConfig />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="XML sitemap and robots.txt" description="Helps search engines find and crawl every page. Products and blog posts are added automatically.">
