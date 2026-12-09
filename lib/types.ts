@@ -105,16 +105,29 @@ export interface Profile {
   created_at: string
 }
 
+export interface BlogSection {
+  id: string
+  type: 'paragraph' | 'image-detail'
+  title?: string
+  description?: string
+  imageUrl?: string
+}
+
 export interface BlogPost {
+  id: string
   slug: string
   title: string
   excerpt: string
-  content: string
   author: string
-  publishedAt: string
+  publishedAt: string | null
+  category: string
   tags: string[]
-  image?: string
-  ogImage?: string
+  coverImage: string | null
+  sections: BlogSection[]
+  seo: {
+    title: string
+    description: string
+  }
 }
 
 export interface BreadcrumbItem {

@@ -24,14 +24,15 @@ import AboutExperience from '@/components/about/AboutExperience'
 import { LegacyJourney } from '@/components/about/Journey'
 import type { AboutData, IconKey } from '@/components/about/world/data'
 import type { Milestone, Region } from '@/components/about/Scenes'
+import { SITE_URL } from '@/lib/site'
 import { panelGreen, btnAmber, btnGhostDark } from '@/lib/ui'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecoshiftcorp.com'
+const siteUrl = SITE_URL
 
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Ecoshift Corporation is a fast-growing provider of innovative, energy-efficient lighting solutions in the Philippines since 2011, with branches in Luzon, Visayas, and Mindanao.',
+    'Ecoshift Corporation is a fast-growing provider of innovative, energy-efficient lighting solutions in the Philippines since 2011, with branches in Luzon, Visayas, and Mindanao',
   alternates: { canonical: `${siteUrl}/about` }
 }
 
@@ -43,21 +44,21 @@ const FOUNDED = 2011
 
 // Story timeline. Only 2011 is a dated fact; add real years/milestones if you have them.
 const milestones: Milestone[] = [
-  { label: String(FOUNDED), title: 'The first lamp', text: 'Ecoshift Corporation starts supplying energy-efficient lighting to Philippine businesses.' },
-  { label: 'Luzon', title: 'Rooted in Metro Manila', text: 'A head office in Mandaluyong and a warehouse in Pasig keep stock close to projects across Luzon.' },
-  { label: 'Visayas', title: 'Reaching the islands', text: 'The Cebu branch in Mandaue brings supply and support to the Visayas.' },
-  { label: 'Mindanao', title: 'Covering the south', text: 'Branches in Davao and a Cagayan de Oro warehouse serve Mindanao.' },
-  { label: 'Today', title: 'From design to switch-on', text: 'Dialux design, project management, and in-house installation, all under one roof.' }
+  { label: String(FOUNDED), title: 'The first lamp', text: 'Ecoshift Corporation starts supplying energy-efficient lighting to Philippine businesses' },
+  { label: 'Luzon', title: 'Rooted in Metro Manila', text: 'A head office in Mandaluyong and a warehouse in Pasig keep stock close to projects across Luzon' },
+  { label: 'Visayas', title: 'Reaching the islands', text: 'The Cebu branch in Mandaue brings supply and support to the Visayas' },
+  { label: 'Mindanao', title: 'Covering the south', text: 'Branches in Davao and a Cagayan de Oro warehouse serve Mindanao' },
+  { label: 'Today', title: 'From design to switch-on', text: 'Dialux design, project management, and in-house installation, all under one roof' }
 ]
 
 // Add real client or project names here (or logos later). Leave empty to hide the name strip.
 const clientNames: string[] = []
 
 const clientTypes: { icon: IconKey; Icon: LucideIcon; title: string; text: string }[] = [
-  { icon: 'landmark', Icon: Landmark, title: 'Government institutions', text: 'Compliant, durable, and cost-efficient lighting for public projects.' },
-  { icon: 'route', Icon: Route, title: 'Large-scale projects', text: 'Roads, campuses, and developments that need dependable supply and installation.' },
-  { icon: 'users', Icon: Users, title: 'Communities', text: 'Safer streets, schools, and health facilities through lighting partnerships.' },
-  { icon: 'building', Icon: Building2, title: 'Multi-branch businesses', text: 'One supplier with branches and warehouses near every site.' }
+  { icon: 'landmark', Icon: Landmark, title: 'Government institutions', text: 'Compliant, durable, and cost-efficient lighting for public projects' },
+  { icon: 'route', Icon: Route, title: 'Large-scale projects', text: 'Roads, campuses, and developments that need dependable supply and installation' },
+  { icon: 'users', Icon: Users, title: 'Communities', text: 'Safer streets, schools, and health facilities through lighting partnerships' },
+  { icon: 'building', Icon: Building2, title: 'Multi-branch businesses', text: 'One supplier with branches and warehouses near every site' }
 ]
 
 // Qualitative only. Add certified figures (IP rating, wind load, coating) once confirmed per product.
@@ -66,7 +67,7 @@ const durability = ['Corrosion-resistant finish', 'Weather-sealed lamp housing',
 const regions: Region[] = [
   {
     name: 'Luzon',
-    blurb: 'Stock moves out of Metro Manila to projects across the island.',
+    blurb: 'Stock moves out of Metro Manila to projects across the island',
     branches: [
       { name: 'Head Office', address: 'J&L Building, EDSA, Mandaluyong City', kind: 'office' },
       { name: 'NCR Warehouse', address: '#4780 Ortigas Avenue Extension, Pasig City', kind: 'warehouse' }
@@ -74,12 +75,12 @@ const regions: Region[] = [
   },
   {
     name: 'Visayas',
-    blurb: 'The Cebu branch keeps the Visayas supplied and supported.',
+    blurb: 'The Cebu branch keeps the Visayas supplied and supported',
     branches: [{ name: 'Cebu Branch', address: 'Unit 7A, Zuellig Avenue Street, Mandaue Reclamation Area, Mandaue City, Cebu', kind: 'branch' }]
   },
   {
     name: 'Mindanao',
-    blurb: 'Davao and Cagayan de Oro cover the south.',
+    blurb: 'Davao and Cagayan de Oro cover the south',
     branches: [
       { name: 'Davao Branch', address: 'Saavedra Bldg., No. 3 Pag-Asa Village, Davao City, Matina Aplaya', kind: 'branch' },
       { name: 'Cagayan de Oro Branch (Warehouse)', address: '#29 Alwana Business Park, Cugman, Cagayan de Oro', kind: 'warehouse' }
@@ -88,10 +89,10 @@ const regions: Region[] = [
 ]
 
 const pillars: { icon: IconKey; Icon: LucideIcon; title: string; text: string }[] = [
-  { icon: 'award', Icon: Award, title: `Industry experts since ${FOUNDED}`, text: 'Years of hands-on experience in lighting and electrical systems for businesses, government, and communities.' },
-  { icon: 'settings', Icon: Settings, title: 'Commitment to product development', text: 'We keep improving what we offer so every product is efficient, durable, and ready for the future.' },
-  { icon: 'headset', Icon: Headset, title: 'Excellent after-sales service', text: 'Our team stays with you after delivery, from technical questions to installation support.' },
-  { icon: 'mapPin', Icon: MapPin, title: 'Nationwide presence', text: 'Branches and warehouses across Luzon, Visayas, and Mindanao keep support close to every project.' }
+  { icon: 'award', Icon: Award, title: `Industry experts since ${FOUNDED}`, text: 'Years of hands-on experience in lighting and electrical systems for businesses, government, and communities' },
+  { icon: 'settings', Icon: Settings, title: 'Commitment to product development', text: 'We keep improving what we offer so every product is efficient, durable, and ready for the future' },
+  { icon: 'headset', Icon: Headset, title: 'Excellent after-sales service', text: 'Our team stays with you after delivery, from technical questions to installation support' },
+  { icon: 'mapPin', Icon: MapPin, title: 'Nationwide presence', text: 'Branches and warehouses across Luzon, Visayas, and Mindanao keep support close to every project' }
 ]
 
 const whatWeDo = [
@@ -107,33 +108,33 @@ const services: { icon: IconKey; Icon: LucideIcon; step: string; title: string; 
     Icon: Monitor,
     step: '01',
     title: 'Dialux Services',
-    text: 'Our Dialux simulations help create and identify lighting designs and specifications, so you can see your desired lighting scheme before anything is installed.'
+    text: 'Our Dialux simulations help create and identify lighting designs and specifications, so you can see your desired lighting scheme before anything is installed'
   },
   {
     icon: 'clipboard',
     Icon: ClipboardCheck,
     step: '02',
     title: 'Project Management',
-    text: 'Our electrical engineers conduct site visits before and after implementation, giving accurate recommendations for proper execution and installation of products.'
+    text: 'Our electrical engineers conduct site visits before and after implementation, giving accurate recommendations for proper execution and installation of products'
   },
   {
     icon: 'wrench',
     Icon: Wrench,
     step: '03',
     title: 'Installation',
-    text: 'An in-house team of technical professionals handles installation services, so the finished result matches the plan.'
+    text: 'An in-house team of technical professionals handles installation services, so the finished result matches the plan'
   }
 ]
 
 const community = [
-  { image: '/banner/peace-and-order.jpg', tag: 'Peace and Order', line: 'Safe streets start with light.' },
-  { image: '/banner/disaster-risk.jpg', tag: 'Disaster and Risk Management', line: 'Light that keeps going when the power doesn’t.' },
-  { image: '/banner/health-nutrition.jpg', tag: 'Health & Nutrition', line: 'Clear light for careful hands.' },
-  { image: '/banner/education.jpg', tag: 'Education', line: 'A brighter room makes a brighter mind.' }
+  { image: '/banner/peace-and-order.jpg', tag: 'Peace and Order', line: 'Safe streets start with light' },
+  { image: '/banner/disaster-risk.jpg', tag: 'Disaster and Risk Management', line: 'Light that keeps going when the power doesn’t' },
+  { image: '/banner/health-nutrition.jpg', tag: 'Health & Nutrition', line: 'Clear light for careful hands' },
+  { image: '/banner/education.jpg', tag: 'Education', line: 'A brighter room makes a brighter mind' }
 ]
 
 const eyebrow = 'text-xs font-bold uppercase tracking-[0.18em] text-brand-700'
-const h2 = 'mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl'
+const h2 = 'mt-2 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl'
 
 /* Keyframes used by the scroll scenes */
 const keyframes = `
@@ -159,15 +160,15 @@ export default function AboutPage() {
       eyebrow: 'About Ecoshift Corporation',
       titleStart: 'The fastest-growing provider of',
       titleAccent: 'innovative lighting',
-      titleEnd: 'solutions.',
-      sub: `Delivering sustainable, energy-efficient, and future-ready systems since ${FOUNDED}.`
+      titleEnd: 'solutions',
+      sub: `Delivering sustainable, energy-efficient, and future-ready systems since ${FOUNDED}`
     },
     stats,
     milestones,
     clientsIntro: {
       eyebrow: 'Who we work with',
       title: 'Trusted on projects big and small',
-      text: 'Ecoshift is a reliable partner for government institutions and large-scale projects, with a proven record of delivering sustainable and cost-efficient lighting.'
+      text: 'Ecoshift is a reliable partner for government institutions and large-scale projects, with a proven record of delivering sustainable and cost-efficient lighting'
     },
     clientTypes: clientTypes.map(({ icon, title, text }) => ({ icon, title, text })),
     clientNames,
@@ -175,29 +176,29 @@ export default function AboutPage() {
     regions,
     whyIntro: { eyebrow: 'Why Ecoshift', title: 'Built on four promises' },
     pillars: pillars.map(({ icon, title, text }) => ({ icon, title, text })),
-    mission: 'To accelerate the shift toward sustainable energy by delivering high-quality, cost-effective lighting and electrical products, backed by exceptional service.',
+    mission: 'To accelerate the shift toward sustainable energy by delivering high-quality, cost-effective lighting and electrical products, backed by exceptional service',
     whatWeDo,
     servicesIntro: {
       eyebrow: 'Beyond the product',
       title: 'From design to switch-on',
-      text: 'Three in-house services take your project from the first idea to the final installation.'
+      text: 'Three in-house services take your project from the first idea to the final installation'
     },
     services: services.map(({ icon, step, title, text }) => ({ icon, step, title, text })),
     communityIntro: {
       eyebrow: 'More than just lighting products',
       title: 'Lighting the way to a brighter future',
-      text: 'Ecoshift Corporation is committed to uplifting Filipino communities through sustainable lighting solutions. Through energy-efficient technologies and community partnerships, we provide innovative systems that enhance safety, accessibility, and long-term progress.'
+      text: 'Ecoshift Corporation is committed to uplifting Filipino communities through sustainable lighting solutions. Through energy-efficient technologies and community partnerships, we provide innovative systems that enhance safety, accessibility, and long-term progress'
     },
     community: community.map(({ image, tag, line }) => ({ image, tag, line })),
     cta: {
       title: 'Let’s build brighter futures',
       accent: 'together',
-      text: 'Ecoshift is committed to being a reliable partner for government institutions and large-scale projects. With a proven track record in delivering sustainable and cost-efficient lighting solutions, we ensure compliance, durability, and long-term value.'
+      text: 'Ecoshift is committed to being a reliable partner for government institutions and large-scale projects. With a proven track record in delivering sustainable and cost-efficient lighting solutions, we ensure compliance, durability, and long-term value'
     }
   }
 
   return (
-    <div className="eco-motion w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="eco-motion mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <style>{keyframes}</style>
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
       <AboutExperience
@@ -207,6 +208,7 @@ export default function AboutPage() {
 
       {/* Hero */}
       <section className={`${panelGreen} mt-5 px-5 pb-6 pt-12 sm:px-10 sm:pt-16 lg:px-14 lg:pt-20`}>
+        <div className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] animate-pulse rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#16a34a_1px,transparent_1px)] [background-size:22px_22px]"
           aria-hidden="true"
@@ -222,14 +224,12 @@ export default function AboutPage() {
             <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
             About Ecoshift Corporation
           </p>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
             The fastest-growing provider of{' '}
-            <span className="text-brand-600">innovative lighting</span>{' '}
-            solutions.
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5a7060] sm:text-lg">
-            Delivering sustainable, energy-efficient, and future-ready systems since {FOUNDED}.
-          </p>
+            <span className="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">innovative lighting</span>{' '}
+            solutions</h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">
+            Delivering sustainable, energy-efficient, and future-ready systems since {FOUNDED}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/products" className={btnAmber}>
               Browse Products <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -242,8 +242,8 @@ export default function AboutPage() {
 
         <dl className="relative mt-12 grid grid-cols-2 gap-3 lg:mt-16 lg:grid-cols-4">
           {stats.map(s => (
-            <div key={s.label} className="border border-brand-100 bg-white p-4 backdrop-blur sm:p-5">
-              <dt className="order-2 mt-1 text-xs font-medium text-[#5a7060] sm:text-sm">{s.label}</dt>
+            <div key={s.label} className="rounded-2xl border border-brand-100 bg-white p-4 backdrop-blur sm:p-5">
+              <dt className="order-2 mt-1 text-xs font-medium text-zinc-500 sm:text-sm">{s.label}</dt>
               <dd className="order-1 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl">{s.value}</dd>
             </div>
           ))}
@@ -263,21 +263,20 @@ export default function AboutPage() {
         <Reveal>
           <p className={eyebrow}>Who we work with</p>
           <h2 id="clients-heading" className={h2}>Trusted on projects big and small</h2>
-          <p className="mt-3 max-w-2xl text-[#5a7060]">
-            Ecoshift is a reliable partner for government institutions and large-scale projects, with a proven record of delivering sustainable and cost-efficient lighting.
-          </p>
+          <p className="mt-3 max-w-2xl text-zinc-600">
+            Ecoshift is a reliable partner for government institutions and large-scale projects, with a proven record of delivering sustainable and cost-efficient lighting</p>
         </Reveal>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {clientTypes.map(({ Icon, title, text }, i) => (
             <li key={title}>
               <Reveal delay={i * 80} className="h-full">
-                <div className="h-full border border-zinc-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10">
-                  <span className="flex h-12 w-12 items-center justify-center bg-brand-600 text-white shadow-lg shadow-brand-600/25">
+                <div className="h-full rounded-3xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-500 text-white shadow-lg shadow-brand-600/25">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5a7060]">{text}</p>
+                  <h3 className="mt-5 text-lg font-bold text-zinc-900">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600">{text}</p>
                 </div>
               </Reveal>
             </li>
@@ -285,10 +284,10 @@ export default function AboutPage() {
         </ul>
 
         {clientNames.length > 0 && (
-          <div className="relative mt-8 overflow-hidden border border-zinc-200 bg-[#f4f7f5] py-4" aria-label="Selected clients">
+          <div className="relative mt-8 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 py-4" aria-label="Selected clients">
             <div className="flex w-max gap-3" style={{ animation: 'ecoMarquee 40s linear infinite' }}>
               {[...clientNames, ...clientNames].map((name, i) => (
-                <span key={`${name}-${i}`} className="whitespace-nowrap border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-ink">
+                <span key={`${name}-${i}`} className="whitespace-nowrap rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700">
                   {name}
                 </span>
               ))}
@@ -307,15 +306,15 @@ export default function AboutPage() {
           {pillars.map(({ Icon, title, text }, i) => (
             <li key={title}>
               <Reveal delay={i * 80} className="h-full">
-                <div className="group relative h-full overflow-hidden border border-zinc-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10">
+                <div className="group relative h-full overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-900/10">
                   <span className="pointer-events-none absolute -right-2 -top-4 text-8xl font-extrabold text-zinc-100 transition-colors group-hover:text-brand-50" aria-hidden="true">
                     {i + 1}
                   </span>
-                  <span className="relative flex h-12 w-12 items-center justify-center bg-brand-600 text-white shadow-lg shadow-brand-600/25">
+                  <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-500 text-white shadow-lg shadow-brand-600/25">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h3 className="relative mt-5 text-lg font-bold leading-snug text-ink">{title}</h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-[#5a7060]">{text}</p>
+                  <h3 className="relative mt-5 text-lg font-bold leading-snug text-zinc-900">{title}</h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-zinc-600">{text}</p>
                 </div>
               </Reveal>
             </li>
@@ -326,21 +325,21 @@ export default function AboutPage() {
       {/* Mission + what we do */}
       <section className="mt-16 grid gap-6 sm:mt-24 lg:grid-cols-5" aria-label="Mission">
         <Reveal className="lg:col-span-3">
-          <div className="relative h-full overflow-hidden bg-brand-600 p-8 text-white sm:p-10">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-200">Our mission</p>
+          <div className="relative h-full overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-emerald-600 p-8 text-white sm:p-10">
+            <div className="pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-200">Our mission</p>
             <p className="relative mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
-              To accelerate the shift toward sustainable energy by delivering high-quality, cost-effective lighting and electrical products, backed by exceptional service.
-            </p>
+              To accelerate the shift toward sustainable energy by delivering high-quality, cost-effective lighting and electrical products, backed by exceptional service</p>
           </div>
         </Reveal>
 
         <Reveal delay={100} className="lg:col-span-2">
-          <div className="h-full border border-zinc-200 bg-[#f4f7f5] p-6 sm:p-8">
-            <h2 className="text-xl font-extrabold tracking-tight text-ink">What we do</h2>
+          <div className="h-full rounded-3xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8">
+            <h2 className="text-xl font-extrabold tracking-tight text-zinc-900">What we do</h2>
             <ul className="mt-5 space-y-4">
               {whatWeDo.map(item => (
-                <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-brand-600 text-white">
+                <li key={item} className="flex gap-3 text-sm leading-relaxed text-zinc-700">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
                     <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                   </span>
                   {item}
@@ -356,7 +355,7 @@ export default function AboutPage() {
         <Reveal>
           <p className={eyebrow}>Beyond the product</p>
           <h2 id="services-heading" className={h2}>From design to switch-on</h2>
-          <p className="mt-3 max-w-2xl text-[#5a7060]">Three in-house services take your project from the first idea to the final installation.</p>
+          <p className="mt-3 max-w-2xl text-zinc-600">Three in-house services take your project from the first idea to the final installation</p>
         </Reveal>
 
         <ol className="relative mt-10 grid gap-5 md:grid-cols-3">
@@ -364,15 +363,15 @@ export default function AboutPage() {
           {services.map(({ Icon, step, title, text }, i) => (
             <li key={title}>
               <Reveal delay={i * 100} className="h-full">
-                <div className="relative h-full border border-zinc-200 bg-white p-6 shadow-sm sm:p-7">
+                <div className="relative h-full rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-7">
                   <div className="flex items-center justify-between">
-                    <span className="relative flex h-16 w-16 items-center justify-center bg-brand-50 text-brand-700">
+                    <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 ring-8 ring-white">
                       <Icon className="h-7 w-7" aria-hidden="true" />
                     </span>
                     <span className="text-5xl font-extrabold tracking-tight text-zinc-100">{step}</span>
                   </div>
-                  <h3 className="mt-5 text-xl font-bold text-ink">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5a7060]">{text}</p>
+                  <h3 className="mt-5 text-xl font-bold text-zinc-900">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600">{text}</p>
                 </div>
               </Reveal>
             </li>
@@ -385,16 +384,15 @@ export default function AboutPage() {
         <Reveal>
           <p className={eyebrow}>More than just lighting products</p>
           <h2 id="community-heading" className={h2}>Lighting the way to a brighter future</h2>
-          <p className="mt-3 max-w-3xl text-[#5a7060]">
-            Ecoshift Corporation is committed to uplifting Filipino communities through sustainable lighting solutions. Through energy-efficient technologies and community partnerships, we provide innovative systems that enhance safety, accessibility, and long-term progress, illuminating spaces and lives for a brighter, greener future.
-          </p>
+          <p className="mt-3 max-w-3xl text-zinc-600">
+            Ecoshift Corporation is committed to uplifting Filipino communities through sustainable lighting solutions. Through energy-efficient technologies and community partnerships, we provide innovative systems that enhance safety, accessibility, and long-term progress, illuminating spaces and lives for a brighter, greener future</p>
         </Reveal>
 
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {community.map((c, i) => (
             <li key={c.tag}>
               <Reveal delay={i * 80}>
-                <figure className="group relative aspect-[4/5] overflow-hidden bg-brand-50">
+                <figure className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-br from-brand-100 via-brand-50 to-emerald-100">
                   <Image
                     src={c.image}
                     alt=""
@@ -418,14 +416,14 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="mt-16 sm:mt-24" aria-labelledby="cta-heading">
         <Reveal>
-          <div className="relative overflow-hidden bg-brand-600 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-emerald-600 px-6 py-12 text-center sm:px-12 sm:py-16">
+            <div className="pointer-events-none absolute left-1/2 top-0 h-48 w-[36rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
             <div className="relative mx-auto max-w-3xl">
               <h2 id="cta-heading" className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Let&rsquo;s build brighter futures <span className="italic text-brand-200">together</span>
+                Let&rsquo;s build brighter futures <span className="italic text-emerald-200">together</span>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-brand-50 sm:text-lg">
-                Ecoshift is committed to being a reliable partner for government institutions and large-scale projects. With a proven track record in delivering sustainable and cost-efficient lighting solutions, we ensure compliance, durability, and long-term value.
-              </p>
+                Ecoshift is committed to being a reliable partner for government institutions and large-scale projects. With a proven track record in delivering sustainable and cost-efficient lighting solutions, we ensure compliance, durability, and long-term value</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/contact" className={btnAmber}>
                   Work With Us <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -53,7 +53,7 @@ export default async function ContactSubmissionsPage({ searchParams }: Props) {
               </tbody>
             </table>
           </div>
-        ) : <div className="py-16 text-center text-zinc-500">No contact submissions found.</div>}
+        ) : <div className="py-16 text-center text-zinc-500">No contact submissions found</div>}
       </div>
     </div>
   )

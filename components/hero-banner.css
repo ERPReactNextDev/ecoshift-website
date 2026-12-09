@@ -1,0 +1,356 @@
+.hb {
+  --ink: #f7fbf8;
+  --green-deep: #8bd1a3;
+  --dur: 6500ms;
+  position: relative;
+  width: 100%;
+  height: min(82svh, 820px);
+  min-height: 620px;
+  margin-top: -4.5rem;
+  overflow: hidden;
+  background: #10251b;
+  color: var(--ink);
+  color-scheme: dark;
+  font-family: var(--hb-font), "Segoe UI", system-ui, sans-serif;
+}
+
+.hb *,
+.hb *::before,
+.hb *::after {
+  box-sizing: border-box;
+}
+
+.hb .slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 700ms ease, visibility 0s 700ms;
+}
+
+.hb .slide.on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 700ms ease;
+}
+
+.hb .bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.65) saturate(0.82);
+}
+
+.hb .slide.on .bg {
+  animation: hb-zoom 9s ease-out forwards;
+}
+
+@keyframes hb-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+.hb .shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 27, 18, 0.88) 0%, rgba(7, 27, 18, 0.68) 42%, rgba(7, 27, 18, 0.18) 100%),
+    linear-gradient(0deg, rgba(7, 27, 18, 0.6) 0%, transparent 42%);
+}
+
+.hb .glow,
+.hb .beam,
+.hb .core {
+  display: none;
+}
+
+.hb .copy {
+  position: absolute;
+  top: 50%;
+  left: max(8vw, 32px);
+  width: min(640px, 58vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  transform: translateY(-45%);
+  text-align: left;
+}
+
+.hb .cat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a7dfb8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hb .cat i {
+  display: block;
+  width: 34px;
+  height: 2px;
+  background: var(--green);
+}
+
+.hb h1,
+.hb .hb-h {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(42px, 5.6vw, 78px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.hb h1 span,
+.hb .hb-h span {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  vertical-align: top;
+}
+
+.hb h1 b,
+.hb .hb-h b {
+  display: inline-block;
+  font-weight: inherit;
+  transform: translateY(105%);
+}
+
+.hb .slide.on h1 b,
+.hb .slide.on .hb-h b {
+  animation: hb-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(250ms + var(--i) * 55ms);
+}
+
+@keyframes hb-rise {
+  to { transform: none; }
+}
+
+.hb .product {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.hb .slide.on .product {
+  animation: hb-product-in 500ms 550ms ease-out forwards;
+}
+
+@keyframes hb-product-in {
+  to { opacity: 1; transform: none; }
+}
+
+.hb .product p {
+  max-width: 48ch;
+  margin: 0;
+  color: rgba(247, 251, 248, 0.82);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+}
+
+.hb .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid var(--green);
+  border-radius: 0.625rem;
+  background: var(--green);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font: 800 15px/1 var(--hb-font), "Segoe UI", system-ui, sans-serif;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.hb .cta:hover {
+  transform: translateY(-2px);
+  border-color: var(--green-d);
+  background: var(--green-d);
+}
+
+.hb .cta:focus-visible,
+.hb .dot:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.hb .tag {
+  position: absolute;
+  right: max(8vw, 32px);
+  bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  max-width: min(380px, 40vw);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: right;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hb .tag em {
+  display: block;
+  color: #a7dfb8;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.hb .nav {
+  position: absolute;
+  right: max(8vw, 32px);
+  top: calc(5.25rem + env(safe-area-inset-top, 0px));
+  display: flex;
+  gap: 9px;
+}
+
+.hb .dot {
+  position: relative;
+  width: 42px;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hb .dot::before,
+.hb .dot::after {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 5px;
+  content: "";
+}
+
+.hb .dot::before {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.hb .dot::after {
+  width: 0;
+  background: #a7dfb8;
+}
+
+.hb .dot.done::after {
+  width: 100%;
+}
+
+.hb .dot.on::after {
+  animation: hb-fill var(--dur) linear forwards;
+}
+
+.hb.paused .dot.on::after {
+  animation-play-state: paused;
+}
+
+@keyframes hb-fill {
+  to { width: 100%; }
+}
+
+.hb .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 760px) {
+  .hb {
+    height: max(88svh, 680px);
+    min-height: 680px;
+  }
+
+  .hb .bg {
+    background-position: 40% center;
+  }
+
+  .hb .shade {
+    background:
+      linear-gradient(0deg, rgba(7, 27, 18, 0.96) 0%, rgba(7, 27, 18, 0.84) 48%, rgba(7, 27, 18, 0.22) 100%),
+      linear-gradient(90deg, rgba(7, 27, 18, 0.35), transparent);
+  }
+
+  .hb .copy {
+    right: 24px;
+    bottom: 116px;
+    left: 24px;
+    top: auto;
+    width: auto;
+    gap: 15px;
+    transform: none;
+  }
+
+  .hb h1,
+  .hb .hb-h {
+    max-width: 13ch;
+    font-size: clamp(38px, 10vw, 56px);
+  }
+
+  .hb .product {
+    gap: 18px;
+  }
+
+  .hb .product p {
+    max-width: 42ch;
+    font-size: 16px;
+  }
+
+  .hb .tag {
+    display: none;
+  }
+
+  .hb .nav {
+    top: calc(5.25rem + env(safe-area-inset-top, 0px));
+    right: 24px;
+    bottom: auto;
+    left: 24px;
+    justify-content: space-between;
+  }
+
+  .hb .dot {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb .slide.on .bg,
+  .hb .slide.on h1 b,
+  .hb .slide.on .hb-h b,
+  .hb .slide.on .product,
+  .hb .dot.on::after {
+    animation: none !important;
+  }
+
+  .hb .bg {
+    filter: brightness(0.65) saturate(0.82);
+  }
+
+  .hb .slide {
+    transition: none;
+  }
+
+  .hb .product {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hb h1 b,
+  .hb .hb-h b {
+    transform: none;
+  }
+}

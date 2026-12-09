@@ -24,10 +24,10 @@ export default function AdminRegisterPage() {
         body: JSON.stringify({ name: name.trim(), email: email.trim(), password })
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok) { setError(data?.error ?? 'Registration failed.'); return }
+      if (!res.ok) { setError(data?.error ?? 'Registration failed'); return }
       router.push('/admin/login')
     } catch {
-      setError('Network error. Please try again.')
+      setError('Network error. Please try again')
     } finally {
       setLoading(false)
     }
@@ -44,7 +44,7 @@ export default function AdminRegisterPage() {
         </div>
         <div className="bg-white rounded-2xl shadow-sm border border-zinc-200 p-6">
           <h1 className="text-xl font-bold text-zinc-900 mb-1">Admin Setup</h1>
-          <p className="text-sm text-zinc-500 mb-6">Create the first admin account (one-time setup).</p>
+          <p className="text-sm text-zinc-500 mb-6">Create the first admin account (one-time setup)</p>
           {error && <div className="mb-4 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700" role="alert">{error}</div>}
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">

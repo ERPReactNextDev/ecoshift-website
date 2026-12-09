@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { Leaf, Lightbulb, Sun } from 'lucide-react'
 
 type Props = {
   eyebrow: string
@@ -9,52 +8,46 @@ type Props = {
   children?: ReactNode
   /** Smaller padding for secondary pages (privacy, quote, ...) */
   compact?: boolean
+  variant?: 'dark' | 'green'
 }
 
 /**
- * Light green hero used by every inner page. Keeps the same eco visual language
- * (soft green glow, rounded-3xl, sun / LED bulb / leaf motifs) but on
- * a bright, airy background to match the environment-first brand.
+ * Shared editorial hero used by inner pages.
  */
-export default function PageHero({ eyebrow, title, description, children, compact = false }: Props) {
+export default function PageHero({ eyebrow, title, description, children, compact = false, variant = 'dark' }: Props) {
+  const background = variant === 'green'
+    ? 'bg-gradient-to-br from-brand-700 via-brand-600 to-emerald-600'
+    : 'bg-[#102e21]'
+
   return (
     <section
-      className={`relative mt-5 overflow-hidden border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-emerald-50 px-5 sm:px-10 lg:px-14 ${
+      className={`page-hero relative isolate mt-5 overflow-hidden rounded-3xl ${background} px-5 text-white sm:px-10 lg:px-14 ${
         compact ? 'py-10 sm:py-12' : 'py-12 sm:py-16 lg:py-20'
       }`}
     >
-      <div className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
-
-      {/* Eco motifs */}
-      <div className="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 lg:block" aria-hidden="true">
-        <div className="relative h-52 w-52">
-          <span className="absolute left-0 top-4 flex h-24 w-24 items-center justify-center rounded-full border border-brand-200 bg-white text-brand-600 shadow-sm">
-            <Sun className="h-10 w-10" />
-          </span>
-          <span className="absolute right-0 top-0 flex h-16 w-16 items-center justify-center rounded-full border border-brand-100 bg-white text-brand-600 shadow-sm">
-            <Lightbulb className="h-7 w-7" />
-          </span>
-          <span className="absolute bottom-0 right-6 flex h-20 w-20 items-center justify-center rounded-full border border-emerald-200 bg-white text-emerald-600 shadow-sm">
-            <Leaf className="h-9 w-9" />
-          </span>
-        </div>
-      </div>
+      {variant === 'dark' && (
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_10%,rgba(44,152,88,0.42),transparent_38%),linear-gradient(115deg,#102e21_45%,#174b35)]"
+          aria-hidden="true"
+        />
+      )}
+      <div className="pointer-events-none absolute -right-10 -top-16 hidden h-80 w-80 rounded-full border border-white/10 lg:block" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-1 -top-7 hidden h-64 w-64 rounded-full border border-white/10 lg:block" aria-hidden="true" />
 
       <div className="relative max-w-3xl">
-        <p className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700 shadow-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+        <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-300">
+          <span className="h-0.5 w-7 bg-brand-400" aria-hidden="true" />
           {eyebrow}
         </p>
         <h1
-          className={`mt-5 font-extrabold leading-[1.08] tracking-tight text-zinc-900 ${
+          className={`mt-5 font-extrabold leading-[1.04] tracking-tight text-white ${
             compact ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl lg:text-6xl'
           }`}
         >
           {title}
         </h1>
         {description && (
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">{description}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">{description}</p>
         )}
         {children && <div className="mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </div>
@@ -63,8 +56,8 @@ export default function PageHero({ eyebrow, title, description, children, compac
 }
 
 /** Green gradient text for highlighted words in hero titles. */
-export function Glow({ children }: { children: ReactNode }) {
-  return (
-    <span className="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">{children}</span>
-  )
+export function Glow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+  return light
+    ? <span className="text-white">{children}</span>
+    : <span className="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">{children}</span>
 }

@@ -54,19 +54,19 @@ export function fadeAt(p: number): number {
 
 /* ---------------- Anatomy ---------------- */
 export const PARTS = [
-  { key: 'panel', title: 'Solar panel', text: 'Soaks up sunlight all day and turns it into electricity. No cable to the grid, no monthly power bill.', chips: ['Sample panel: 348 × 290 mm'] },
-  { key: 'head', title: 'LED lamp head', text: 'Energy-efficient LEDs in a sealed housing, aimed to put light on the road instead of the sky.', chips: ['Sample lamp: 487 × 210 mm'] },
-  { key: 'arm', title: 'Straight or curved arm', text: 'Left: a straight pole with a short arm, simple and sturdy for sidewalks. Right: a curved gooseneck that reaches over the lanes of wider roads.', chips: [] as string[] },
-  { key: 'pole', title: 'Built to stand strong', text: 'The pole carries the lamp, panel, and battery, and takes the wind, rain, and sun of Philippine roads.', chips: [] as string[] },
-  { key: 'base', title: 'Anchored base', text: 'A base plate bolted into a concrete foundation keeps the whole unit planted, even in strong wind.', chips: ['Base plate', 'Anchor bolts', 'Concrete foundation'] }
+  { key: 'panel', title: 'Solar panel', text: 'Soaks up sunlight all day and turns it into electricity. No cable to the grid, no monthly power bill', chips: ['Sample panel: 348 × 290 mm'] },
+  { key: 'head', title: 'LED lamp head', text: 'Energy-efficient LEDs in a sealed housing, aimed to put light on the road instead of the sky', chips: ['Sample lamp: 487 × 210 mm'] },
+  { key: 'arm', title: 'Straight or curved arm', text: 'Left: a straight pole with a short arm, simple and sturdy for sidewalks. Right: a curved gooseneck that reaches over the lanes of wider roads', chips: [] as string[] },
+  { key: 'pole', title: 'Built to stand strong', text: 'The pole carries the lamp, panel, and battery, and takes the wind, rain, and sun of Philippine roads', chips: [] as string[] },
+  { key: 'base', title: 'Anchored base', text: 'A base plate bolted into a concrete foundation keeps the whole unit planted, even in strong wind', chips: ['Base plate', 'Anchor bolts', 'Concrete foundation'] }
 ] as const
 
 /* ---------------- Solar ---------------- */
 export const SOLAR_STEPS = [
-  { title: 'Sunrise: the panel wakes up', text: 'Sunlight hits the solar panel, and it starts generating electricity right away.' },
-  { title: 'Daytime: charging', text: 'A charge controller sends the power down the pole and stores it in the battery.' },
-  { title: 'Dusk: the sensor says go', text: 'When daylight fades, the controller switches the LED on by itself. No wiring, no switch, no timer to set.' },
-  { title: 'Night: powered by the sun', text: 'The lamp runs on the energy stored during the day, until the sun rises and the cycle starts again.' }
+  { title: 'Sunrise: the panel wakes up', text: 'Sunlight hits the solar panel, and it starts generating electricity right away' },
+  { title: 'Daytime: charging', text: 'A charge controller sends the power down the pole and stores it in the battery' },
+  { title: 'Dusk: the sensor says go', text: 'When daylight fades, the controller switches the LED on by itself. No wiring, no switch, no timer to set' },
+  { title: 'Night: powered by the sun', text: 'The lamp runs on the energy stored during the day, until the sun rises and the cycle starts again' }
 ]
 
 export function solarState(q: number) {
@@ -81,16 +81,16 @@ export function solarState(q: number) {
 
 /* ---------------- Truck ---------------- */
 export const TRUCK_STEPS = [
-  { title: 'Loaded at the warehouse', text: 'Poles go on lengthwise, lamp heads and solar panels are crated beside them.' },
-  { title: 'Strapped and secured', text: 'One long trailer carries a whole project’s worth of poles in a single trip.' },
-  { title: 'Ready to roll to your site', text: 'From our warehouses to the roadside, wherever your project is.' }
+  { title: 'Loaded at the warehouse', text: 'Poles go on lengthwise, lamp heads and solar panels are crated beside them' },
+  { title: 'Strapped and secured', text: 'One long trailer carries a whole project’s worth of poles in a single trip' },
+  { title: 'Ready to roll to your site', text: 'From our warehouses to the roadside, wherever your project is' }
 ]
 
 /* ---------------- Install ---------------- */
 export const ACTS = [
-  { id: 'city', label: 'City streets', title: 'Lighting the city block', text: 'Straight poles along the sidewalk keep crossings, storefronts, and pedestrians visible after dark.' },
-  { id: 'highway', label: 'Highways', title: 'Reaching across wide lanes', text: 'Curved arms stretch over the carriageway so the light lands on the lanes, not the shoulder.' },
-  { id: 'rural', label: 'Provincial roads', title: 'Power where the grid isn’t', text: 'Solar needs no trenching and no power line, so poles go up fast, even in far-flung barangays.' }
+  { id: 'city', label: 'City streets', title: 'Lighting the city block', text: 'Straight poles along the sidewalk keep crossings, storefronts, and pedestrians visible after dark' },
+  { id: 'highway', label: 'Highways', title: 'Reaching across wide lanes', text: 'Curved arms stretch over the carriageway so the light lands on the lanes, not the shoulder' },
+  { id: 'rural', label: 'Provincial roads', title: 'Power where the grid isn’t', text: 'Solar needs no trenching and no power line, so poles go up fast, even in far-flung barangays' }
 ]
 export const INSTALL_STEPS = ['Dig and pour the foundation', 'Crane lifts the pole', 'Mount the lamp and solar panel', 'Switch on']
 

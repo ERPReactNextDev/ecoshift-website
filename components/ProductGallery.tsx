@@ -22,6 +22,7 @@ function pctPos(rect: DOMRect, clientX: number, clientY: number): Pos {
  */
 export default function ProductGallery({ images, name }: Props) {
   const [active, setActive] = useState(0)
+  const [aspectRatio, setAspectRatio] = useState(1)
   const [pos, setPos] = useState<Pos | null>(null)
   const [open, setOpen] = useState(false)
   const count = images.length
@@ -30,7 +31,7 @@ export default function ProductGallery({ images, name }: Props) {
 
   if (count === 0) {
     return (
-      <div className="flex aspect-square items-center justify-center border border-zinc-200 bg-zinc-50 text-zinc-300">
+      <div className="flex aspect-square items-center justify-center rounded-3xl border border-zinc-200 bg-zinc-50 text-zinc-300">
         <ImageOff className="h-16 w-16" aria-hidden="true" />
         <span className="sr-only">No image available for {name}</span>
       </div>
@@ -50,14 +51,21 @@ export default function ProductGallery({ images, name }: Props) {
         }}
         onMouseMove={e => setPos(pctPos(e.currentTarget.getBoundingClientRect(), e.clientX, e.clientY))}
         onMouseLeave={() => setPos(null)}
-        className="group relative aspect-square cursor-zoom-in overflow-hidden border border-zinc-200 bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        className="group relative w-full cursor-zoom-in overflow-hidden rounded-3xl border border-zinc-200 bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        style={{ aspectRatio }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={images[active]}
           alt={name}
           draggable={false}
-          className="h-full w-full select-none object-contain p-6 transition-transform duration-200 ease-out sm:p-10"
+          onLoad={e => {
+            const { naturalWidth, naturalHeight } = e.currentTarget
+            if (naturalWidth && naturalHeight) {
+              setAspectRatio(Math.min(2, Math.max(0.75, naturalWidth / naturalHeight)))
+            }
+          }}
+          className="absolute inset-0 h-full w-full select-none object-contain transition-transform duration-200 ease-out"
           style={pos ? { transform: `scale(${ZOOM})`, transformOrigin: `${pos.x}% ${pos.y}%` } : undefined}
         />
 
@@ -110,7 +118,7 @@ export default function ProductGallery({ images, name }: Props) {
                 onClick={() => setActive(i)}
                 aria-label={`Show image ${i + 1} of ${count}`}
                 aria-current={i === active ? 'true' : undefined}
-                className={`h-16 w-16 overflow-hidden border-2 bg-white p-1 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:h-20 sm:w-20 ${
+                className={`h-16 w-16 overflow-hidden rounded-2xl border-2 bg-white p-1 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:h-20 sm:w-20 ${
                   i === active ? 'border-brand-600 shadow-md shadow-brand-600/20' : 'border-zinc-200 opacity-70 hover:border-brand-500/50 hover:opacity-100'
                 }`}
               >
@@ -212,9 +220,9 @@ function Lightbox({
       </div>
 
       {/* Stage */}
-      <div className="relative min-h-0 flex-1 px-2 sm:px-16">
+      <div className="relative min-h-0 flex-1">
         <div
-          className={`relative h-full w-full overflow-hidden bg-white ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+          className={`relative h-full w-full overflow-hidden bg-[#020a05] ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
           onClick={() => setZoomed(z => !z)}
           onMouseMove={e => zoomed && setPos(pctPos(e.currentTarget.getBoundingClientRect(), e.clientX, e.clientY))}
           onTouchMove={e => {
@@ -226,7 +234,7 @@ function Lightbox({
             src={images[index]}
             alt={name}
             draggable={false}
-            className="h-full w-full select-none object-contain p-4 transition-transform duration-200 ease-out"
+            className="h-full w-full select-none object-cover transition-transform duration-200 ease-out"
             style={zoomed ? { transform: `scale(${ZOOM})`, transformOrigin: `${pos.x}% ${pos.y}%` } : undefined}
           />
         </div>
@@ -264,7 +272,7 @@ function Lightbox({
                   onClick={() => { setZoomed(false); onIndex(i) }}
                   aria-label={`Show image ${i + 1} of ${count}`}
                   aria-current={i === index ? 'true' : undefined}
-                  className={`h-14 w-14 overflow-hidden border-2 bg-white p-1 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 sm:h-16 sm:w-16 ${
+                  className={`h-14 w-14 overflow-hidden rounded-xl border-2 bg-white p-1 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 sm:h-16 sm:w-16 ${
                     i === index ? 'border-brand-300' : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
                 >

@@ -1,124 +1,145 @@
-'use client'
-
-import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, Phone } from 'lucide-react'
 
-const linkClass = 'text-sm text-slate-500 transition-colors hover:text-brand-700'
+const EXPLORE = [
+  { label: 'All Products',    href: '/products' },
+  { label: 'Request a Quote', href: '/quote' },
+  { label: 'Projects',        href: '/projects' },
+  { label: 'Blog',            href: '/blog' },
+]
 
-/**
- * Footer with email signup and links
- */
+const COMPANY = [
+  { label: 'About Us',     href: '/about' },
+  { label: 'Our Branches', href: '/branches' },
+  { label: 'Careers',      href: '/careers' },
+  { label: 'Contact',      href: '/contact' },
+  { label: 'Privacy',      href: '/privacy' },
+]
+
+// Plain text column heading (no decorative line).
+const headingClass = 'mb-4 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500'
+
 export default function Footer() {
-  const [email, setEmail] = useState('')
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle email submission
-    console.log('Email submitted:', email)
-    setEmail('')
-  }
+  const year = new Date().getFullYear()
 
   return (
-    <footer className="w-full border-t border-slate-200 bg-white" aria-labelledby="footer-heading">
-      <div className="w-full px-6 py-14 sm:px-10 lg:px-16">
-        {/* Email Signup */}
-        <div className="mb-12 text-center sm:mb-14">
-          <h2 id="footer-heading" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Never miss Ecoshift product updates
-          </h2>
-          <p className="mx-auto mt-2 max-w-2xl text-base text-slate-500 sm:text-lg">
-            Stay ahead with our latest solutions, innovations, and project-ready tools.
-          </p>
-          <form onSubmit={handleSubmit} className="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-700 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-300 sm:flex-1"
+    <footer className="border-t border-rule bg-paper text-zinc-600">
+
+      {/* ── Main grid ── */}
+      <div className="container grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-12">
+
+        {/* Brand block */}
+        <div className="col-span-2 md:col-span-4">
+          {/* Logo */}
+          <Link href="/" className="mb-5 inline-block" aria-label="Ecoshift Corporation">
+            <Image
+              src="/logo/ecoshift.png"
+              alt="Ecoshift Corporation"
+              width={180}
+              height={48}
+              className="h-11 w-auto object-contain"
             />
-            <button
-              type="submit"
-              className="inline-flex h-12 items-center justify-center rounded-lg bg-brand-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2"
+          </Link>
+
+          <p className="max-w-xs text-sm leading-relaxed text-zinc-600">
+            Energy-efficient lighting and electrical solutions for
+            businesses and communities across the Philippines
+          </p>
+
+          {/* Tagline */}
+          <p className="mt-4 border-l-2 border-brand-600 pl-3 text-sm font-semibold text-ink leading-snug">
+            Together let&rsquo;s choose the brighter choice
+            <span className="block font-normal text-zinc-500">for every Filipino, one community at a time</span>
+          </p>
+
+          {/* Socials */}
+          <div className="mt-6 flex gap-2">
+            <a
+              href="https://facebook.com/ecoshiftcorp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="flex h-9 w-9 items-center justify-center border border-rule text-zinc-500 transition-colors hover:border-brand-600 hover:text-brand-600"
+              style={{ borderRadius: 'var(--radius)' }}
             >
-              Sign Up
-            </button>
-          </form>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a
+              href="https://linkedin.com/company/ecoshiftcorp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="flex h-9 w-9 items-center justify-center border border-rule text-zinc-500 transition-colors hover:border-brand-600 hover:text-brand-600"
+              style={{ borderRadius: 'var(--radius)' }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          </div>
         </div>
 
-        {/* Footer Links */}
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Logo & Tagline */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <Image
-                src="/logo/ecoshift.png"
-                alt="Ecoshift Corporation"
-                width={140}
-                height={40}
-                className="h-10 w-auto object-contain"
-              />
+        {/* Explore links */}
+        <div className="col-span-1 md:col-span-2 md:col-start-6">
+          <p className={headingClass}>Explore</p>
+          <ul className="space-y-2.5 text-sm">
+            {EXPLORE.map(l => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-zinc-600 transition-colors hover:text-brand-700">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Company links */}
+        <div className="col-span-1 md:col-span-2">
+          <p className={headingClass}>Company</p>
+          <ul className="space-y-2.5 text-sm">
+            {COMPANY.map(l => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-zinc-600 transition-colors hover:text-brand-700">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact + CTA */}
+        <div className="col-span-2 md:col-span-3">
+          <p className={headingClass}>Get in touch</p>
+          <div className="space-y-2 text-sm">
+            <a href="mailto:info@ecoshiftcorp.com" className="block text-zinc-600 transition-colors hover:text-brand-700">
+              info@ecoshiftcorp.com
+            </a>
+            <a href="tel:+6328888888" className="block text-zinc-600 transition-colors hover:text-brand-700">
+              +63 (2) 8888-8888
+            </a>
+          </div>
+
+          {/* CTA block */}
+          <div className="mt-6 border-t border-rule pt-6">
+            <p className="mb-3 text-xs leading-relaxed text-zinc-500">
+              Need a quote for your next project? We&rsquo;ll respond within one business day
+            </p>
+            <Link href="/quote" className="btn w-full justify-center">
+              Request a Quote
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-slate-500">
-              Energy-efficient lighting and electrical solutions for businesses and communities across the Philippines.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              Together, let's choose the brighter choice for every Filipino, one community at a time.
-            </p>
-          </div>
-
-          {/* Explore */}
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">Explore</h3>
-            <ul className="mt-4 space-y-3">
-              <li><Link href="/products" className={linkClass}>All Products</Link></li>
-              <li><Link href="/quote" className={linkClass}>Request a Quote</Link></li>
-              <li><Link href="/projects" className={linkClass}>Projects</Link></li>
-              <li><Link href="/blog" className={linkClass}>Blog</Link></li>
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">Company</h3>
-            <ul className="mt-4 space-y-3">
-              <li><Link href="/about" className={linkClass}>About Us</Link></li>
-              <li><Link href="/branches" className={linkClass}>Our Branches</Link></li>
-              <li><Link href="/careers" className={linkClass}>Careers</Link></li>
-              <li><Link href="/contact" className={linkClass}>Contact</Link></li>
-              <li><Link href="/privacy" className={linkClass}>Privacy</Link></li>
-            </ul>
-          </div>
-
-          {/* Get in Touch */}
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">Get in Touch</h3>
-            <ul className="mt-4 space-y-3">
-              <li className="flex items-start gap-2">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-                <a href="mailto:info@ecoshiftcorp.com" className={linkClass}>
-                  info@ecoshiftcorp.com
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-                <a href="tel:+63288888888" className={linkClass}>
-                  +63 (2) 8888-8888
-                </a>
-              </li>
-            </ul>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              Need a quote for your next project? We'll respond within one business day.
-            </p>
           </div>
         </div>
+      </div>
 
-        {/* Copyright */}
-        <div className="mt-12 border-t border-slate-200 pt-8 text-center text-sm text-slate-400">
-          <p>&copy; {new Date().getFullYear()} Ecoshift Corporation. All rights reserved.</p>
+      {/* ── Bottom bar ── */}
+      <div className="border-t border-rule">
+        <div className="container flex flex-col gap-1.5 py-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {year} Ecoshift Corporation. All rights reserved</p>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy" className="transition-colors hover:text-zinc-600">Privacy Policy</Link>
+            <span aria-hidden="true">·</span>
+            <span>Made in the Philippines</span>
+          </div>
         </div>
       </div>
     </footer>

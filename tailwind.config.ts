@@ -8,16 +8,17 @@ const config: Config = {
     './lib/**/*.{js,ts,jsx,tsx,mdx}'
   ],
   theme: {
+    // Keep every generated rounded utility square across the storefront.
     borderRadius: {
       none:    '0px',
-      sm:      '0.25rem',
-      DEFAULT: '0.25rem',
-      md:      '0.375rem',
-      lg:      '0.5rem',
-      xl:      '0.75rem',
-      '2xl':   '1rem',
-      '3xl':   '1.5rem',
-      full:    '9999px'
+      sm:      '0px',
+      DEFAULT: '0px',
+      md:      '0px',
+      lg:      '0px',
+      xl:      '0px',
+      '2xl':   '0px',
+      '3xl':   '0px',
+      full:    '0px'
     },
 
     maxWidth: {
@@ -38,31 +39,31 @@ const config: Config = {
       max:         'max-content',
       fit:         'fit-content',
       prose:       '65ch',
-      'screen-sm': '640px',
-      'screen-md': '768px',
-      'screen-lg': '1024px',
-      'screen-xl': '1280px',
-      'screen-2xl':'1536px',
+      'screen-sm': '100%',
+      'screen-md': '100%',
+      'screen-lg': '100%',
+      'screen-xl': '100%',
+      'screen-2xl': '100%',
     },
 
     extend: {
       colors: {
         brand: {
-          50:  '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-          950: '#052e16'
+          50:  '#eff8f2',
+          100: '#dcefe2',
+          200: '#b9dfc5',
+          300: '#8acb9f',
+          400: '#54b477',
+          500: '#2c9858',
+          600: '#187f48',
+          700: '#12663b',
+          800: '#115332',
+          900: '#10442b',
+          950: '#08291a'
         },
-        ink:   '#0a1a0f',
-        paper: '#f4f7f5',
-        rule:  '#d1d9d4',
+        ink:   '#14251c',
+        paper: '#f5f7f4',
+        rule:  '#d7e1d9',
       },
       fontFamily: {
         mono: ['ui-monospace', 'Cascadia Code', 'Fira Code', 'monospace']

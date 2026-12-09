@@ -23,9 +23,9 @@ export default function QuotationDetailForm({ quotation }: { quotation: Record<s
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status, internal_notes: notes })
       })
-      if (res.ok) { setMessage('Saved successfully.'); router.refresh() }
-      else setMessage('Failed to save.')
-    } catch { setMessage('Error saving.') }
+      if (res.ok) { setMessage('Saved successfully'); router.refresh() }
+      else setMessage('Failed to save')
+    } catch { setMessage('Error saving') }
     finally { setSaving(false) }
   }
 

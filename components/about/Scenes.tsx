@@ -131,13 +131,13 @@ const PARTS = [
   {
     part: 'panel' as const,
     title: 'Solar panel',
-    text: 'Soaks up sunlight all day and turns it into electricity. No cable to the grid, no monthly power bill.',
+    text: 'Soaks up sunlight all day and turns it into electricity. No cable to the grid, no monthly power bill',
     chips: ['Sample panel: 348 × 290 mm']
   },
   {
     part: 'head' as const,
     title: 'LED lamp head',
-    text: 'Energy-efficient LEDs in a sealed housing, aimed to put light on the road instead of the sky.',
+    text: 'Energy-efficient LEDs in a sealed housing, aimed to put light on the road instead of the sky',
     chips: ['Sample lamp: 487 × 210 mm']
   },
   {
@@ -149,13 +149,13 @@ const PARTS = [
   {
     part: 'pole' as const,
     title: 'Built to stand strong',
-    text: 'The pole carries the lamp, panel, and battery, and takes the wind, rain, and sun of Philippine roads.',
+    text: 'The pole carries the lamp, panel, and battery, and takes the wind, rain, and sun of Philippine roads',
     chips: []
   },
   {
     part: 'base' as const,
     title: 'Anchored base',
-    text: 'A base plate bolted into a concrete foundation keeps the whole unit planted, even in strong wind.',
+    text: 'A base plate bolted into a concrete foundation keeps the whole unit planted, even in strong wind',
     chips: ['Base plate', 'Anchor bolts', 'Concrete foundation']
   }
 ]
@@ -176,8 +176,8 @@ function AnatomyStage({ p, pref, setPref, durability }: { p: number; pref: Varia
   const text =
     cur.part === 'arm'
       ? variant === 'straight'
-        ? 'Straight design: a vertical pole with a short arm. Simple, sturdy, and ideal for sidewalks and narrow roads.'
-        : 'Bent design: a curved gooseneck that reaches over the road, so light lands on the lanes, not the shoulder.'
+        ? 'Straight design: a vertical pole with a short arm. Simple, sturdy, and ideal for sidewalks and narrow roads'
+        : 'Bent design: a curved gooseneck that reaches over the road, so light lands on the lanes, not the shoulder'
       : cur.text
   const chips = cur.part === 'pole' ? durability : cur.chips
 
@@ -230,10 +230,10 @@ function AnatomyStage({ p, pref, setPref, durability }: { p: number; pref: Varia
 /* 3. Solar: one day in the life of the lamp                           */
 /* ------------------------------------------------------------------ */
 const SOLAR_STEPS = [
-  { title: 'Sunrise: the panel wakes up', text: 'Sunlight hits the solar panel, and it starts generating electricity right away.' },
-  { title: 'Daytime: charging', text: 'A charge controller sends the power down the pole and stores it in the battery.' },
-  { title: 'Dusk: the sensor says go', text: 'When daylight fades, the controller switches the LED on by itself. No wiring, no switch, no timer to set.' },
-  { title: 'Night: powered by the sun', text: 'The lamp runs on the energy stored during the day, until the sun rises and the cycle starts again.' }
+  { title: 'Sunrise: the panel wakes up', text: 'Sunlight hits the solar panel, and it starts generating electricity right away' },
+  { title: 'Daytime: charging', text: 'A charge controller sends the power down the pole and stores it in the battery' },
+  { title: 'Dusk: the sensor says go', text: 'When daylight fades, the controller switches the LED on by itself. No wiring, no switch, no timer to set' },
+  { title: 'Night: powered by the sun', text: 'The lamp runs on the energy stored during the day, until the sun rises and the cycle starts again' }
 ]
 
 export function SolarScene() {
@@ -349,9 +349,9 @@ function Wheel({ cx, spin }: { cx: number; spin: number }) {
 }
 
 const TRUCK_STEPS = [
-  { title: 'Loaded at the warehouse', text: 'Poles go on lengthwise, lamp heads and solar panels are crated beside them.' },
-  { title: 'Strapped and secured', text: 'One long trailer carries a whole project’s worth of poles in a single trip.' },
-  { title: 'Ready to roll to your site', text: 'From our warehouses to the roadside, wherever your project is.' }
+  { title: 'Loaded at the warehouse', text: 'Poles go on lengthwise, lamp heads and solar panels are crated beside them' },
+  { title: 'Strapped and secured', text: 'One long trailer carries a whole project’s worth of poles in a single trip' },
+  { title: 'Ready to roll to your site', text: 'From our warehouses to the roadside, wherever your project is' }
 ]
 
 export function TruckScene() {
@@ -619,7 +619,7 @@ const ACTS = [
     id: 'city',
     label: 'City streets',
     title: 'Lighting the city block',
-    text: 'Straight poles along the sidewalk keep crossings, storefronts, and pedestrians visible after dark.',
+    text: 'Straight poles along the sidewalk keep crossings, storefronts, and pedestrians visible after dark',
     variant: 'straight' as Variant,
     k: 0.5,
     baseY: 296,
@@ -629,7 +629,7 @@ const ACTS = [
     id: 'highway',
     label: 'Highways',
     title: 'Reaching across wide lanes',
-    text: 'Curved arms stretch over the carriageway so the light lands on the lanes, not the shoulder.',
+    text: 'Curved arms stretch over the carriageway so the light lands on the lanes, not the shoulder',
     variant: 'bent' as Variant,
     k: 0.54,
     baseY: 286,
@@ -639,7 +639,7 @@ const ACTS = [
     id: 'rural',
     label: 'Provincial roads',
     title: 'Power where the grid isn’t',
-    text: 'Solar needs no trenching and no power line, so poles go up fast, even in far-flung barangays.',
+    text: 'Solar needs no trenching and no power line, so poles go up fast, even in far-flung barangays',
     variant: 'straight' as Variant,
     k: 0.46,
     baseY: 302,

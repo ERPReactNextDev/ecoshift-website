@@ -1,51 +1,50 @@
 import type { Product, TechnicalSpec, TechnicalSpecGroup, ProductSeo } from './types'
+import { ECOSHIFT_JARIES_API_KEY, JARIES_API_URL } from './jaries-api'
 
-const FIREBASE_PROJECT_ID = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID!
-const FIREBASE_API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY!
+export const PROMO_CATEGORY = 'promos'
+const PROMO_ITEM_CODE_PREFIX = /^\s*\[BD\]\s*/i
 
-// Fallback catalog source (server-only). Same product schema as Firestore but a
-// separate quota pool, so the site keeps serving products when Firestore is
-// quota-limited.
-const JARIES_API_URL = process.env.JARIES_API_URL
-const JARIES_API_KEY = process.env.JARIES_API_KEY
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function parseValue(v: any): any {
-  if (v === null || v === undefined) return null
-  if (v.stringValue !== undefined) return v.stringValue
-  if (v.integerValue !== undefined) return Number(v.integerValue)
-  if (v.doubleValue !== undefined) return v.doubleValue
-  if (v.booleanValue !== undefined) return v.booleanValue
-  if (v.timestampValue !== undefined) return v.timestampValue
-  if (v.nullValue !== undefined) return null
-  if (v.arrayValue) {
-    return (v.arrayValue.values || []).map(parseValue)
+export function parsePromoItemCode(itemCode: string) {
+  const prefix = PROMO_ITEM_CODE_PREFIX.exec(itemCode)
+  return {
+    isPromo: Boolean(prefix),
+    code: prefix ? itemCode.slice(prefix[0].length).trim() : itemCode.trim()
   }
-  if (v.mapValue) {
-    const out: Record<string, any> = {}
-    const fields = v.mapValue.fields || {}
-    for (const k of Object.keys(fields)) out[k] = parseValue(fields[k])
-    return out
-  }
-  if (v.referenceValue !== undefined) return v.referenceValue
-  return null
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function parseDoc(doc: any): Product {
-  const fields = doc.fields || {}
-  const parsed: Record<string, any> = {}
-  for (const k of Object.keys(fields)) parsed[k] = parseValue(fields[k])
-
-  const docId = (doc.name || '').split('/').pop() || ''
-  return buildProduct(parsed, docId)
+export function isPromoProduct(product: Pick<Product, 'itemCode' | 'itemCodes'>): boolean {
+  return parsePromoItemCode(product.itemCodes?.ECOSHIFT || product.itemCode).isPromo
 }
 
-// Builds a Product from an already-decoded record. Both the Firestore loader and
-// the Jaries CMS fallback expose the same schema, so they share this mapper.
+function asText(value: unknown): string {
+  if (typeof value === 'string') return value.trim()
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+  return ''
+}
+
+// Builds a Product from an already-decoded JARIS record.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
-  const id = parsed.id || fallbackId
+  const rawItemCodes = parsed.itemCodes && typeof parsed.itemCodes === 'object'
+    ? parsed.itemCodes
+    : {}
+  const itemCodes: Record<string, string> = {}
+  for (const [key, value] of Object.entries(rawItemCodes)) {
+    const text = asText(value)
+    if (text) itemCodes[key] = text
+  }
+  const itemCode = itemCodes.ECOSHIFT || asText(parsed.ecoItemCode)
+  const candidateSlug = asText(parsed.slug)
+  const parsedSlug = ['object-object', '[object object]'].includes(candidateSlug.toLowerCase())
+    ? ''
+    : candidateSlug
+  const description = asText(parsed.itemDescription) || asText(parsed.description) || asText(parsed.shortDescription)
+  const id = asText(parsed.id) || fallbackId || parsedSlug || itemCode || description
+  const name = asText(parsed.name) || asText(parsed.title) || description || itemCode || id
+  const productClass = asText(parsed.productClass) || asText(parsed.category) || asText(parsed.class)
+  const productFamily = asText(parsed.productFamily)
+  const brand = asText(parsed.brand)
+  const shortDescription = asText(parsed.shortDescription) || asText(parsed.description).slice(0, 160)
 
   // images handling
   let images: string[] = []
@@ -94,22 +93,22 @@ function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
     ogImage: mainImage,
     canonical: '',
     description: parsed.shortDescription || parsed.itemDescription || '',
-    title: parsed.name || '',
+    title: name,
     lastUpdated: updatedAt
   }
 
   return {
     id,
-    name: parsed.name || parsed.title || '',
-    slug: parsed.slug || id,
-    itemCode: parsed.itemCode || parsed.sku || parsed.code || parsed.item_code || '',
-    itemCodes: parsed.itemCodes || {},
-    itemDescription: parsed.itemDescription || parsed.description || parsed.shortDescription || parsed.name || '',
-    shortDescription: parsed.shortDescription || parsed.description?.slice?.(0, 160) || '',
-    productClass: parsed.productClass || parsed.category || parsed.class || '',
-    productFamily: parsed.productFamily || parsed.category || parsed.family || parsed.product_class || '',
+    name,
+    slug: parsedSlug || id,
+    itemCode,
+    itemCodes,
+    itemDescription: description || name,
+    shortDescription,
+    productClass,
+    productFamily,
     productUsage,
-    brand: parsed.brand || '',
+    brand,
     mainImage,
     baseImage: parsed.baseImage || '',
     galleryImages: Array.isArray(parsed.galleryImages) ? parsed.galleryImages : galleryImages,
@@ -117,7 +116,7 @@ function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
     regularPrice: Number(parsed.regularPrice ?? parsed.price ?? parsed.regular_price ?? 0),
     salePrice: Number(parsed.salePrice ?? parsed.sale_price ?? 0),
     promoPrice: parsed.promoPrice ?? parsed.promo_price,
-    status: parsed.status || (parsed.isActive === false ? 'draft' : (parsed.inStock === false ? 'out_of_stock' : 'published')),
+    status: asText(parsed.status) || (parsed.isActive === false ? 'draft' : (parsed.inStock === false ? 'out_of_stock' : 'published')),
     seo,
     websites: Array.isArray(parsed.websites) ? parsed.websites : [],
     createdAt: createdAt ? (typeof createdAt === 'string' ? createdAt : String(createdAt)) : null,
@@ -126,131 +125,102 @@ function buildProduct(parsed: Record<string, any>, fallbackId = ''): Product {
 }
 
 // ---------------------------------------------------------------------------
-// Firestore reads are billed PER DOCUMENT, and the free (Spark) plan allows
-// only ~50k reads/day. Loading the whole catalog on every request burns that
-// quota fast, so we:
+// The complete scoped catalog is cached so filters and pagination can cover
+// every matching product without repeatedly querying JARIS. We:
 //   1. keep the cache on globalThis (survives dev hot-reloads),
 //   2. share ONE in-flight request (the products page calls getProducts 3x at once),
-//   3. use Next's data cache per Firestore page (revalidate), not no-store,
-//   4. never cache a failed/partial load, and fall back to stale data on errors.
+//   3. serve expired scoped data while refreshing it in the background,
+//   4. never replace a complete catalog with a failed/partial load.
 // ---------------------------------------------------------------------------
-const CACHE_TTL = 10 * 60 * 1000 // in-memory freshness
-const REVALIDATE_SECONDS = 10 * 60 // Next data cache freshness
-const FAILURE_BACKOFF = 60 * 1000 // don't hammer Firestore right after a failure
+const CACHE_TTL = 30 * 1000 // in-memory freshness
 
 const g = globalThis as unknown as {
-  __ecoProducts?: { data: Product[]; ts: number }
+  __ecoProducts?: { data: Product[]; ts: number; version: number }
   __ecoProductsInflight?: Promise<Product[]>
-  __ecoProductsFailedAt?: number
 }
+const PRODUCT_CACHE_VERSION = 3
 
-async function loadFromFirestore(): Promise<Product[]> {
+// Fetch every allowed record in pages so large catalogs don't require one huge response.
+async function loadFromJaries(apiKey: string): Promise<Product[]> {
+  if (!JARIES_API_URL) {
+    throw new Error('JARIES_API_URL is required when using the JARIS API')
+  }
+
   const products: Product[] = []
-  let pageToken: string | null = null
+  let cursor: string | null = null
 
   do {
-    const url = new URL(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/products`)
-    url.searchParams.set('key', FIREBASE_API_KEY)
-    url.searchParams.set('pageSize', '300')
-    if (pageToken) url.searchParams.set('pageToken', pageToken)
+    const url = new URL(JARIES_API_URL)
+    url.searchParams.set('endpoint', 'products')
+    url.searchParams.set('pageSize', '500')
+    if (cursor) url.searchParams.set('cursor', cursor)
 
-    const res = await fetch(url.toString(), { next: { revalidate: REVALIDATE_SECONDS } })
+    const res = await fetch(url.toString(), {
+      headers: { 'X-API-Key': apiKey },
+      cache: 'no-store'
+    })
     if (!res.ok) {
-      // Throw so a partial/empty result is never cached as if it were complete
-      throw new Error(`Firestore ${res.status}: ${(await res.text().catch(() => '')).slice(0, 200)}`)
+      throw new Error(`JARIS API ${res.status}: ${(await res.text().catch(() => '')).slice(0, 200)}`)
     }
+
     const data = await res.json()
-    const docs = data?.documents || []
-    for (const doc of docs) {
-      // filter inactive if field present
-      if (doc.fields && doc.fields.isActive && doc.fields.isActive.booleanValue === false) continue
-      products.push(parseDoc(doc))
+    if (!Array.isArray(data?.data)) {
+      throw new Error('JARIS API returned an invalid products response')
     }
-    pageToken = data?.nextPageToken || null
-  } while (pageToken)
+    if (typeof data.nextCursor !== 'string' && data.nextCursor !== null) {
+      throw new Error('JARIS API returned an invalid pagination cursor')
+    }
+
+    const pageProducts = data.data
+      .filter((product: any) => product && typeof product === 'object')
+      .map((product: any) => buildProduct(product))
+      .filter((product: Product) => product.itemCode.length > 0)
+    products.push(...pageProducts)
+    cursor = typeof data.nextCursor === 'string' ? data.nextCursor : null
+  } while (cursor)
 
   return products
 }
 
-// Secondary source used only when Firestore is unavailable (e.g. its daily read
-// quota is exhausted): the Jaries CMS public API serves the same catalog.
-async function loadFromJaries(): Promise<Product[]> {
-  if (!JARIES_API_URL || !JARIES_API_KEY) return []
-
-  try {
-    const url = new URL(JARIES_API_URL)
-    url.searchParams.set('endpoint', 'products')
-
-    const res = await fetch(url.toString(), {
-      headers: { 'X-API-Key': JARIES_API_KEY },
-      next: { revalidate: REVALIDATE_SECONDS }
-    })
-    if (!res.ok) {
-      console.warn(`[products] Jaries fallback failed: ${res.status}`)
-      return []
-    }
-
-    const data = await res.json()
-    const items = Array.isArray(data?.data) ? data.data : []
-    return items
-      .filter((p: any) => p && p.name)
-      .map((p: any) => buildProduct(p))
-  } catch (err) {
-    console.warn('[products] Jaries fallback error:', err instanceof Error ? err.message : err)
-    return []
-  }
-}
-
 async function fetchAllProducts(): Promise<Product[]> {
-  const cached = g.__ecoProducts
+  if (!ECOSHIFT_JARIES_API_KEY) {
+    throw new Error('ECOSHIFT_JARIES_API_KEY is required to load the Ecoshift product catalog')
+  }
+
+  const cached = g.__ecoProducts?.version === PRODUCT_CACHE_VERSION
+    ? g.__ecoProducts
+    : undefined
   if (cached && Date.now() - cached.ts < CACHE_TTL) return cached.data
-
-  if (!FIREBASE_PROJECT_ID || !FIREBASE_API_KEY) {
-    console.error('[products] Missing Firebase env vars')
-    return cached?.data ?? []
-  }
-
-  // Recently failed (e.g. quota exceeded): serve stale data instead of retrying every request
-  if (g.__ecoProductsFailedAt && Date.now() - g.__ecoProductsFailedAt < FAILURE_BACKOFF) {
-    return cached?.data ?? []
-  }
 
   // Share a single in-flight load between concurrent callers
   if (!g.__ecoProductsInflight) {
-    g.__ecoProductsInflight = loadFromFirestore()
+    g.__ecoProductsInflight = loadFromJaries(ECOSHIFT_JARIES_API_KEY)
       .then(data => {
-        g.__ecoProducts = { data, ts: Date.now() }
-        g.__ecoProductsFailedAt = undefined
+        g.__ecoProducts = { data, ts: Date.now(), version: PRODUCT_CACHE_VERSION }
         return data
       })
-      .catch(async err => {
-        g.__ecoProductsFailedAt = Date.now()
+      .catch(err => {
         const message = err instanceof Error ? err.message : String(err)
-        // 429/RESOURCE_EXHAUSTED means the project used up its daily Firestore read
-        // quota — nothing to fix here, so log a warning instead of an error.
-        const quotaHint = /429|RESOURCE_EXHAUSTED|quota/i.test(message) ? ' (Firestore daily read quota exceeded)' : ''
-        console.warn(`[products] Firestore load failed${quotaHint}: ${message}`)
-
-        const fallback = await loadFromJaries()
-        if (fallback.length) {
-          console.warn(`[products] Serving ${fallback.length} products from the Jaries CMS fallback`)
-          g.__ecoProducts = { data: fallback, ts: Date.now() }
-          return fallback
+        console.error(`[products] Scoped JARIS API load failed: ${message}`)
+        if (cached) {
+          console.warn('[products] Serving the last scoped JARIS catalog')
+          return cached.data
         }
-
-        return g.__ecoProducts?.data ?? [] // stale data if we have it
+        throw err
       })
       .finally(() => {
         g.__ecoProductsInflight = undefined
       })
   }
-  return g.__ecoProductsInflight
+  return cached ? cached.data : g.__ecoProductsInflight
 }
+
+export type ProductSort = 'name-asc' | 'name-desc' | 'newest' | 'price-asc' | 'price-desc'
 
 export interface ProductFilters {
   productFamily?: string
-  brand?: string
   search?: string
+  sort?: ProductSort
   page?: number
   perPage?: number
 }
@@ -260,24 +230,53 @@ export interface ProductsResult {
   total: number
 }
 
-export async function getProducts(filters: ProductFilters = {}): Promise<ProductsResult> {
-  const { productFamily, brand, search, page = 1, perPage = 24 } = filters
-  let products = await fetchAllProducts()
+export async function getAllProducts(): Promise<Product[]> {
+  return fetchAllProducts()
+}
 
-  if (productFamily) products = products.filter(p => p.productFamily === productFamily || p.productClass === productFamily)
-  if (brand) products = products.filter(p => p.brand === brand)
+export async function getProducts(filters: ProductFilters = {}): Promise<ProductsResult> {
+  const { productFamily, search, sort = 'name-asc', page = 1, perPage = 24 } = filters
+  let products = [...await fetchAllProducts()]
+
+  if (productFamily?.toLowerCase() === PROMO_CATEGORY) {
+    products = products.filter(isPromoProduct)
+  } else if (productFamily) {
+    products = products.filter(p => p.productFamily === productFamily)
+  }
   if (search) {
-    const term = search.toLowerCase()
-    products = products.filter(p =>
-      p.name.toLowerCase().includes(term) ||
-      p.itemDescription.toLowerCase().includes(term) ||
-      p.productFamily.toLowerCase().includes(term) ||
-      p.brand.toLowerCase().includes(term) ||
-      p.itemCode.toLowerCase().includes(term)
-    )
+    const term = search.trim().toLowerCase()
+    const codeTerm = term.replace(/[^a-z0-9]/g, '')
+    products = products.filter(p => {
+      const ecoshiftItemCode = (p.itemCodes?.ECOSHIFT || p.itemCode).trim().toLowerCase()
+      const normalizedItemCode = ecoshiftItemCode.replace(/[^a-z0-9]/g, '')
+      return (
+        p.name.toLowerCase().includes(term) ||
+        p.itemDescription.toLowerCase().includes(term) ||
+        p.productFamily.toLowerCase().includes(term) ||
+        p.brand.toLowerCase().includes(term) ||
+        ecoshiftItemCode.includes(term) ||
+        (codeTerm.length > 0 && normalizedItemCode.includes(codeTerm))
+      )
+    })
   }
 
-  products.sort((a, b) => a.name.localeCompare(b.name))
+  products.sort((a, b) => {
+    switch (sort) {
+      case 'name-desc':
+        return b.name.localeCompare(a.name)
+      case 'newest':
+        return (Date.parse(b.createdAt ?? '') || 0) - (Date.parse(a.createdAt ?? '') || 0)
+      case 'price-asc': {
+        const priceA = a.regularPrice > 0 ? a.regularPrice : Number.POSITIVE_INFINITY
+        const priceB = b.regularPrice > 0 ? b.regularPrice : Number.POSITIVE_INFINITY
+        return priceA - priceB
+      }
+      case 'price-desc':
+        return b.regularPrice - a.regularPrice
+      default:
+        return a.name.localeCompare(b.name)
+    }
+  })
   const total = products.length
   const start = (page - 1) * perPage
   return { products: products.slice(start, start + perPage), total }
@@ -307,13 +306,15 @@ export async function getRelatedProducts(
 ): Promise<Product[]> {
   if (!productFamily) return []
   const products = await fetchAllProducts()
-  return products.filter(p => (p.productFamily === productFamily || p.productClass === productFamily) && p.id !== excludeId).slice(0, limit)
+  return products.filter(p => p.productFamily === productFamily && p.id !== excludeId).slice(0, limit)
 }
 
-export function extractCategories(products: Product[]): string[] {
-  return [...new Set(products.map(p => p.productFamily || p.productClass).filter(Boolean))].sort()
+export function extractProductFamilies(products: Product[]): string[] {
+  return [...new Set(products.map(p => p.productFamily).filter(Boolean))].sort()
 }
 
-export function extractBrands(products: Product[]): string[] {
-  return [...new Set(products.map(p => p.brand).filter(Boolean))].sort()
+export function extractProductCategories(products: Product[]): string[] {
+  const categories = extractProductFamilies(products)
+    .filter(category => category.toLowerCase() !== PROMO_CATEGORY)
+  return products.some(isPromoProduct) ? [PROMO_CATEGORY, ...categories] : categories
 }

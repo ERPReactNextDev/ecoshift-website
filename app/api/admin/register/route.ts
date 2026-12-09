@@ -5,7 +5,7 @@ export async function POST(req: NextRequest) {
   try {
     const { email, password, name } = await req.json()
     if (!email || !password) {
-      return NextResponse.json({ error: 'Email and password are required.' }, { status: 400 })
+      return NextResponse.json({ error: 'Email and password are required' }, { status: 400 })
     }
 
     // Only allow registration when no staff/admin account exists yet (first-run setup).
@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: countErr.message }, { status: 500 })
     }
     if ((count ?? 0) > 0) {
-      return NextResponse.json({ error: 'Registration is closed. An admin account already exists.' }, { status: 403 })
+      return NextResponse.json({ error: 'Registration is closed. An admin account already exists' }, { status: 403 })
     }
 
     const { data: created, error: createErr } = await supabaseAdmin.auth.admin.createUser({
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       user_metadata: { name: name || email }
     })
     if (createErr || !created?.user) {
-      return NextResponse.json({ error: createErr?.message ?? 'Failed to create user.' }, { status: 400 })
+      return NextResponse.json({ error: createErr?.message ?? 'Failed to create user' }, { status: 400 })
     }
 
     // The on_auth_user_created trigger already inserts a 'customer' profile row

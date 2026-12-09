@@ -1,10 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Newspaper } from 'lucide-react'
-import { blogPosts } from '@/lib/blog-data'
+import { getBlogPosts } from '@/lib/blog-data'
 import type { BlogPost } from '@/lib/types'
 
-function formatDate(iso: string) {
+function formatDate(iso: string | null) {
+  if (!iso) return ''
   return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
@@ -12,9 +13,9 @@ function BlogCard({ post }: { post: BlogPost }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(15,23,42,0.10)]">
       <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-slate-100">
-        {post.image ? (
+        {post.coverImage ? (
           <Image
-            src={post.image}
+            src={post.coverImage}
             alt={post.title}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -44,9 +45,10 @@ function BlogCard({ post }: { post: BlogPost }) {
   )
 }
 
-export default function LatestBlogs() {
-  const latest = [...blogPosts]
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+export default async function LatestBlogs() {
+  const posts = await getBlogPosts()
+  const latest = [...posts]
+    .sort((a, b) => (b.publishedAt ? new Date(b.publishedAt).getTime() : 0) - (a.publishedAt ? new Date(a.publishedAt).getTime() : 0))
     .slice(0, 3)
 
   if (!latest.length) return null

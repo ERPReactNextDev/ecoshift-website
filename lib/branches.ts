@@ -35,6 +35,9 @@ export const branchNames = allBranches.map(b => b.name)
 export const mapsUrl = (b: Pick<Branch, 'name' | 'address'>) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name} ${b.address}`)}`
 
+export const mapsEmbedUrl = (b: Pick<Branch, 'name' | 'address'>) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(`${b.name}, ${b.address}`)}&output=embed`
+
 export const CONTACT = {
   email: 'info@ecoshiftcorp.com',
   phone: '+63 (2) 8888-8888',

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getProducts, extractBrands } from '@/lib/products'
+import { getProducts } from '@/lib/products'
 import { resolveStoreBrand } from '@/lib/store'
 
 export async function GET(request: NextRequest) {
@@ -11,14 +11,12 @@ export async function GET(request: NextRequest) {
   try {
     // Lock results to the Ecoshift brand — same rule as the /products catalog.
     const everything = await getProducts({ perPage: 9999 })
-    const ecoBrand = resolveStoreBrand(extractBrands(everything.products))
+    const brands = [...new Set(everything.products.map(p => p.brand).filter(Boolean))]
+    const ecoBrand = resolveStoreBrand(brands)
 
-    const { products } = await getProducts({
-      search: q,
-      brand: ecoBrand,
-      perPage: 6
-    })
-    const results = products
+    const { products } = await getProducts({ search: q, perPage: 50 })
+    const locked = ecoBrand ? products.filter(p => p.brand === ecoBrand) : products
+    const results = locked.slice(0, 6)
       .filter(p => p.name)
       .map(p => ({
         id: p.id,

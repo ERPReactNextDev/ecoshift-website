@@ -51,6 +51,22 @@ create table public.contact_submissions (
   created_at timestamptz default now()
 );
 
+-- Career applications submitted from the public Careers page.
+create table if not exists public.ecoshift_website_careers (
+  id uuid primary key default gen_random_uuid(),
+  first_name text not null,
+  last_name text not null default '',
+  email text,
+  phone text not null,
+  bio text not null,
+  resume text not null,
+  position text,
+  created_at timestamptz default now()
+);
+alter table public.ecoshift_website_careers
+  add column if not exists email text,
+  add column if not exists position text;
+
 -- Rate limiting (simple, per-IP + per-action)
 create table public.rate_limit_log (
   id bigserial primary key,
@@ -64,6 +80,7 @@ create index on public.rate_limit_log (ip, action, created_at);
 alter table public.quotations enable row level security;
 alter table public.quotation_items enable row level security;
 alter table public.contact_submissions enable row level security;
+alter table public.ecoshift_website_careers enable row level security;
 alter table public.profiles enable row level security;
 alter table public.rate_limit_log enable row level security;
 

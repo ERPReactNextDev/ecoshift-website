@@ -6,15 +6,13 @@
 /* Design tokens                                                        */
 /* ------------------------------------------------------------------ */
 :root {
-  --deep:    #071a0e;
-  --green:   #16a34a;
-  --green-d: #14532d;
-  --green-l: #dcfce7;
-  --ink:     #0a1a0f;
-  --paper:   #f4f7f5;
-  --rule:    #d1d9d4;
-  --muted:   #5a7060;
-  --radius:  0.5rem;
+  --green:   #187f48;
+  --green-d: #10442b;
+  --ink:     #14251c;
+  --paper:   #f5f7f4;
+  --rule:    #d7e1d9;
+  --muted:   #6b7280;
+  --radius:  0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -34,7 +32,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.15;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
   }
 
   ::selection {
@@ -78,6 +76,41 @@
     letter-spacing: 0.06em;
     color: var(--muted);
   }
+
+  @keyframes blog-slide-next {
+    from { opacity: 0; transform: translateX(2rem); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes blog-slide-prev {
+    from { opacity: 0; transform: translateX(-2rem); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes blog-fade-up {
+    from { opacity: 0; transform: translateY(0.75rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .blog-slide-next {
+    animation: blog-slide-next 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .blog-slide-prev {
+    animation: blog-slide-prev 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .blog-fade-up {
+    animation: blog-fade-up 300ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-slide-next,
+    .blog-slide-prev,
+    .blog-fade-up {
+      animation: none;
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -99,13 +132,21 @@
     background: var(--green);
     color: #fff;
     border: 1.5px solid var(--green);
-    border-radius: var(--radius);
+    border-radius: 0.625rem;
     cursor: pointer;
     transition: background 120ms, transform 80ms, box-shadow 120ms;
   }
   .btn:hover { background: var(--green-d); border-color: var(--green-d); }
   .btn:active { transform: translateY(1px); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .page-hero .btn-ghost {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
+  }
+  .page-hero .btn-ghost:hover {
+    border-color: #fff;
+    color: #fff;
+  }
 
   /* Ghost / outline button */
   .btn-ghost {
@@ -121,7 +162,7 @@
     background: transparent;
     color: var(--ink);
     border: 1.5px solid var(--rule);
-    border-radius: var(--radius);
+    border-radius: 0.625rem;
     cursor: pointer;
     transition: border-color 120ms, color 120ms;
   }
@@ -133,8 +174,8 @@
     padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
     background: #fff;
-    border: 1.5px solid var(--rule);
-    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
     transition: border-color 120ms;
   }
   .field:focus { border-color: var(--green); outline: none; }
@@ -146,6 +187,7 @@
     flex-direction: column;
     background: #fff;
     border: 1px solid var(--rule);
+    border-radius: 1rem;
     overflow: hidden;
     transition: border-color 200ms, box-shadow 200ms;
   }
@@ -157,6 +199,7 @@
   /* Section container — full width with consistent padding */
   .container {
     width: 100%;
+    max-width: 80rem;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1.25rem;
@@ -181,16 +224,6 @@
 ::-webkit-scrollbar-thumb { background: var(--rule); }
 ::-webkit-scrollbar-thumb:hover { background: #a8a8a0; }
 
-/* ------------------------------------------------------------------ */
-/* Marquee (clients logo strip)                                        */
-/* ------------------------------------------------------------------ */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 50s linear infinite;
-}
-.animate-marquee-reverse {
-  animation: marquee 60s linear infinite reverse;
+*, *::before, *::after {
+  border-radius: 0 !important;
 }
