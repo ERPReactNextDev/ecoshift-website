@@ -44,11 +44,27 @@ export default function Header() {
   const [categorySearch, setCategorySearch] = useState('')
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0)
   const categoriesRequest = useRef<Promise<void> | null>(null)
+  const productsMenuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const filteredCategories = (productCategories ?? []).filter(category =>
     category.toLowerCase().includes(categorySearch.trim().toLowerCase())
   )
 
+  function cancelProductsMenuClose() {
+    if (!productsMenuCloseTimer.current) return
+    clearTimeout(productsMenuCloseTimer.current)
+    productsMenuCloseTimer.current = null
+  }
+
+  function scheduleProductsMenuClose() {
+    cancelProductsMenuClose()
+    productsMenuCloseTimer.current = setTimeout(() => {
+      productsMenuCloseTimer.current = null
+      closeProductsMenu()
+    }, 150)
+  }
+
   function closeProductsMenu() {
+    cancelProductsMenuClose()
     setProductsMenuOpen(false)
     setCategorySearch('')
     setActiveCategoryIndex(0)
@@ -60,6 +76,7 @@ export default function Header() {
   }
 
   function openProductsMenu() {
+    cancelProductsMenuClose()
     setProductsMenuOpen(true)
     if (productCategories !== null || categoriesRequest.current) return
 
@@ -159,7 +176,7 @@ export default function Header() {
                     key={href}
                     className="relative"
                     onMouseEnter={openProductsMenu}
-                    onMouseLeave={closeProductsMenu}
+                    onMouseLeave={scheduleProductsMenuClose}
                     onFocus={openProductsMenu}
                     onBlur={event => {
                       const nextTarget = event.relatedTarget
@@ -190,9 +207,11 @@ export default function Header() {
                     {productsMenuOpen && (
                       <div
                         id="products-category-menu"
-                        className="absolute left-1/2 top-full z-50 w-[min(90vw,20rem)] -translate-x-1/2 pt-2"
+                        className="fixed inset-x-0 top-[4.5rem] z-50 border-y border-zinc-200 bg-white shadow-xl shadow-zinc-900/10"
+                        onMouseEnter={openProductsMenu}
+                        onMouseLeave={scheduleProductsMenuClose}
                       >
-                        <div className="rounded-2xl border border-zinc-200 bg-white p-3 shadow-xl shadow-zinc-900/10">
+                        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
                           <label htmlFor="product-category-combobox" className="sr-only">
                             Search product categories
                           </label>
@@ -229,12 +248,12 @@ export default function Header() {
                               }
                             }}
                             placeholder="Search product category..."
-                            className="h-10 w-full rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                            className="h-10 w-full border border-zinc-200 bg-white px-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                           />
                           {categoriesLoading ? (
-                            <p className="py-3 text-sm text-zinc-500" role="status">Loading categories…</p>
+                            <p className="py-5 text-sm text-zinc-500" role="status">Loading categories…</p>
                           ) : categoriesError ? (
-                            <div className="flex items-center justify-between gap-4 py-3">
+                            <div className="flex items-center justify-between gap-4 py-5">
                               <p className="text-sm text-red-700" role="alert">{categoriesError}</p>
                               <button
                                 type="button"
@@ -248,7 +267,7 @@ export default function Header() {
                             <div
                               id="product-category-options"
                               role="listbox"
-                              className="mt-2 max-h-[min(60vh,28rem)] overflow-y-auto"
+                              className="mt-4 grid max-h-[min(55vh,26rem)] grid-cols-1 gap-x-6 gap-y-1 overflow-y-auto sm:grid-cols-2 lg:grid-cols-4"
                               aria-label="Product categories"
                             >
                               {filteredCategories.map((category, index) => (
@@ -262,13 +281,13 @@ export default function Header() {
                                   onMouseDown={event => event.preventDefault()}
                                   onMouseEnter={() => setActiveCategoryIndex(index)}
                                   onClick={() => selectProductCategory(category)}
-                                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm capitalize transition-colors hover:bg-brand-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                                  className={`flex min-h-10 w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm capitalize transition-colors hover:bg-brand-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                                     index === activeCategoryIndex ? 'bg-brand-600 text-white' : 'text-zinc-700'
                                   }`}
                                 >
                                   <span>{category.toLowerCase()}</span>
                                   {category.toLowerCase() === 'promos' && (
-                                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-red-700 ring-1 ring-inset ring-red-200">
+                                    <span className="inline-flex shrink-0 items-center gap-1 border border-red-200 bg-red-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-red-700">
                                       <Flame className="h-3 w-3" aria-hidden="true" />
                                       HOT
                                     </span>
@@ -276,14 +295,25 @@ export default function Header() {
                                 </button>
                               ))}
                               {filteredCategories.length === 0 && (
-                                <p className="px-3 py-3 text-sm text-zinc-500" role="status">
+                                <p className="col-span-full py-3 text-sm text-zinc-500" role="status">
                                   No matching product categories.
                                 </p>
                               )}
                             </div>
                           ) : (
-                            <p className="py-3 text-sm text-zinc-500">No product categories are available.</p>
+                            <p className="py-5 text-sm text-zinc-500">No product categories are available.</p>
                           )}
+                        </div>
+                        <div className="border-t border-zinc-100">
+                          <div className="mx-auto flex max-w-7xl justify-end px-4 py-3 sm:px-6 lg:px-8">
+                            <Link
+                              href="/products"
+                              onClick={closeProductsMenu}
+                              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500 transition-colors hover:text-brand-700"
+                            >
+                              View all products <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                          </div>
                         </div>
                       </div>
                     )}

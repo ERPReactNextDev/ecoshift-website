@@ -4,21 +4,18 @@ import Link from 'next/link'
 import {
   ArrowRight,
   BadgeCheck,
-  ClipboardList,
   Headset,
-  Leaf,
   Lightbulb,
   MapPin,
   MessageSquare,
   Phone,
   Wrench,
-  Zap
 } from 'lucide-react'
 import { getProductBySlug, getRelatedProducts } from '@/lib/products'
 import { SITE_URL } from '@/lib/site'
 import { STORE_BRAND, ECOSHIFT_PATTERN } from '@/lib/store'
 import { CONTACT } from '@/lib/branches'
-import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
+import { btnAmber, btnGhostDark } from '@/lib/ui'
 import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AddToQuoteButton from '@/components/AddToQuoteButton'
@@ -78,13 +75,9 @@ export default async function ProductDetailPage({ params }: Props) {
   const ecoCode =
     Object.entries(product.itemCodes).find(([b]) => ECOSHIFT_PATTERN.test(b))?.[1] || product.itemCode
 
-  // Up to 4 short, scannable specs for the "at a glance" block
-  const quickSpecs = product.technicalSpecs
-    .flatMap(g => g.specs)
-    .filter(s => s.name && s.value && String(s.value).length <= 28)
-    .slice(0, 4)
-
   const intro = product.shortDescription || product.itemDescription
+  const normalizeText = (value: string) => value.trim().replace(/\s+/g, ' ').toLowerCase()
+  const showIntro = Boolean(intro.trim()) && normalizeText(intro) !== normalizeText(product.name)
   const hasOverview = Boolean(product.itemDescription)
   const hasUsage = product.productUsage.length > 0
   const hasSpecs = product.technicalSpecs.length > 0
@@ -128,56 +121,62 @@ export default async function ProductDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <section className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-        {/* Gallery with magnifier */}
-        <div className="lg:col-span-7">
+      {/*
+        items-start is REQUIRED: without it the left column stretches to the
+        height of the right one and sticky has no room to move.
+      */}
+      <section className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+        {/* Gallery — sticky: stays in view while the right column scrolls,
+            then scrolls away together with it once the row ends. */}
+        <div className="lg:sticky lg:top-24 lg:col-span-7 lg:self-start">
           <ProductGallery images={allImages} name={product.name} />
         </div>
 
-        {/* Info — stays in view while the page scrolls on desktop */}
+        {/* Info — scrolls normally, no sticky */}
         <div className="lg:col-span-5">
-          <div className="flex flex-col gap-5 lg:sticky lg:top-24">
-            <div className="flex flex-wrap items-center gap-2">
-              {product.productFamily && (
-                <Link
-                  href={`/products?category=${encodeURIComponent(product.productFamily)}`}
-                  className="inline-flex w-fit items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700 transition-colors hover:bg-brand-200"
-                >
-                  {product.productFamily}
-                </Link>
-              )}
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
-                <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Official {STORE_BRAND}
-              </span>
-            </div>
-
+          <div className="flex flex-col gap-5">
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-3xl lg:text-4xl">
               {product.name}
             </h1>
 
+            {/* Item code badge */}
             {ecoCode && (
-              <p className="w-fit rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-sm text-zinc-600">
-                <span className="text-xs font-semibold uppercase tracking-wide text-zinc-400">Item code </span>
-                <span className="font-mono font-medium text-zinc-800">{ecoCode}</span>
-              </p>
+              <div className="inline-flex w-fit max-w-full items-baseline gap-2 bg-brand-600 px-4 py-3 text-white">
+                <span className="shrink-0 text-xs font-bold uppercase tracking-[0.12em] text-white">Item code:</span>
+                <span className="truncate font-mono text-sm font-bold tracking-wide text-white">{ecoCode}</span>
+              </div>
             )}
 
-            {intro && <p className="line-clamp-4 leading-relaxed text-zinc-600">{intro}</p>}
+            {showIntro && <p className="line-clamp-4 leading-relaxed text-zinc-600">{intro}</p>}
 
-            {/* At a glance */}
-            {quickSpecs.length > 0 && (
-              <dl className="grid grid-cols-2 gap-2.5">
-                {quickSpecs.map((s, i) => (
-                  <div key={`${s.name}-${i}`} className="rounded-2xl border border-zinc-200 bg-white p-3.5">
-                    <dt className="flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-zinc-400">
-                      <Zap className="h-3 w-3 text-brand-600" aria-hidden="true" />
-                      <span className="truncate">{s.name}</span>
-                    </dt>
-                    <dd className="mt-1 break-words text-sm font-bold text-zinc-900">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
+            {hasSpecs && (
+              <section id="specs" className="scroll-mt-24" aria-labelledby="specs-heading">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Details</p>
+                <h2 id="specs-heading" className="mt-2 text-xl font-extrabold tracking-tight text-zinc-900">
+                  Technical specifications
+                </h2>
+
+                <div className="mt-4 grid gap-4">
+                  {product.technicalSpecs.map((group, gi) => (
+                    <div key={gi} className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+                      <h3 className="bg-brand-600 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white">
+                        {group.specGroup}
+                      </h3>
+                      <dl>
+                        {group.specs.map((spec, si) => (
+                          <div
+                            key={si}
+                            className={`grid grid-cols-1 gap-0.5 px-4 py-2.5 text-sm sm:grid-cols-5 sm:gap-4 ${si % 2 === 1 ? 'bg-zinc-50' : 'bg-white'}`}
+                          >
+                            <dt className="font-semibold text-zinc-800 sm:col-span-2">{spec.name}</dt>
+                            <dd className="break-words text-zinc-600 sm:col-span-3">{spec.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
+                </div>
+              </section>
             )}
 
             {/* Price + CTA */}
@@ -276,11 +275,9 @@ export default async function ProductDetailPage({ params }: Props) {
               <p className="mt-4 whitespace-pre-line leading-relaxed text-zinc-600">{product.itemDescription}</p>
             </div>
 
-            <div className={`${panelGreen} p-6 sm:p-8 lg:col-span-2`}>
-              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
-              <Leaf className="pointer-events-none absolute -bottom-6 -right-6 h-36 w-36 text-brand-900/[0.05]" aria-hidden="true" />
-              <p className="relative text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Why choose {STORE_BRAND}</p>
-              <ul className="relative mt-4 space-y-3 text-sm text-zinc-600">
+            <div className="relative overflow-hidden rounded-2xl bg-brand-600 p-6 text-white sm:p-8 lg:col-span-2">
+              <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Why choose {STORE_BRAND}</h3>
+              <ul className="mt-4 space-y-3 text-sm text-white/90">
                 {[
                   'Energy-efficient, durable, and future-ready',
                   'Branches and warehouses across the Philippines',
@@ -288,12 +285,12 @@ export default async function ProductDetailPage({ params }: Props) {
                   'Lighting design and installation services available'
                 ].map(t => (
                   <li key={t} className="flex gap-2.5">
-                    <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                    <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-200" aria-hidden="true" />
                     {t}
                   </li>
                 ))}
               </ul>
-              <Link href="/quote" className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline">
+              <Link href="/quote" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-white underline-offset-4 hover:underline">
                 Start your quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -318,38 +315,6 @@ export default async function ProductDetailPage({ params }: Props) {
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {/* Technical Specs */}
-      {hasSpecs && (
-        <section id="specs" className="mt-12 scroll-mt-24 sm:mt-16" aria-labelledby="specs-heading">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Details</p>
-          <h2 id="specs-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-            Technical specifications
-          </h2>
-
-          <div className="mt-6 grid gap-5 lg:grid-cols-2">
-            {product.technicalSpecs.map((group, gi) => (
-              <div key={gi} className="overflow-hidden rounded-3xl border border-zinc-200 bg-white">
-                <h3 className="flex items-center gap-2 bg-brand-600 px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-white">
-                  <Zap className="h-4 w-4 text-brand-100" aria-hidden="true" />
-                  {group.specGroup}
-                </h3>
-                <dl>
-                  {group.specs.map((spec, si) => (
-                    <div
-                      key={si}
-                      className={`grid grid-cols-1 gap-0.5 px-5 py-3 text-sm sm:grid-cols-5 sm:gap-4 ${si % 2 === 1 ? 'bg-zinc-50' : 'bg-white'}`}
-                    >
-                      <dt className="font-semibold text-zinc-800 sm:col-span-2">{spec.name}</dt>
-                      <dd className="break-words text-zinc-600 sm:col-span-3">{spec.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
         </section>
       )}
 
@@ -384,16 +349,15 @@ export default async function ProductDetailPage({ params }: Props) {
 
       {/* Lead CTA */}
       <section className="mt-14 sm:mt-20" aria-labelledby="product-cta">
-        <div className={`${panelGreen} px-6 py-12 text-center sm:px-12 sm:py-14`}>
-          <div className="pointer-events-none absolute left-1/2 top-0 h-48 w-[36rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
-          <div className="relative mx-auto max-w-2xl">
-            <ClipboardList className="mx-auto h-8 w-8 text-brand-600" aria-hidden="true" />
-            <h2 id="product-cta" className="mt-3 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
+        <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
+          <div className="max-w-3xl">
+            <h2 id="product-cta" className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
               Planning a project or bulk order?
             </h2>
             <p className="mt-3 text-zinc-600">
-              Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote</p>
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link href="/quote" className={btnAmber}>Request a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               <Link href={inquiryHref} className={btnGhostDark}>Talk to Our Team</Link>
             </div>

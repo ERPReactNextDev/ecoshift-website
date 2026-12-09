@@ -8,20 +8,35 @@ type Props = {
   children?: ReactNode
   /** Smaller padding for secondary pages (privacy, quote, ...) */
   compact?: boolean
-  variant?: 'dark' | 'green'
+  variant?: 'dark' | 'green' | 'light'
+  showDecorativeRings?: boolean
 }
 
 /**
  * Shared editorial hero used by inner pages.
  */
-export default function PageHero({ eyebrow, title, description, children, compact = false, variant = 'dark' }: Props) {
+export default function PageHero({
+  eyebrow,
+  title,
+  description,
+  children,
+  compact = false,
+  variant = 'dark',
+  showDecorativeRings = true
+}: Props) {
   const background = variant === 'green'
-    ? 'bg-gradient-to-br from-brand-700 via-brand-600 to-emerald-600'
-    : 'bg-[#102e21]'
+    ? 'bg-brand-600'
+    : variant === 'light'
+      ? 'border border-zinc-200 bg-zinc-50'
+      : 'bg-[#102e21]'
+  const textColor = variant === 'light' ? 'text-zinc-900' : 'text-white'
+  const eyebrowColor = variant === 'light' ? 'text-brand-700' : 'text-brand-300'
+  const accentColor = variant === 'light' ? 'bg-brand-600' : 'bg-brand-400'
+  const descriptionColor = variant === 'light' ? 'text-zinc-600' : 'text-white/75'
 
   return (
     <section
-      className={`page-hero relative isolate mt-5 overflow-hidden rounded-3xl ${background} px-5 text-white sm:px-10 lg:px-14 ${
+      className={`page-hero relative isolate mt-5 overflow-hidden rounded-3xl ${background} px-5 ${textColor} sm:px-10 lg:px-14 ${
         compact ? 'py-10 sm:py-12' : 'py-12 sm:py-16 lg:py-20'
       }`}
     >
@@ -31,23 +46,27 @@ export default function PageHero({ eyebrow, title, description, children, compac
           aria-hidden="true"
         />
       )}
-      <div className="pointer-events-none absolute -right-10 -top-16 hidden h-80 w-80 rounded-full border border-white/10 lg:block" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-1 -top-7 hidden h-64 w-64 rounded-full border border-white/10 lg:block" aria-hidden="true" />
+      {showDecorativeRings && (
+        <>
+          <div className="pointer-events-none absolute -right-10 -top-16 hidden h-80 w-80 rounded-full border border-white/10 lg:block" aria-hidden="true" />
+          <div className="pointer-events-none absolute -right-1 -top-7 hidden h-64 w-64 rounded-full border border-white/10 lg:block" aria-hidden="true" />
+        </>
+      )}
 
       <div className="relative max-w-3xl">
-        <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-300">
-          <span className="h-0.5 w-7 bg-brand-400" aria-hidden="true" />
+        <p className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${eyebrowColor}`}>
+          <span className={`h-0.5 w-7 ${accentColor}`} aria-hidden="true" />
           {eyebrow}
         </p>
         <h1
-          className={`mt-5 font-extrabold leading-[1.04] tracking-tight text-white ${
+          className={`mt-5 font-extrabold leading-[1.04] tracking-tight ${textColor} ${
             compact ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl lg:text-6xl'
           }`}
         >
           {title}
         </h1>
         {description && (
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">{description}</p>
+          <p className={`mt-5 max-w-xl text-base leading-relaxed sm:text-lg ${descriptionColor}`}>{description}</p>
         )}
         {children && <div className="mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </div>

@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal'
 import PageHero, { Glow } from '@/components/PageHero'
 import { regions, allBranches, mapsUrl, mapsEmbedUrl, CONTACT, type BranchKind } from '@/lib/branches'
 import { SITE_URL } from '@/lib/site'
-import { eyebrow, h2, panelGreen } from '@/lib/ui'
+import { eyebrow, h2 } from '@/lib/ui'
 
 const siteUrl = SITE_URL
 export const metadata: Metadata = {
@@ -21,10 +21,12 @@ export default function BranchesPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Branches' }]} />
 
       <PageHero
+        variant="light"
         eyebrow="Nationwide reach"
         title={<>{allBranches.length} locations, <Glow>one standard</Glow> of service</>}
         description="Visit any branch for product inquiries, quote requests, and technical support on our LED and solar lighting"
         compact
+        showDecorativeRings={false}
       />
 
       <div className="mt-12 space-y-14 sm:mt-16">
@@ -79,8 +81,7 @@ export default function BranchesPage() {
       {/* Contact strip */}
       <section className="mt-16 sm:mt-24" aria-labelledby="reach-us">
         <Reveal>
-          <div className={`${panelGreen} px-5 py-10 sm:px-10 sm:py-12 lg:px-14`}>
-            <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
+          <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-5 py-10 sm:px-10 sm:py-12 lg:px-14">
             <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Can&rsquo;t visit?</p>
