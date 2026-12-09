@@ -107,8 +107,16 @@ export default async function ProductsPage({ searchParams }: Props) {
   const pageBtn =
     'inline-flex h-11 min-w-11 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
 
-  const categoryItems = [{ label: 'All products', value: '' }, ...productCategories.map(c => ({ label: c, value: c }))]
-  const categoryFilterItems = categoryItems.slice(1)
+  const allCategoryItems = productCategories.map(c => ({ label: c, value: c }))
+  const allProductsItem = { label: 'All products', value: '' }
+  const activeCategoryItem = allCategoryItems.find(item => item.value === category)
+  const pinnedCategoryItem = activeCategoryItem ?? allProductsItem
+  const categoryItems = [
+    ...(activeCategoryItem ? [activeCategoryItem] : []),
+    allProductsItem,
+    ...allCategoryItems.filter(item => item.value !== category)
+  ]
+  const categoryFilterItems = categoryItems.filter(item => item.value !== pinnedCategoryItem.value)
 
   function renderCategoryItem(c: (typeof categoryItems)[number]) {
     const active = category === c.value
@@ -309,7 +317,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                 <nav aria-label="Product categories">
                   <div className="sticky -top-3 z-20 -mx-3 -mt-3 border-b border-zinc-100 bg-white px-3 pb-2 pt-3">
                     <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Product Category</p>
-                    <ul className="flex flex-col gap-0.5">{renderCategoryItem(categoryItems[0])}</ul>
+                    <ul className="flex flex-col gap-0.5">{renderCategoryItem(pinnedCategoryItem)}</ul>
                   </div>
                   {categoryFilterList}
                 </nav>
