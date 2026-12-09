@@ -40,38 +40,42 @@ export default function FloatingProductSearch({
 
   return (
     <div className="fixed inset-x-0 top-[4.5rem] z-40 border-b border-zinc-200 bg-white/95 px-4 py-3 shadow-md backdrop-blur sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 lg:flex-row lg:items-center">
-        <p className="shrink-0 text-sm text-zinc-500" aria-live="polite">
-          {total === 0
-            ? 'No products found'
-            : `Showing ${(page - 1) * perPage + 1}–${Math.min(page * perPage, total)} of ${total} product${total !== 1 ? 's' : ''}`}
-        </p>
-        <ProductSearchBox
-          formId="floating-product-search-form"
-          category={category}
-          sort={sort}
-        />
-        <form method="GET" action="/products" className="flex shrink-0 items-center gap-2">
-          {category && <input type="hidden" name="category" value={category} />}
-          {search && <input type="hidden" name="search" value={search} />}
-          <label htmlFor="floating-sort-products" className="shrink-0 text-sm font-medium text-zinc-600">Sort by</label>
-          <select
-            id="floating-sort-products"
-            name="sort"
-            defaultValue={sort}
-            className="h-10 min-w-36 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
-          >
-            {sortOptions.map(option => (
-              <option key={option.value} value={option.value}>{option.label}</option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-          >
-            Apply
-          </button>
-        </form>
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 lg:flex-row lg:items-center lg:gap-3">
+        <div className="flex min-w-0 items-center justify-between gap-2 lg:contents">
+          <p className="min-w-0 truncate text-xs text-zinc-500 sm:text-sm lg:order-1 lg:shrink-0" aria-live="polite">
+            {total === 0
+              ? 'No products found'
+              : `Showing ${(page - 1) * perPage + 1}–${Math.min(page * perPage, total)} of ${total} product${total !== 1 ? 's' : ''}`}
+          </p>
+          <form method="GET" action="/products" className="flex shrink-0 items-center gap-1 lg:order-3 sm:gap-2">
+            {category && <input type="hidden" name="category" value={category} />}
+            {search && <input type="hidden" name="search" value={search} />}
+            <label htmlFor="floating-sort-products" className="sr-only lg:not-sr-only lg:shrink-0 lg:text-sm lg:font-medium lg:text-zinc-600">Sort by</label>
+            <select
+              id="floating-sort-products"
+              name="sort"
+              defaultValue={sort}
+              className="h-9 w-[7.5rem] shrink-0 rounded-lg border border-zinc-200 bg-white px-2 text-xs text-zinc-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30 sm:h-10 sm:w-auto sm:min-w-36 sm:px-3 sm:text-sm"
+            >
+              {sortOptions.map(option => (
+                <option key={option.value} value={option.value}>{option.label}</option>
+              ))}
+            </select>
+            <button
+              type="submit"
+              className="inline-flex h-9 items-center rounded-lg bg-brand-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:h-10 sm:px-4 sm:text-sm"
+            >
+              Apply
+            </button>
+          </form>
+        </div>
+        <div className="min-w-0 lg:order-2 lg:flex-1">
+          <ProductSearchBox
+            formId="floating-product-search-form"
+            category={category}
+            sort={sort}
+          />
+        </div>
       </div>
     </div>
   )

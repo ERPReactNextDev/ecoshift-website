@@ -173,30 +173,22 @@ export default async function ProductsPage({ searchParams }: Props) {
         <div className="min-w-0">
           {/* Result summary + active filters */}
           <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-              <p className="text-sm text-zinc-500" aria-live="polite">
-                {total === 0
-                  ? 'No products found'
-                  : `Showing ${(page - 1) * PER_PAGE + 1}–${Math.min(page * PER_PAGE, total)} of ${total} product${total !== 1 ? 's' : ''}`}
-              </p>
-              <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-end xl:flex-1">
-                <section className="min-w-0 flex-1" aria-label="Product search">
-                  <h1 className="sr-only">{STORE_BRAND} LED and solar lighting</h1>
-                  <ProductSearchBox
-                    formId="products-search-form"
-                    category={category}
-                    sort={sort}
-                  />
-                </section>
-                <form method="GET" action="/products" className="flex shrink-0 items-center gap-2">
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
+              <div className="flex min-w-0 items-center justify-between gap-2 xl:contents">
+                <p className="min-w-0 truncate text-xs text-zinc-500 sm:text-sm xl:order-1 xl:shrink-0" aria-live="polite">
+                  {total === 0
+                    ? 'No products found'
+                    : `Showing ${(page - 1) * PER_PAGE + 1}–${Math.min(page * PER_PAGE, total)} of ${total} product${total !== 1 ? 's' : ''}`}
+                </p>
+                <form method="GET" action="/products" className="flex shrink-0 items-center gap-1 xl:order-3 sm:gap-2">
                   {category && <input type="hidden" name="category" value={category} />}
                   {search && <input type="hidden" name="search" value={search} />}
-                  <label htmlFor="sort-products" className="shrink-0 text-sm font-medium text-zinc-600">Sort by</label>
+                  <label htmlFor="sort-products" className="sr-only xl:not-sr-only xl:shrink-0 xl:text-sm xl:font-medium xl:text-zinc-600">Sort by</label>
                   <select
                     id="sort-products"
                     name="sort"
                     defaultValue={sort}
-                    className="h-10 min-w-36 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+                    className="h-9 w-[7.5rem] shrink-0 rounded-lg border border-zinc-200 bg-white px-2 text-xs text-zinc-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30 sm:h-10 sm:w-auto sm:min-w-36 sm:px-3 sm:text-sm"
                   >
                     {SORT_OPTIONS.map(option => (
                       <option key={option.value} value={option.value}>{option.label}</option>
@@ -204,12 +196,20 @@ export default async function ProductsPage({ searchParams }: Props) {
                   </select>
                   <button
                     type="submit"
-                    className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                    className="inline-flex h-9 items-center rounded-lg bg-brand-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:h-10 sm:px-4 sm:text-sm"
                   >
                     Apply
                   </button>
                 </form>
               </div>
+              <section className="min-w-0 xl:order-2 xl:flex-1" aria-label="Product search">
+                <h1 className="sr-only">{STORE_BRAND} LED and solar lighting</h1>
+                <ProductSearchBox
+                  formId="products-search-form"
+                  category={category}
+                  sort={sort}
+                />
+              </section>
             </div>
 
             {hasFilters && (
