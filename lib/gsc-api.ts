@@ -5,13 +5,10 @@
 
 import { supabaseAdmin } from './supabase-server'
 
-// Use Vercel env vars for site URL, prioritize VERCEL_URL
+// Force use of production URL for GSC to avoid preview URL issues
 const getSiteUrl = () => {
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
-  if (process.env.NEXT_PUBLIC_SITE_URL && process.env.NEXT_PUBLIC_SITE_URL !== 'https://example.com') {
-    return process.env.NEXT_PUBLIC_SITE_URL
-  }
-  return 'http://localhost:3000'
+  // Hardcode production URL to ensure consistency with Google Cloud Console
+  return 'https://ecoshift-corporation.vercel.app'
 }
 
 const GSC_REDIRECT_URI = `${getSiteUrl()}/api/admin/gsc/callback`
