@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { supabaseAdmin } from '@/lib/supabase-server'
+import GSCDashboard from '@/components/admin/GSCDashboard'
 
 interface AnalyticsData {
   pageVisits: number
@@ -181,6 +182,9 @@ export default async function AdminDashboardPage() {
           ))}
         </div>
       </div>
+
+      {/* Google Search Console */}
+      <GSCDashboard />
     </div>
   )
 }
