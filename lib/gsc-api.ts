@@ -5,7 +5,14 @@
 
 import { supabaseAdmin } from './supabase-server'
 
-const GSC_REDIRECT_URI = process.env.GSC_REDIRECT_URI || `${process.env.NEXT_PUBLIC_SITE_URL}/api/admin/gsc/callback`
+// Use Vercel env vars for site URL, fallback to VERCEL_URL
+const getSiteUrl = () => {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  return 'http://localhost:3000'
+}
+
+const GSC_REDIRECT_URI = `${getSiteUrl()}/api/admin/gsc/callback`
 
 export interface GSCAnalytics {
   dateRangeStart: string

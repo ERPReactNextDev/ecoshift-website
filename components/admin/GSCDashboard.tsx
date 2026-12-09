@@ -38,7 +38,19 @@ export default function GSCDashboard() {
   }, [])
 
   const handleConnect = () => {
-    window.location.href = '/api/admin/gsc/auth'
+    // Fetch the auth URL and redirect
+    fetch('/api/admin/gsc/auth')
+      .then(res => res.json())
+      .then(data => {
+        if (data.url) {
+          window.location.href = data.url
+        } else {
+          console.error('Failed to get auth URL:', data.error)
+        }
+      })
+      .catch(err => {
+        console.error('Failed to connect GSC:', err)
+      })
   }
 
   const handleRefresh = () => {
