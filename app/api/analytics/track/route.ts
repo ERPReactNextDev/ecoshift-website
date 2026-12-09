@@ -71,15 +71,29 @@ export async function POST(request: NextRequest) {
     } else if (type === 'general_visit') {
       // Track general visit (session start)
       const { landing_page } = data
-      result = await supabaseAdmin.from('general_visits').insert({
-        session_id: sessionId,
-        user_agent: userAgent,
-        ip_address: ipAddress,
-        referrer,
-        landing_page: landing_page || null
-      }).onConflict('session_id').update({
-        last_seen: new Date().toISOString()
-      })
+      // First check if session exists
+      const { data: existing } = await supabaseAdmin
+        .from('general_visits')
+        .select('id')
+        .eq('session_id', sessionId)
+        .single()
+
+      if (existing) {
+        // Update last_seen for existing session
+        result = await supabaseAdmin
+          .from('general_visits')
+          .update({ last_seen: new Date().toISOString() })
+          .eq('session_id', sessionId)
+      } else {
+        // Insert new session
+        result = await supabaseAdmin.from('general_visits').insert({
+          session_id: sessionId,
+          user_agent: userAgent,
+          ip_address: ipAddress,
+          referrer,
+          landing_page: landing_page || null
+        })
+      }
     } else {
       return NextResponse.json({ error: 'Invalid type' }, { status: 400 })
     }
