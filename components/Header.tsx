@@ -8,6 +8,7 @@ import { ArrowRight, ChevronDown, Flame, Menu, ShoppingCart, X } from 'lucide-re
 import { useQuote } from '@/lib/quote-context'
 
 const NAV = [
+  { href: '/',          label: 'Home' },
   { href: '/about',     label: 'About' },
   { href: '/blog',      label: 'Blog' },
   { href: '/branches',  label: 'Branches' },
