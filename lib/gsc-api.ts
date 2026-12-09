@@ -5,12 +5,12 @@
 
 import { supabaseAdmin } from './supabase-server'
 
-// Use Vercel env vars for site URL, fallback to VERCEL_URL
+// Use Vercel env vars for site URL, prioritize VERCEL_URL
 const getSiteUrl = () => {
-  console.log('[GSC] NEXT_PUBLIC_SITE_URL:', process.env.NEXT_PUBLIC_SITE_URL)
-  console.log('[GSC] VERCEL_URL:', process.env.VERCEL_URL)
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  if (process.env.NEXT_PUBLIC_SITE_URL && process.env.NEXT_PUBLIC_SITE_URL !== 'https://example.com') {
+    return process.env.NEXT_PUBLIC_SITE_URL
+  }
   return 'http://localhost:3000'
 }
 
