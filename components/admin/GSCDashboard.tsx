@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase-server'
+import { GSCWidget } from './GSCWidget'
 
 export default async function GSCDashboard() {
   // Check if GSC is connected
