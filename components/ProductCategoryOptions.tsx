@@ -71,7 +71,7 @@ export default function ProductCategoryOptions({
         : 'sticky top-0 z-10 bg-white pb-2'
       }>
         {showHeading && (
-          <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Product Category</p>
+          <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Shop by Product Category</p>
         )}
         <div className="relative px-2 pb-2">
           <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" aria-hidden="true" />

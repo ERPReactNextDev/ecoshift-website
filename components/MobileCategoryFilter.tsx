@@ -68,7 +68,7 @@ export default function MobileCategoryFilter({
             <div className="flex shrink-0 items-center justify-between border-b border-zinc-100 px-4 py-3">
               <div className="min-w-0">
                 <h2 id="mobile-product-category-title" className="text-base font-bold text-zinc-900">
-                  Product Category
+                  Shop by Product Category
                 </h2>
                 {activeCategory && (
                   <p className="mt-0.5 truncate text-xs capitalize text-zinc-500">

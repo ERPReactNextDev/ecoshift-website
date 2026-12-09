@@ -147,7 +147,7 @@ export default async function BlogPostPage({ params }: Props) {
             <h2 id="post-cta" className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">Planning an LED or solar project?</h2>
             <p className="mt-3 text-zinc-600">Tell us what you need and our team will recommend the right lighting</p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/quote" className={btnAmber}>Request a Quote</Link>
+              <Link href="/quote" className={btnAmber}>Get a Free Quote</Link>
               <Link href="/contact" className={btnGhostDark}>Contact Us</Link>
             </div>
           </div>

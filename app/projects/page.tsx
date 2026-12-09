@@ -83,7 +83,7 @@ export default function ProjectsPage() {
               </h2>
               <p className="mt-3 text-zinc-600">From Dialux design to installation, our team can take it from the first idea to switch-on</p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link href="/quote" className={btnAmber}>Request a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link href="/quote" className={btnAmber}>Get a Free Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                 <Link href="/contact" className={btnGhostDark}>Contact Us</Link>
               </div>
             </div>

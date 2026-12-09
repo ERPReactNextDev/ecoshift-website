@@ -358,8 +358,8 @@ export default async function ProductDetailPage({ params }: Props) {
               Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link href="/quote" className={btnAmber}>Request a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link href={inquiryHref} className={btnGhostDark}>Talk to Our Team</Link>
+              <Link href="/quote" className={btnAmber}>Get a Free Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href={inquiryHref} className={btnGhostDark}>Inquire to Our Team</Link>
             </div>
           </div>
         </div>

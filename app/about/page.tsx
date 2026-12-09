@@ -429,7 +429,7 @@ export default function AboutPage() {
                   Work With Us <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link href="/quote" className={btnGhostDark}>
-                  Request a Quote
+                  Get a Free Quote
                 </Link>
               </div>
               <Link href="/blog" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-50 hover:text-white hover:underline">

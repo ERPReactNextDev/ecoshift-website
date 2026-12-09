@@ -311,7 +311,7 @@ export default async function ProductsPage({ searchParams }: Props) {
             <h2 id="catalog-cta" className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">Can&rsquo;t find what you need?</h2>
             <p className="mt-3 text-zinc-600">Tell us about your project. Our team can recommend the right LED or solar lighting and prepare a quote</p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/contact" className={btnAmber}>Talk to Our Team <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/contact" className={btnAmber}>Inquire to Our Team <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               <Link href="/quote" className={btnGhostDark}>View My Quote</Link>
             </div>
           </div>
