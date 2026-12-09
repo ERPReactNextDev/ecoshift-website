@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ChevronLeft, ChevronRight, Flame, SearchX, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, SearchX, X } from 'lucide-react'
 import { getAllProducts, getProducts, extractProductCategories, PROMO_CATEGORY } from '@/lib/products'
 import type { ProductSort } from '@/lib/products'
 import { STORE_BRAND } from '@/lib/store'
@@ -10,6 +10,7 @@ import MobileCategoryFilter from '@/components/MobileCategoryFilter'
 import FloatingProductSearch from '@/components/FloatingProductSearch'
 import ProductSearchBox from '@/components/ProductSearchBox'
 import { ProductSearchProvider, type ProductSearchItem } from '@/components/ProductSearchProvider'
+import ProductCategoryOptions, { type ProductCategoryOption } from '@/components/ProductCategoryOptions'
 import ScrollToTopOnCategoryChange from '@/components/ScrollToTopOnCategoryChange'
 import { SITE_URL } from '@/lib/site'
 import { btnAmber, btnGhostDark } from '@/lib/ui'
@@ -116,37 +117,15 @@ export default async function ProductsPage({ searchParams }: Props) {
     allProductsItem,
     ...allCategoryItems.filter(item => item.value !== category)
   ]
-  const categoryFilterItems = categoryItems.filter(item => item.value !== pinnedCategoryItem.value)
+  const categoryOptions: ProductCategoryOption[] = categoryItems.map(item => ({
+    ...item,
+    href: buildUrl({ category: item.value, page: null }),
+    active: category === item.value,
+    isPromo: item.value === PROMO_CATEGORY
+  }))
 
-  function renderCategoryItem(c: (typeof categoryItems)[number]) {
-    const active = category === c.value
-    return (
-      <li key={c.label}>
-        <Link
-          href={buildUrl({ category: c.value, page: null })}
-          scroll={false}
-          aria-current={active ? 'true' : undefined}
-          className={`flex min-h-10 items-center rounded-lg px-3 text-sm capitalize transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
-            active
-              ? 'bg-brand-600 font-semibold text-white'
-              : 'text-zinc-700 hover:bg-brand-50 hover:text-brand-800'
-          }`}
-        >
-          <span className="min-w-0 flex-1 truncate">{c.label.toLowerCase()}</span>
-          {c.value === PROMO_CATEGORY && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-red-700 ring-1 ring-inset ring-red-200">
-              <Flame className="h-3 w-3" aria-hidden="true" />
-              HOT
-            </span>
-          )}
-        </Link>
-      </li>
-    )
-  }
-
-  // Shared product-category list (mobile drawer and desktop sidebar)
-  const categoryList = <ul className="flex flex-col gap-0.5">{categoryItems.map(renderCategoryItem)}</ul>
-  const categoryFilterList = <ul className="flex flex-col gap-0.5">{categoryFilterItems.map(renderCategoryItem)}</ul>
+  // Shared searchable category list for mobile and desktop filters.
+  const categoryList = <ProductCategoryOptions items={categoryOptions} />
 
   return (
     <ProductSearchProvider items={searchItems} initialSearch={search}>
@@ -314,13 +293,11 @@ export default async function ProductsPage({ searchParams }: Props) {
           <aside className="hidden lg:block" aria-label="Product filters">
             <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-3">
               {productCategories.length > 0 && (
-                <nav aria-label="Product categories">
-                  <div className="sticky -top-3 z-20 -mx-3 -mt-3 border-b border-zinc-100 bg-white px-3 pb-2 pt-3">
-                    <p className="px-3 pb-2 pt-1 text-sm font-bold text-zinc-900">Product Category</p>
-                    <ul className="flex flex-col gap-0.5">{renderCategoryItem(pinnedCategoryItem)}</ul>
-                  </div>
-                  {categoryFilterList}
-                </nav>
+                <ProductCategoryOptions
+                  items={categoryOptions}
+                  pinnedValue={pinnedCategoryItem.value}
+                  showHeading
+                />
               )}
             </div>
           </aside>
