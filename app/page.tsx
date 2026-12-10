@@ -223,7 +223,7 @@ export default async function HomePage() {
                       </h3>
                       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600">{post.excerpt}</p>
                       <div className="mt-4 flex flex-wrap gap-1.5">
-                        {post.tags.slice(0, 3).map(tag => (
+                        {(post.tags || []).slice(0, 3).map(tag => (
                           <span key={tag} className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">{tag}</span>
                         ))}
                       </div>

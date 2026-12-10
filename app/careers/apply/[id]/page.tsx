@@ -79,6 +79,12 @@ export default async function CareerApplicationPage({
             )}
           </div>
 
+          {position.description && (
+            <p className="mt-6 whitespace-pre-line text-sm leading-relaxed text-zinc-600">
+              {position.description}
+            </p>
+          )}
+
           <h2 className="mt-8 text-xl font-bold text-zinc-900">Job Qualifications</h2>
           {position.qualifications.length > 0 ? (
             <ul className="mt-4 space-y-3">

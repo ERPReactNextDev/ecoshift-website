@@ -123,6 +123,74 @@ function getGoogleViewerUrl(resumeUrl: string): string {
   return viewer.toString()
 }
 
+async function sendApplicationEmail({
+  fromEmail,
+  toEmail,
+  firstName,
+  lastName,
+  phone,
+  bio,
+  position,
+  resumeUrl,
+}: {
+  fromEmail: string
+  toEmail: string
+  firstName: string
+  lastName: string
+  phone: string
+  bio: string
+  position: string
+  resumeUrl: string
+}): Promise<void> {
+  const resendApiKey = process.env.RESEND_API_KEY
+  if (!resendApiKey) {
+    console.warn('[api/career-applications] RESEND_API_KEY not configured, skipping email')
+    return
+  }
+
+  const emailContent = {
+    from: fromEmail,
+    to: [toEmail],
+    subject: `New Job Application - ${position}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h2 style="color: #16a34a;">New Job Application Received</h2>
+        <p>A new candidate has applied for the <strong>${position}</strong> position.</p>
+        
+        <h3 style="margin-top: 20px; color: #18181b;">Applicant Details</h3>
+        <ul style="line-height: 1.6;">
+          <li><strong>Name:</strong> ${firstName} ${lastName}</li>
+          <li><strong>Email:</strong> ${fromEmail}</li>
+          <li><strong>Phone:</strong> ${phone}</li>
+        </ul>
+        
+        <h3 style="margin-top: 20px; color: #18181b;">About the Candidate</h3>
+        <p style="line-height: 1.6; white-space: pre-wrap;">${bio}</p>
+        
+        <h3 style="margin-top: 20px; color: #18181b;">Resume</h3>
+        <p><a href="${resumeUrl}" style="display: inline-block; background-color: #16a34a; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">View Resume</a></p>
+        
+        <p style="margin-top: 30px; color: #71717a; font-size: 12px;">This email was sent from the Ecoshift Corporation careers application system.</p>
+      </div>
+    `,
+  }
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${resendApiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(emailContent),
+  })
+
+  if (!response.ok) {
+    const errorText = await response.text()
+    console.error('[api/career-applications] Resend API error:', response.status, errorText)
+    throw new Error(`Failed to send application email: ${response.status}`)
+  }
+}
+
 export async function POST(req: NextRequest) {
   let formData: FormData
   try {
@@ -237,6 +305,33 @@ export async function POST(req: NextRequest) {
       console.error('[api/career-applications] Could not remove orphaned resume:', cleanupError)
     }
     return NextResponse.json({ error: 'We could not save your application. Please try again.' }, { status: 500 })
+  }
+
+  // Send email notification to HR
+  try {
+    const { data: emailConfig } = await supabaseAdmin
+      .from('email_configurations')
+      .select('hr_email')
+      .limit(1)
+      .single()
+
+    if (emailConfig?.hr_email) {
+      await sendApplicationEmail({
+        fromEmail: email,
+        toEmail: emailConfig.hr_email,
+        firstName,
+        lastName,
+        phone,
+        bio,
+        position,
+        resumeUrl: resumeViewerUrl,
+      })
+    } else {
+      console.warn('[api/career-applications] No HR email configured, skipping email notification')
+    }
+  } catch (emailError) {
+    // Email failure shouldn't break the application submission
+    console.error('[api/career-applications] Failed to send email notification:', emailError)
   }
 
   return NextResponse.json({ success: true }, { status: 201 })

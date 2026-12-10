@@ -14,7 +14,10 @@ import {
   Leaf,
   Menu,
   X,
-  Newspaper
+  Newspaper,
+  Briefcase,
+  Mail,
+  FolderKanban
 } from 'lucide-react'
 
 interface NavItem {
@@ -49,6 +52,9 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Products', href: '/admin/products', icon: Package },
       { label: 'Blogs', href: '/admin/blogs', icon: Newspaper },
+      { label: 'Jobs', href: '/admin/jobs', icon: Briefcase },
+      { label: 'Email Config', href: '/admin/jobs/email-config', icon: Mail },
+      { label: 'Projects', href: '/admin/projects', icon: FolderKanban },
       { label: 'SEO', href: '/admin/seo', icon: SearchCheck }
     ]
   }
