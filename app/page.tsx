@@ -157,26 +157,24 @@ export default async function HomePage() {
 
       {/* Eco impact */}
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8" aria-labelledby="impact-heading">
-        <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-5 py-10 sm:px-10 sm:py-14 lg:px-14">
-          <Reveal>
-            <p className={panelEyebrow}>Good for business, good for the planet</p>
-            <h2 id="impact-heading" className={`max-w-2xl ${panelH2}`}>
-              Lighting that <span className="text-brand-600">cares</span> for the environment
-            </h2>
-          </Reveal>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {impact.map(({ title, text }, i) => (
-              <li key={title}>
-                <Reveal delay={i * 80} className="h-full">
-                  <div className="h-full rounded-xl border border-zinc-200 bg-white p-5">
-                    <h3 className="font-bold text-zinc-900">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-600">{text}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Reveal>
+          <p className={eyebrow}>Good for business, good for the planet</p>
+          <h2 id="impact-heading" className={h2}>
+            Lighting that <span className="text-brand-600">cares</span> for the environment
+          </h2>
+        </Reveal>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {impact.map(({ title, text }, i) => (
+            <li key={title}>
+              <Reveal delay={i * 80} className="h-full">
+                <div className="h-full rounded-xl border border-zinc-200 bg-white p-5">
+                  <h3 className="font-bold text-zinc-900">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600">{text}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Clients */}

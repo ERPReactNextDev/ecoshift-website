@@ -11,6 +11,7 @@ export interface RolePermissions {
   jobs: boolean
   emailConfig: boolean
   projects: boolean
+  clients: boolean
   seo: boolean
   users: boolean
   announcements: boolean
@@ -26,6 +27,7 @@ export const ROLE_PERMISSIONS: Record<Role, RolePermissions> = {
     jobs: false,
     emailConfig: false,
     projects: false,
+    clients: false,
     seo: false,
     users: false,
     announcements: false,
@@ -39,6 +41,7 @@ export const ROLE_PERMISSIONS: Record<Role, RolePermissions> = {
     jobs: true,
     emailConfig: true,
     projects: true,
+    clients: true,
     seo: true,
     users: false,
     announcements: true,
@@ -52,6 +55,7 @@ export const ROLE_PERMISSIONS: Record<Role, RolePermissions> = {
     jobs: true,
     emailConfig: true,
     projects: true,
+    clients: true,
     seo: true,
     users: true,
     announcements: true,
@@ -65,6 +69,7 @@ export const ROLE_PERMISSIONS: Record<Role, RolePermissions> = {
     jobs: false,
     emailConfig: false,
     projects: true,
+    clients: true,
     seo: true,
     users: false,
     announcements: true,
