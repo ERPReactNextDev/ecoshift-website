@@ -3,7 +3,9 @@ import type { Config } from 'tailwindcss'
 const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/*.{js,ts,jsx,tsx,mdx}',
+    './components/{about,admin,careers,kokonutui,loading-ui}/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/ui/{button,carousel}.tsx',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './lib/**/*.{js,ts,jsx,tsx,mdx}'
   ],

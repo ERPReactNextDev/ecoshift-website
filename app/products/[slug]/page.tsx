@@ -226,7 +226,7 @@ export default async function ProductDetailPage({ params }: Props) {
                     <MessageSquare className="h-4 w-4" aria-hidden="true" /> Ask a question
                   </Link>
                   <a
-                    href={CONTACT.phoneHref}
+                    href={CONTACT.landlineHref}
                     className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" /> Call us

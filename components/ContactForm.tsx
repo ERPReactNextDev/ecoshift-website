@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, Paperclip, Phone } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, Paperclip, Phone, Smartphone } from 'lucide-react'
 import FileUpload from '@/components/kokonutui/file-upload'
 import { branchNames, CONTACT } from '@/lib/branches'
 import { btnOutline, btnPrimary, card, errorBox, field, fieldLabel, textLink } from '@/lib/home-ui'
@@ -125,10 +125,21 @@ export default function ContactForm() {
               </a>
             </li>
             <li>
-              <a href={CONTACT.phoneHref} className="flex items-center gap-3 text-slate-600 hover:text-brand-700">
+              <a href={CONTACT.landlineHref} className="flex items-center gap-3 text-slate-600 hover:text-brand-700">
                 <Phone className="h-5 w-5 shrink-0 text-brand-600" strokeWidth={1.5} aria-hidden="true" />
-                {CONTACT.phone}
+                Landline: {CONTACT.landline}
               </a>
+            </li>
+            <li>
+              <div className="flex items-start gap-3 text-slate-600">
+                <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" strokeWidth={1.5} aria-hidden="true" />
+                <span className="flex flex-col">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">Mobile</span>
+                  {CONTACT.mobiles.map(m => (
+                    <a key={m.href} href={m.href} className="hover:text-brand-700">{m.label}</a>
+                  ))}
+                </span>
+              </div>
             </li>
             <li className="flex items-center gap-3 text-slate-600">
               <Clock className="h-5 w-5 shrink-0 text-brand-600" strokeWidth={1.5} aria-hidden="true" />

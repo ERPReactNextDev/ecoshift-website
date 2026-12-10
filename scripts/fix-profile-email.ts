@@ -1,7 +1,18 @@
 import { createClient } from '@supabase/supabase-js'
 
-const SUPABASE_URL = 'https://uxzltmlilcxekresbitc.supabase.co'
-const SERVICE_ROLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV4emx0bWxpbGN4ZWtyZXNiaXRjIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MjY5OTc2MiwiZXhwIjoyMDg4Mjc1NzYyfQ.4zKq4eQaUlqRZA6sJH13nv1vXJZ_2heoQ0S38iU4Cls'
+for (const file of ['.env.local', '.env']) {
+  try {
+    process.loadEnvFile(file)
+    break
+  } catch {}
+}
+
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
+const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+
+if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
+  throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY — set them in .env.local')
+}
 
 const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
   auth: {

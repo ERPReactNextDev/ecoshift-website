@@ -39,8 +39,13 @@ export const mapsEmbedUrl = (b: Pick<Branch, 'name' | 'address'>) =>
   `https://www.google.com/maps?q=${encodeURIComponent(`${b.name}, ${b.address}`)}&output=embed`
 
 export const CONTACT = {
-  email: 'info@ecoshiftcorp.com',
-  phone: '+63 (2) 8888-8888',
-  phoneHref: 'tel:+6328888888',
-  hours: 'Mon–Fri, 8:00 AM – 5:00 PM'
+  email: 'customerservice@ecoshiftcorp.com',
+  landline: '(02) 8250-4718',
+  landlineHref: 'tel:+63282504718',
+  mobiles: [
+    { label: '0917 115 8240', href: 'tel:+639171158240' },
+    { label: '0917 888 0722', href: 'tel:+639178880722' },
+    { label: '0917 888 1495', href: 'tel:+639178881495' },
+  ],
+  hours: 'Mon–Sat, 8:00 AM – 5:00 PM'
 }

@@ -103,11 +103,15 @@ export default function BranchesPage() {
                     <span className="mt-1 block min-w-0 break-words text-sm font-semibold text-brand-900">{CONTACT.email}</span>
                   </a>
                 </li>
-                <li>
-                  <a href={CONTACT.phoneHref} className="block rounded-2xl border border-brand-100 bg-white p-4 transition-colors hover:border-brand-300">
-                    <span className="block text-xs font-bold uppercase tracking-wide text-zinc-500">Phone</span>
-                    <span className="mt-1 block text-sm font-semibold text-brand-900">{CONTACT.phone}</span>
-                  </a>
+                <li className="rounded-2xl border border-brand-100 bg-white p-4 transition-colors hover:border-brand-300">
+                  <span className="block text-xs font-bold uppercase tracking-wide text-zinc-500">Phone</span>
+                  <a href={CONTACT.landlineHref} className="mt-1 block text-sm font-semibold text-brand-900 hover:underline">{CONTACT.landline}</a>
+                  <span className="mt-2 block text-xs font-bold uppercase tracking-wide text-zinc-500">Mobile</span>
+                  <span className="mt-0.5 flex flex-col">
+                    {CONTACT.mobiles.map(m => (
+                      <a key={m.href} href={m.href} className="text-sm font-semibold text-brand-900 hover:underline">{m.label}</a>
+                    ))}
+                  </span>
                 </li>
               </ul>
             </div>

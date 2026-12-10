@@ -135,7 +135,7 @@ export default function ContactPage() {
         {/* Side column */}
         <div className="self-start space-y-5 lg:col-span-2 lg:sticky lg:top-24">
           <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8">
-            <h2 className="text-xl font-extrabold tracking-tight text-zinc-900">Direct contact</h2>
+            <h2 className="text-xl font-extrabold tracking-tight text-zinc-900">Contact Us Now!</h2>
             <ul className="mt-5 space-y-4 text-sm">
               <li className="border-b border-zinc-100 pb-3">
                 <span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500">Email</span>
@@ -144,10 +144,20 @@ export default function ContactPage() {
                 </a>
               </li>
               <li className="border-b border-zinc-100 pb-3">
-                <span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500">Phone</span>
-                <a href={CONTACT.phoneHref} className="mt-1 block text-zinc-700 hover:text-brand-700">
-                  {CONTACT.phone}
+                <span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500">Landline</span>
+                <a href={CONTACT.landlineHref} className="mt-1 block text-zinc-700 hover:text-brand-700">
+                  {CONTACT.landline}
                 </a>
+              </li>
+              <li className="border-b border-zinc-100 pb-3">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500">Mobile</span>
+                <span className="mt-1 block space-y-1">
+                  {CONTACT.mobiles.map(m => (
+                    <a key={m.href} href={m.href} className="block text-zinc-700 hover:text-brand-700">
+                      {m.label}
+                    </a>
+                  ))}
+                </span>
               </li>
               <li>
                 <span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500">Business hours</span>

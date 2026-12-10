@@ -109,13 +109,14 @@ export default function Footer() {
 
         {/* Contact + CTA */}
         <div className="col-span-2 md:col-span-3">
-          <p className={headingClass}>Get in touch</p>
+          <p className={headingClass}>Get in Touch</p>
           <div className="space-y-2 text-sm">
-            <a href="mailto:info@ecoshiftcorp.com" className="block text-zinc-600 transition-colors hover:text-brand-700">
-              info@ecoshiftcorp.com
+            <a href="mailto:customerservice@ecoshiftcorp.com" className="block text-zinc-600 transition-colors hover:text-brand-700">
+              customerservice@ecoshiftcorp.com
             </a>
-            <a href="tel:+6328888888" className="block text-zinc-600 transition-colors hover:text-brand-700">
-              +63 (2) 8888-8888
+            <a href="tel:+63282504718" className="block text-zinc-600 transition-colors hover:text-brand-700">
+              Landline: (02) 8250-4718 <br/>
+              Mobile: 0917 115 8240 / 0917 888 0722/ 0917 888 1495
             </a>
           </div>
 
