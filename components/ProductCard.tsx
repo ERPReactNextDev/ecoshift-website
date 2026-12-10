@@ -21,7 +21,7 @@ export default function ProductCard({ product }: { product: Product }) {
         href={href}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-[4/3] overflow-hidden bg-zinc-100"
+        className="relative block aspect-[4/3] overflow-hidden bg-white"
       >
         {product.mainImage ? (
           <Image
@@ -33,7 +33,7 @@ export default function ProductCard({ product }: { product: Product }) {
             className="object-contain transition-transform duration-300 ease-out group-hover:scale-105"
           />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center bg-zinc-100">
+          <span className="absolute inset-0 flex items-center justify-center bg-white">
             <Image src="/logo/ecoshift.png" alt="" width={180} height={48} className="h-auto w-2/3 object-contain opacity-70" />
           </span>
         )}

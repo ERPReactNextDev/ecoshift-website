@@ -15,7 +15,10 @@ function staticPages(siteUrl: string): MetadataRoute.Sitemap {
     { url: `${siteUrl}/contact`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${siteUrl}/branches`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${siteUrl}/careers`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${siteUrl}/privacy`, changeFrequency: 'yearly', priority: 0.3 }
+    { url: `${siteUrl}/faqs`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${siteUrl}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${siteUrl}/warranty`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${siteUrl}/terms`, changeFrequency: 'yearly', priority: 0.3 }
   ]
 }
 

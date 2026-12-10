@@ -14,6 +14,9 @@ const COMPANY = [
   { label: 'Careers',      href: '/careers' },
   { label: 'Contact',      href: '/contact' },
   { label: 'Privacy',      href: '/privacy' },
+  { label: 'Warranty',     href: '/warranty' },
+  { label: 'Terms',        href: '/terms' },
+  { label: 'FAQs',         href: '/faqs' },
 ]
 
 // Plain text column heading (no decorative line).
@@ -55,7 +58,7 @@ export default function Footer() {
           {/* Socials */}
           <div className="mt-6 flex gap-2">
             <a
-              href="https://facebook.com/ecoshiftcorp"
+              href="https://www.facebook.com/Ecoshift.Corporation/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -67,7 +70,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://linkedin.com/company/ecoshiftcorp"
+              href="https://ph.linkedin.com/company/ecoshiftcorporation?trk=public_post_feed-actor-name"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -138,6 +141,10 @@ export default function Footer() {
           <p>&copy; {year} Ecoshift Corporation. All rights reserved</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="transition-colors hover:text-zinc-600">Privacy Policy</Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/warranty" className="transition-colors hover:text-zinc-600">Warranty Policy</Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/terms" className="transition-colors hover:text-zinc-600">Terms &amp; Conditions</Link>
             <span aria-hidden="true">·</span>
             <span>Made in the Philippines</span>
           </div>

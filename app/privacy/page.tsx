@@ -27,31 +27,28 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Legal"
         title={<>Your data, <Glow>handled with care</Glow></>}
-        description={`Last updated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`}
+        description="Last updated: September 2025"
         compact
       />
 
       <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10">
         <div className="prose prose-zinc max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-h2:mt-10 prose-h2:text-2xl first:prose-h2:mt-0 prose-a:text-brand-700 prose-li:marker:text-brand-600">
-          <p>Ecoshift Corporation is committed to protecting your privacy. This policy explains what data we collect, how we use it, and your rights</p>
-          <h2>Data We Collect</h2>
-          <ul>
-            <li><strong>Quote request data:</strong> Name, company, email, phone, and products selected</li>
-            <li><strong>Contact form data:</strong> Name, email, phone, subject, message, and branch</li>
-            <li><strong>Usage data:</strong> Pages visited, browser type, and IP address via server logs and Google Analytics</li>
-          </ul>
+          <p>Ecoshift Corporation (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) values your privacy. This policy explains what information we collect, how we use it, and the choices you have. By using our website <a href="https://www.ecoshiftcorp.com/">www.ecoshiftcorp.com</a>, you agree to the practices described here.</p>
+          <h2>Information We Collect</h2>
+          <p>We collect personal information that you provide to us, such as your name, contact details, and payment information, when you place an order or register with us. If you transact with us as a company, we may also collect certain business details such as your business name, size, or project requirements. In addition, we collect non-personal information automatically when you browse our site, including your browser type, device details, and usage data, which may be gathered through cookies.</p>
+          <h2>How We Use Your Information</h2>
+          <p>The information we collect is used to process and deliver your orders, respond to inquiries, and provide customer support. It also helps us improve our website and services, share updates and promotions that may interest you, and ensure compliance with legal and safety requirements. You may opt out of receiving promotional messages at any time.</p>
+          <h2>Sharing Your Information</h2>
+          <p>We do not sell your personal data. However, we may share your information with trusted service providers, such as payment processors or logistics partners, when it is necessary to deliver our services. We may also disclose information if required by law, or when it is reasonably necessary to protect the rights, safety, and security of Ecoshift, our users, or the public.</p>
           <h2>Cookies</h2>
-          <p>Essential storage supports staff authentication and your quote basket. Your quote basket is stored in your browser and is not sent to our server until you submit a quote request.</p>
-          <h2>Google Analytics</h2>
-          <p>When Google Analytics is configured, it is optional and loads only after you allow analytics in the privacy preferences. If you reject analytics, the analytics script is not loaded. You can change your choice below.</p>
-          <h2>How We Use Your Data</h2>
-          <ul>
-            <li>To process and respond to quotation requests</li>
-            <li>To respond to contact form submissions</li>
-            <li>To improve our website through aggregated analytics</li>
-          </ul>
-          <h2>Your Rights</h2>
-          <p>You may request access to, correction of, or deletion of your personal data. Contact us at <a href="mailto:info@ecoshiftcorp.com">info@ecoshiftcorp.com</a></p>
+          <p>Our website uses cookies to enhance your browsing experience, remember your preferences, and improve security. You may disable cookies through your browser settings, but some features of the site may not function properly if cookies are turned off.</p>
+          <h2>Data Security</h2>
+          <p>We take security seriously and use industry-standard safeguards, including encryption and restricted access, to protect your data. While we make every effort to maintain a secure system, no method of transmission or storage over the Internet can be guaranteed to be completely secure.</p>
+          <h2>Your Rights and Choices</h2>
+          <p>As a user, you have the right to access and update your personal information, request corrections, and ask for the deletion of your data. You may also choose to stop receiving marketing communications from us. To exercise these rights, you may contact us at <a href="mailto:sales@ecoshiftcorp.com">sales@ecoshiftcorp.com</a>.</p>
+          <h2>Changes to This Policy</h2>
+          <p>This Privacy Policy may be updated from time to time, and any changes will be posted on this page along with the date of revision. We encourage you to review this policy periodically to stay informed about how we protect your information.</p>
+          <p>If you have any questions or concerns regarding this Privacy Policy, you may contact us at <a href="mailto:sales@ecoshiftcorp.com">sales@ecoshiftcorp.com</a> or call us through our official hotlines.</p>
         </div>
         <CookiePreferencesButton />
       </div>
