@@ -3,9 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import {
   ArrowRight,
-  BadgeCheck,
   Headset,
-  Lightbulb,
   MapPin,
   MessageSquare,
   Phone,
@@ -15,7 +13,6 @@ import { getProductBySlug, getRelatedProducts, getProductVariants, extractVarian
 import { SITE_URL } from '@/lib/site'
 import { STORE_BRAND, ECOSHIFT_PATTERN } from '@/lib/store'
 import { CONTACT } from '@/lib/branches'
-import { btnAmber, btnGhostDark } from '@/lib/ui'
 import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AddToQuoteButton from '@/components/AddToQuoteButton'
@@ -95,10 +92,22 @@ export default async function ProductDetailPage({ params }: Props) {
   const hasRelated = relatedProducts.length > 0
   const hasVariants = variants.length > 0
 
+  const colorMap: Record<string, string> = { DL: 'Daylight', WW: 'Warm White', NW: 'Natural White', RGB: 'RGB' }
+  const options = [product, ...variants.filter(v => v.id !== product.id)]
+    .map(v => {
+      const code = Object.entries(v.itemCodes).find(([b]) => ECOSHIFT_PATTERN.test(b))?.[1] || v.itemCode
+      const watts = code.match(/(\d+)W(?!W)/i)?.[1]
+      const color = code.match(/-(DL|WW|NW|RGB)/i)?.[1].toUpperCase()
+      const label = [watts && `${watts}W`, color && colorMap[color]].filter(Boolean).join(' ') || code
+      return { id: v.id, slug: v.slug, name: v.name, image: v.mainImage, code, label }
+    })
+    .sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }))
+
   const sections = [
+    hasVariants && { id: 'variants', label: 'Variants' },
     hasOverview && { id: 'overview', label: 'Overview' },
-    hasUsage && { id: 'applications', label: 'Applications' },
     hasSpecs && { id: 'specs', label: 'Specifications' },
+    hasUsage && { id: 'applications', label: 'Applications' },
     hasRelated && { id: 'related', label: 'Related' }
   ].filter(Boolean) as { id: string; label: string }[]
 
@@ -151,86 +160,46 @@ export default async function ProductDetailPage({ params }: Props) {
               {product.name}
             </h1>
 
-            {/* Item code badge */}
             {ecoCode && (
-              <div className="inline-flex w-fit max-w-full items-baseline gap-2 bg-brand-600 px-4 py-3 text-white">
-                <span className="shrink-0 text-xs font-bold uppercase tracking-[0.12em] text-white">Item code:</span>
-                <span className="truncate font-mono text-sm font-bold tracking-wide text-white">{ecoCode}</span>
-              </div>
+              <p className="-mt-3 text-sm text-zinc-500">
+                Item code <span className="break-all font-semibold text-zinc-800">{ecoCode}</span>
+              </p>
             )}
 
             {/* Variant selector */}
             {hasVariants && (
-              <div className="flex flex-col gap-2">
-                <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Options:</span>
-                <div className="flex flex-wrap gap-2">
-                  {variants.map(v => {
-                    const variantCode = Object.entries(v.itemCodes).find(([b]) => ECOSHIFT_PATTERN.test(b))?.[1] || v.itemCode
-                    // Extract wattage (e.g., 30W) and color (e.g., DL, WW) from item code
-                    const wattageMatch = variantCode.match(/(\d+)W/i)
-                    const wattage = wattageMatch ? `${wattageMatch[1]}W` : ''
-                    const colorMatch = variantCode.match(/-(DL|WW|NW|RGB)/i)
-                    const colorMap: Record<string, string> = { DL: 'Daylight', WW: 'Warm White', NW: 'Natural White', RGB: 'RGB' }
-                    const color = colorMatch ? colorMap[colorMatch[1].toUpperCase()] || colorMatch[1] : ''
-                    const label = [wattage, color].filter(Boolean).join(' ') || variantCode
-                    const isActive = v.id === product.id
+              <div>
+                <p id="options-label" className="text-sm font-bold text-zinc-900">Options</p>
+                <ul aria-labelledby="options-label" className="mt-2 flex flex-wrap gap-2">
+                  {options.map(o => {
+                    const active = o.id === product.id
+                    const repeated = options.filter(x => x.label === o.label).length > 1
                     return (
-                      <Link
-                        key={v.id}
-                        href={`/products/${v.slug}`}
-                        className={`inline-flex items-center rounded-md px-4 py-2 text-xs font-semibold transition-colors ${
-                          isActive
-                            ? 'bg-brand-600 text-white shadow-md'
-                            : 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700'
-                        }`}
-                      >
-                        {label}
-                      </Link>
+                      <li key={o.id}>
+                        <Link
+                          href={`/products/${o.slug}`}
+                          scroll={false}
+                          aria-current={active ? 'page' : undefined}
+                          className={`inline-flex min-h-10 items-center rounded-md border px-3.5 text-sm font-semibold ${
+                            active
+                              ? 'border-brand-700 bg-brand-50 text-brand-900 ring-1 ring-brand-700'
+                              : 'border-zinc-300 bg-white text-zinc-700 hover:border-zinc-500'
+                          }`}
+                        >
+                          {repeated ? o.code : o.label}
+                        </Link>
+                      </li>
                     )
                   })}
-                </div>
+                </ul>
               </div>
             )}
 
             {showIntro && <p className="line-clamp-4 leading-relaxed text-zinc-600">{intro}</p>}
 
-            {hasSpecs && (
-              <section id="specs" className="scroll-mt-24" aria-labelledby="specs-heading">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Details</p>
-                <h2 id="specs-heading" className="mt-2 text-xl font-extrabold tracking-tight text-zinc-900">
-                  Technical specifications
-                </h2>
-
-                <div className="mt-4 grid gap-4">
-                  {product.technicalSpecs.map((group, gi) => (
-                    <div key={gi} className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-                      <h3 className="bg-brand-600 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white">
-                        {group.specGroup}
-                      </h3>
-                      <dl>
-                        {group.specs.map((spec, si) => (
-                          <div
-                            key={si}
-                            className={`grid grid-cols-1 gap-0.5 px-4 py-2.5 text-sm sm:grid-cols-5 sm:gap-4 ${si % 2 === 1 ? 'bg-zinc-50' : 'bg-white'}`}
-                          >
-                            <dt className="font-semibold text-zinc-800 sm:col-span-2">{spec.name}</dt>
-                            <dd className="break-words text-zinc-600 sm:col-span-3">{spec.value}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
             {/* Price + CTA */}
-            <div id="quote-card" className="scroll-mt-24 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
-              <div className="h-1.5 bg-gradient-to-r from-brand-600 via-emerald-500 to-brand-400" aria-hidden="true" />
-              <div className="bg-gradient-to-b from-white to-brand-50/60 p-5 sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  {hasPrice ? 'Price' : 'Pricing'}
-                </p>
+            <div id="quote-card" className="scroll-mt-24 border-y border-zinc-200 py-5">
+              <div>
                 <div className="mt-1">
                   {hasPrice ? (
                     <span className="text-3xl font-extrabold tracking-tight text-zinc-900">
@@ -258,13 +227,13 @@ export default async function ProductDetailPage({ params }: Props) {
                 <div className="mt-4 grid grid-cols-2 gap-2 border-t border-zinc-200/70 pt-4">
                   <Link
                     href={inquiryHref}
-                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                   >
                     <MessageSquare className="h-4 w-4" aria-hidden="true" /> Ask a question
                   </Link>
                   <a
                     href={CONTACT.landlineHref}
-                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" /> Call us
                   </a>
@@ -272,17 +241,11 @@ export default async function ProductDetailPage({ params }: Props) {
               </div>
             </div>
 
-            {/* Assurances */}
-            <ul className="space-y-3 rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+            <ul className="space-y-2 text-sm text-zinc-600">
               {assurances.map(({ Icon, title, text }) => (
                 <li key={title} className="flex gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700 shadow-sm">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm leading-snug">
-                    <span className="block font-bold text-zinc-900">{title}</span>
-                    <span className="text-zinc-600">{text}</span>
-                  </span>
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+                  <span><span className="font-semibold text-zinc-900">{title}.</span> {text}</span>
                 </li>
               ))}
             </ul>
@@ -290,119 +253,89 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* In-page navigation */}
       {sections.length > 1 && (
-        <nav aria-label="Product sections" className="mt-10 sm:mt-14">
-          <ul className="-mx-4 flex gap-2 overflow-x-auto border-b border-zinc-200 px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <nav aria-label="Product sections" className="mt-12 border-b border-zinc-200">
+          <ul className="flex gap-6 overflow-x-auto">
             {sections.map(s => (
               <li key={s.id} className="shrink-0">
-                <a
-                  href={`#${s.id}`}
-                  className="inline-flex min-h-10 items-center rounded-full border border-zinc-200 bg-white px-4 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand-500 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                >
-                  {s.label}
-                </a>
+                <a href={`#${s.id}`} className="inline-block py-3 text-sm font-semibold text-zinc-600 hover:text-brand-700">{s.label}</a>
               </li>
             ))}
           </ul>
         </nav>
       )}
 
-      {/* Variants */}
       {hasVariants && (
-        <section id="variants" className="mt-12 scroll-mt-24 sm:mt-16" aria-labelledby="variants-heading">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Variants</p>
-          <h2 id="variants-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
+        <section id="variants" className="mt-10 scroll-mt-24" aria-labelledby="variants-heading">
+          <h2 id="variants-heading" className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
             Available wattages and colors
           </h2>
-          <p className="mt-2 text-sm text-zinc-600">
-            This product is available in different specifications. Choose the one that fits your needs.
-          </p>
-          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {variants.map(v => (
-              <li key={v.id}>
-                <Link
-                  href={`/products/${v.slug}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500/40 hover:shadow-lg hover:shadow-brand-900/10"
-                >
-                  {v.mainImage ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={v.mainImage}
-                      alt={v.name}
-                      className="h-16 w-16 shrink-0 rounded-lg object-cover bg-zinc-100"
-                    />
-                  ) : (
-                    <div className="h-16 w-16 shrink-0 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-400">
-                      —
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {options.map(o => {
+              const active = o.id === product.id
+              return (
+                <li key={o.id}>
+                  <Link
+                    href={`/products/${o.slug}`}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex h-full items-center gap-4 rounded-lg border bg-white p-3 ${
+                      active ? 'border-brand-700 ring-1 ring-brand-700' : 'border-zinc-200 hover:border-zinc-400'
+                    }`}
+                  >
+                    <div className="h-20 w-20 shrink-0 rounded-md bg-white">
+                      {o.image && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={o.image} alt="" loading="lazy" className="h-full w-full object-contain" />
+                      )}
                     </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-zinc-900 group-hover:text-brand-700 transition-colors">
-                      {v.name}
-                    </p>
-                    <p className="mt-0.5 truncate text-xs text-zinc-500">
-                      {Object.entries(v.itemCodes).find(([b]) => ECOSHIFT_PATTERN.test(b))?.[1] || v.itemCode}
-                    </p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-brand-600 transition-colors" />
-                </Link>
-              </li>
-            ))}
+                    <div className="min-w-0">
+                      <p className="font-bold text-zinc-900">{o.label}</p>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-zinc-600">{o.name}</p>
+                      <p className="mt-1 text-xs text-zinc-500">{o.code}</p>
+                      {active && <p className="mt-1 text-xs font-semibold text-brand-700">Currently viewing</p>}
+                    </div>
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </section>
       )}
 
-      {/* Overview */}
       {hasOverview && (
-        <section id="overview" className="mt-10 scroll-mt-24 sm:mt-14" aria-labelledby="overview-heading">
-          <div className="grid gap-6 lg:grid-cols-5">
-            <div className="lg:col-span-3">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Overview</p>
-              <h2 id="overview-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-                About this product
-              </h2>
-              <p className="mt-4 whitespace-pre-line leading-relaxed text-zinc-600">{product.itemDescription}</p>
-            </div>
+        <section id="overview" className="mt-10 max-w-3xl scroll-mt-24" aria-labelledby="overview-heading">
+          <h2 id="overview-heading" className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">About this product</h2>
+          <p className="mt-3 whitespace-pre-line leading-relaxed text-zinc-600">{product.itemDescription}</p>
+        </section>
+      )}
 
-            <div className="relative overflow-hidden rounded-2xl bg-brand-600 p-6 text-white sm:p-8 lg:col-span-2">
-              <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Why choose {STORE_BRAND}</h3>
-              <ul className="mt-4 space-y-3 text-sm text-white/90">
-                {[
-                  'Energy-efficient, durable, and future-ready',
-                  'Branches and warehouses across the Philippines',
-                  'Competitive B2B pricing through our quote-request system',
-                  'Lighting design and installation services available'
-                ].map(t => (
-                  <li key={t} className="flex gap-2.5">
-                    <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-200" aria-hidden="true" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/quote" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-white underline-offset-4 hover:underline">
-                Start your quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
+      {hasSpecs && (
+        <section id="specs" className="mt-12 scroll-mt-24" aria-labelledby="specs-heading">
+          <h2 id="specs-heading" className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">Specifications</h2>
+          <div className="mt-4 grid items-start gap-x-12 gap-y-8 lg:grid-cols-2">
+            {product.technicalSpecs.map((group, gi) => (
+              <div key={gi}>
+                <h3 className="border-b-2 border-zinc-900 pb-2 text-sm font-bold text-zinc-900">{group.specGroup}</h3>
+                <dl className="divide-y divide-zinc-200">
+                  {group.specs.map((spec, si) => (
+                    <div key={si} className="grid grid-cols-5 gap-4 py-2.5 text-sm">
+                      <dt className="col-span-2 text-zinc-500">{spec.name}</dt>
+                      <dd className="col-span-3 break-words font-medium text-zinc-900">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
           </div>
         </section>
       )}
 
-      {/* Applications */}
       {hasUsage && (
-        <section id="applications" className="mt-12 scroll-mt-24 sm:mt-16" aria-labelledby="applications-heading">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Best for</p>
-          <h2 id="applications-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
-            Where you can use it
-          </h2>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <section id="applications" className="mt-12 scroll-mt-24" aria-labelledby="applications-heading">
+          <h2 id="applications-heading" className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">Where you can use it</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {product.productUsage.map(u => (
-              <li key={u} className="group flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500/40 hover:shadow-lg hover:shadow-brand-900/10">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white">
-                  <Lightbulb className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="text-sm font-semibold leading-snug text-zinc-800">{u}</span>
-              </li>
+              <li key={u} className="rounded-md bg-zinc-100 px-3 py-2 text-sm text-zinc-800">{u}</li>
             ))}
           </ul>
         </section>
@@ -413,7 +346,6 @@ export default async function ProductDetailPage({ params }: Props) {
         <section id="related" className="mt-14 scroll-mt-24 sm:mt-20" aria-labelledby="related-heading">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Keep exploring</p>
               <h2 id="related-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
                 Related products
               </h2>
@@ -439,18 +371,18 @@ export default async function ProductDetailPage({ params }: Props) {
 
       {/* Lead CTA */}
       <section className="mt-14 sm:mt-20" aria-labelledby="product-cta">
-        <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
-          <div className="max-w-3xl">
-            <h2 id="product-cta" className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
+        <div className="flex flex-col gap-6 rounded-xl bg-brand-900 px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 id="product-cta" className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               Planning a project or bulk order?
             </h2>
-            <p className="mt-3 text-zinc-600">
-              Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote
+            <p className="mt-3 text-white/85">
+              Tell us your requirements. Our team can recommend the right lighting, prepare a Dialux design, and send a quote.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link href="/quote" className={btnAmber}>Get a Free Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link href={inquiryHref} className={btnGhostDark}>Inquire to Our Team</Link>
-            </div>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Link href="/quote" className="rounded-md bg-white px-5 py-3 text-center text-sm font-bold text-brand-900 hover:bg-brand-50">Get a free quote</Link>
+            <Link href={inquiryHref} className="rounded-md border border-white/60 px-5 py-3 text-center text-sm font-bold text-white hover:bg-white/10">Inquire to our team</Link>
           </div>
         </div>
       </section>
