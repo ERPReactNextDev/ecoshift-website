@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Leaf } from 'lucide-react'
 
 export const metadata: Metadata = { title: 'Quote Submitted' }
+export const revalidate = 300 // Static page - cache for 5 minutes
 
 interface Props {
   searchParams: Promise<{ ref?: string }>

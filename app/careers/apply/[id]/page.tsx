@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false }
 }
 
+export const revalidate = 300 // Cache for 5 minutes
+
 function toTitleCase(value: string): string {
   return value
     .trim()

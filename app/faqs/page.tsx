@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   twitter
 }
 
+export const revalidate = 3600 // Static page - cache for 1 hour
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

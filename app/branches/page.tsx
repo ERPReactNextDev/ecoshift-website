@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   twitter
 }
 
+export const revalidate = 3600 // Static page - cache for 1 hour
+
 const kindLabel: Record<BranchKind, string> = { office: 'Head office', warehouse: 'Warehouse', branch: 'Branch' }
 
 export default function BranchesPage() {

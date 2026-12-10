@@ -18,7 +18,8 @@ import {
   Briefcase,
   Mail,
   FolderKanban,
-  Users
+  Users,
+  Megaphone
 } from 'lucide-react'
 import { getRolePermissions, type Role } from '@/lib/role-permissions'
 
@@ -59,6 +60,7 @@ const ALL_NAV_GROUPS: NavGroup[] = [
       { label: 'Jobs', href: '/admin/jobs', icon: Briefcase, permissionKey: 'jobs' },
       { label: 'Email Config', href: '/admin/jobs/email-config', icon: Mail, permissionKey: 'emailConfig' },
       { label: 'Projects', href: '/admin/projects', icon: FolderKanban, permissionKey: 'projects' },
+      { label: 'Announcements', href: '/admin/announcements', icon: Megaphone, permissionKey: 'announcements' },
       { label: 'SEO', href: '/admin/seo', icon: SearchCheck, permissionKey: 'seo' }
     ]
   }

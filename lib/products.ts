@@ -8,6 +8,12 @@ export { PROMO_CATEGORY, parsePromoItemCode, isPromoProduct } from './product-ut
 function asText(value: unknown): string {
   if (typeof value === 'string') return value.trim()
   if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+  if (value && typeof value === 'object' && 'name' in value) {
+    return asText((value as any).name)
+  }
+  if (value && typeof value === 'object' && 'title' in value) {
+    return asText((value as any).title)
+  }
   return ''
 }
 
@@ -233,6 +239,7 @@ export async function getAllProducts(): Promise<Product[]> {
 }
 
 // Get minimal product data for search - cached separately
+// This loads only the fields needed for search suggestions, not full product data
 const getProductSearchItemsCached = unstable_cache(
   () => {
     return fetchAllProducts().then(products =>
@@ -251,6 +258,19 @@ const getProductSearchItemsCached = unstable_cache(
 
 export async function getProductSearchItems() {
   return getProductSearchItemsCached()
+}
+
+// Get product data for search by slug (for client-side search results)
+const getProductBySlugForSearchCached = unstable_cache(
+  (slug: string) => {
+    return fetchAllProducts().then(products => products.find(p => p.slug === slug) ?? null)
+  },
+  ['ecoshift-product-by-slug-search'],
+  { revalidate: CATALOG_REVALIDATE }
+)
+
+export async function getProductBySlugForSearch(slug: string): Promise<Product | null> {
+  return getProductBySlugForSearchCached(slug)
 }
 
 function filterAndSortProducts(products: Product[], filters: ProductFilters): ProductsResult {
@@ -389,6 +409,25 @@ export function extractProductCategories(products: Product[]): string[] {
 
 export async function getProductCategories(): Promise<string[]> {
   return extractProductCategoriesCached()
+}
+
+// Get only unique product families without loading all products (for category filter)
+const getProductFamiliesCached = unstable_cache(
+  () => {
+    return fetchAllProducts().then(products => {
+      const families = new Set<string>()
+      for (const p of products) {
+        if (p.productFamily) families.add(p.productFamily)
+      }
+      return Array.from(families).sort()
+    })
+  },
+  ['ecoshift-product-families'],
+  { revalidate: CATALOG_REVALIDATE }
+)
+
+export async function getProductFamilies(): Promise<string[]> {
+  return getProductFamiliesCached()
 }
 
 // Extract the base item code for variant grouping

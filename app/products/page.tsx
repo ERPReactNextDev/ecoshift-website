@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight, SearchX, X } from 'lucide-react'
-import { getAllProducts, getProducts, extractProductCategories, PROMO_CATEGORY, getProductSearchItems, getProductCategories } from '@/lib/products'
+import { getProducts, PROMO_CATEGORY, getProductSearchItems, getProductCategories, getProductFamilies } from '@/lib/products'
 import type { ProductSort } from '@/lib/products'
 import { STORE_BRAND } from '@/lib/store'
 import ProductCard from '@/components/ProductCard'
@@ -72,8 +72,7 @@ export default async function ProductsPage({ searchParams }: Props) {
   const sort: ProductSort = isProductSort(sortParam) ? sortParam : 'name-asc'
   const page = Math.max(1, parseInt(params.page ?? '1', 10) || 1)
 
-  const [everything, searchItems, productCategories] = await Promise.all([
-    getAllProducts(),
+  const [searchItems, productCategories] = await Promise.all([
     getProductSearchItems(),
     getProductCategories()
   ])
