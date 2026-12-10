@@ -142,7 +142,7 @@ export default function AnnouncementsList({ announcements }: Props) {
       <div className="mb-4 flex justify-between items-center">
         <h2 className="text-lg font-semibold">Announcements ({announcements.length})</h2>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger asChild>
+          <DialogTrigger>
             <Button onClick={() => {
               setEditingId(null)
               setFormData({
