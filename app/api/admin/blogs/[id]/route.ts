@@ -1,22 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createSupabaseServerClient } from '@/lib/supabase-server'
 import {
   getBlogPost,
   updateBlogPost,
   deleteBlogPost,
 } from '@/lib/jaries-admin'
+import { requireStaffOrSeo } from '@/lib/require-role'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
-
-async function requireStaff(): Promise<boolean> {
-  const supabase = await createSupabaseServerClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return false
-  const { data: profile } = await supabase
-    .from('profiles').select('role').eq('id', user.id).single()
-  return profile?.role === 'staff' || profile?.role === 'admin'
-}
 
 const NO_STORE = { 'Cache-Control': 'no-store' }
 
@@ -62,7 +53,7 @@ function parsePayload(body: any) {
 }
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!(await requireStaff())) {
+  if (!(await requireStaffOrSeo('blogs'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE })
   }
   const { id } = await params
@@ -77,7 +68,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 }
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!(await requireStaff())) {
+  if (!(await requireStaffOrSeo('blogs'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE })
   }
   const { id } = await params
@@ -98,7 +89,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 }
 
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!(await requireStaff())) {
+  if (!(await requireStaffOrSeo('blogs'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE })
   }
   const { id } = await params

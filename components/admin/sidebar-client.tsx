@@ -17,8 +17,10 @@ import {
   Newspaper,
   Briefcase,
   Mail,
-  FolderKanban
+  FolderKanban,
+  Users
 } from 'lucide-react'
+import { getRolePermissions, type Role } from '@/lib/role-permissions'
 
 interface NavItem {
   label: string
@@ -26,6 +28,7 @@ interface NavItem {
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>
   // Optional: key into the `badges` prop (e.g. pending quotation count)
   badgeKey?: string
+  permissionKey?: keyof ReturnType<typeof getRolePermissions>
 }
 
 interface NavGroup {
@@ -33,38 +36,52 @@ interface NavGroup {
   items: NavItem[]
 }
 
-const NAV_GROUPS: NavGroup[] = [
+const ALL_NAV_GROUPS: NavGroup[] = [
   {
     label: 'Overview',
     items: [
-      { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard }
+      { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard, permissionKey: 'dashboard' },
+      { label: 'Users', href: '/admin/users', icon: Users, permissionKey: 'users' }
     ]
   },
   {
     label: 'Inbox',
     items: [
-      { label: 'Quotations', href: '/admin/quotations', icon: ClipboardList, badgeKey: 'quotations' },
-      { label: 'Contact', href: '/admin/contact-submissions', icon: MessageSquare, badgeKey: 'contact' }
+      { label: 'Quotations', href: '/admin/quotations', icon: ClipboardList, badgeKey: 'quotations', permissionKey: 'quotations' },
+      { label: 'Contact', href: '/admin/contact-submissions', icon: MessageSquare, badgeKey: 'contact', permissionKey: 'contact' }
     ]
   },
   {
     label: 'Website',
     items: [
-      { label: 'Products', href: '/admin/products', icon: Package },
-      { label: 'Blogs', href: '/admin/blogs', icon: Newspaper },
-      { label: 'Jobs', href: '/admin/jobs', icon: Briefcase },
-      { label: 'Email Config', href: '/admin/jobs/email-config', icon: Mail },
-      { label: 'Projects', href: '/admin/projects', icon: FolderKanban },
-      { label: 'SEO', href: '/admin/seo', icon: SearchCheck }
+      { label: 'Products', href: '/admin/products', icon: Package, permissionKey: 'products' },
+      { label: 'Blogs', href: '/admin/blogs', icon: Newspaper, permissionKey: 'blogs' },
+      { label: 'Jobs', href: '/admin/jobs', icon: Briefcase, permissionKey: 'jobs' },
+      { label: 'Email Config', href: '/admin/jobs/email-config', icon: Mail, permissionKey: 'emailConfig' },
+      { label: 'Projects', href: '/admin/projects', icon: FolderKanban, permissionKey: 'projects' },
+      { label: 'SEO', href: '/admin/seo', icon: SearchCheck, permissionKey: 'seo' }
     ]
   }
 ]
+
+function filterNavByRole(role: Role): NavGroup[] {
+  const permissions = getRolePermissions(role)
+  return ALL_NAV_GROUPS
+    .map(group => ({
+      ...group,
+      items: group.items.filter(item =>
+        !item.permissionKey || permissions[item.permissionKey]
+      )
+    }))
+    .filter(group => group.items.length > 0)
+}
 
 const STORAGE_KEY = 'admin-sidebar-collapsed'
 
 interface Props {
   /** Optional counts shown as small badges, e.g. { quotations: 3 } */
   badges?: Record<string, number>
+  role?: Role
 }
 
 function isActive(pathname: string, href: string) {
@@ -77,14 +94,17 @@ function SidebarBody({
   collapsed,
   badges,
   onNavigate,
-  onToggle
+  onToggle,
+  role = 'customer'
 }: {
   collapsed: boolean
   badges?: Record<string, number>
   onNavigate?: () => void
   onToggle?: () => void
+  role?: Role
 }) {
   const pathname = usePathname()
+  const navGroups = filterNavByRole(role)
 
   return (
     <div className="flex h-full flex-col">
@@ -106,7 +126,7 @@ function SidebarBody({
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4" aria-label="Admin">
         <div className="space-y-6">
-          {NAV_GROUPS.map(group => (
+          {navGroups.map(group => (
             <div key={group.label}>
               {collapsed ? (
                 <div className="mx-2 mb-2 border-t border-zinc-200 first:hidden" />
@@ -185,7 +205,7 @@ function SidebarBody({
   )
 }
 
-export function AdminSidebarClient({ badges }: Props) {
+export function AdminSidebarClient({ badges, role = 'customer' }: Props) {
   const pathname = usePathname()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -218,7 +238,7 @@ export function AdminSidebarClient({ badges }: Props) {
           collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
-        <SidebarBody collapsed={collapsed} badges={badges} onToggle={toggle} />
+        <SidebarBody collapsed={collapsed} badges={badges} onToggle={toggle} role={role} />
       </aside>
 
       {/* Mobile: menu button + drawer */}
@@ -241,7 +261,7 @@ export function AdminSidebarClient({ badges }: Props) {
             >
               <X className="h-5 w-5" strokeWidth={1.75} />
             </button>
-            <SidebarBody collapsed={false} badges={badges} onNavigate={() => setMobileOpen(false)} />
+            <SidebarBody collapsed={false} badges={badges} onNavigate={() => setMobileOpen(false)} role={role} />
           </aside>
         </div>
       )}

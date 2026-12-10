@@ -1,21 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createSupabaseServerClient } from '@/lib/supabase-server'
 import { getSEOTaskList, setTaskDone } from '@/lib/seo-tasks'
+import { requireStaffOrSeo } from '@/lib/require-role'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-async function requireStaff(): Promise<boolean> {
-  const supabase = await createSupabaseServerClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return false
-  const { data: profile } = await supabase
-    .from('profiles').select('role').eq('id', user.id).single()
-  return profile?.role === 'staff' || profile?.role === 'admin'
-}
-
 export async function GET() {
-  if (!(await requireStaff())) {
+  if (!(await requireStaffOrSeo('seo'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
   const list = await getSEOTaskList()
@@ -23,7 +14,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  if (!(await requireStaff())) {
+  if (!(await requireStaffOrSeo('seo'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

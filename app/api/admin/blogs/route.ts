@@ -1,27 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createSupabaseServerClient } from '@/lib/supabase-server'
 import {
   listBlogPosts,
   createBlogPost,
   type BlogWritePayload,
 } from '@/lib/jaries-admin'
+import { requireStaffOrSeo } from '@/lib/require-role'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-async function requireStaff(): Promise<boolean> {
-  const supabase = await createSupabaseServerClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return false
-  const { data: profile } = await supabase
-    .from('profiles').select('role').eq('id', user.id).single()
-  return profile?.role === 'staff' || profile?.role === 'admin'
-}
-
 const NO_STORE = { 'Cache-Control': 'no-store' }
 
 export async function GET() {
-  if (!(await requireStaff())) {
+  if (!(await requireStaffOrSeo('blogs'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE })
   }
   try {
@@ -73,7 +64,7 @@ function parsePayload(body: any): BlogWritePayload | string {
 }
 
 export async function POST(request: NextRequest) {
-  if (!(await requireStaff())) {
+  if (!(await requireStaffOrSeo('blogs'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE })
   }
   const body = await request.json().catch(() => null)

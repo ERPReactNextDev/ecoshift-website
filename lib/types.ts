@@ -101,7 +101,7 @@ export interface ContactSubmission {
 export interface Profile {
   id: string
   full_name: string | null
-  role: 'customer' | 'staff' | 'admin'
+  role: 'customer' | 'staff' | 'admin' | 'seo'
   created_at: string
 }
 
@@ -120,12 +120,15 @@ export interface BlogPost {
   excerpt: string
   author: string
   publishedAt: string | null
+  createdAt: string | null
+  updatedAt: string | null
   category: string
   tags: string[]
   coverImage: string | null
   sections: BlogSection[]
   seo: {
     title: string
+    slug: string
     description: string
   }
 }

@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { AdminSidebarClient } from '@/components/admin/sidebar-client'
+import type { Profile } from '@/lib/types'
 
 /**
  * Admin shell — completely isolated from the public website.
@@ -12,6 +14,18 @@ import { AdminSidebarClient } from '@/components/admin/sidebar-client'
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isAuthPage = pathname === '/admin/login' || pathname === '/admin/register' || pathname === '/admin/reset-password'
+  const [profile, setProfile] = useState<Profile | null>(null)
+
+  useEffect(() => {
+    if (isAuthPage) return
+    fetch('/api/admin/me', { cache: 'no-store' })
+      .then(async res => {
+        if (!res.ok) return
+        const data = await res.json()
+        if (data.profile) setProfile(data.profile)
+      })
+      .catch(() => {})
+  }, [isAuthPage])
 
   // Auth pages get a simple centered layout without sidebar
   if (isAuthPage) {
@@ -27,7 +41,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="flex h-screen overflow-hidden bg-zinc-50 font-sans">
       {/* Sidebar */}
-      <AdminSidebarClient />
+      <AdminSidebarClient role={profile?.role ?? 'customer'} />
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
