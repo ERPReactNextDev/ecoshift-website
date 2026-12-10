@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ChevronLeft, ChevronRight, SearchX, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, SearchX, X } from 'lucide-react'
 import { getProducts, PROMO_CATEGORY, getProductSearchItems, getProductCategories, getProductFamilies } from '@/lib/products'
 import type { ProductSort } from '@/lib/products'
-import { STORE_BRAND } from '@/lib/store'
 import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import MobileCategoryFilter from '@/components/MobileCategoryFilter'
@@ -14,7 +13,7 @@ import ProductCategoryOptions, { type ProductCategoryOption } from '@/components
 import ScrollToTopOnCategoryChange from '@/components/ScrollToTopOnCategoryChange'
 import { SITE_URL } from '@/lib/site'
 import { buildSocialMeta } from '@/lib/social-meta'
-import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
+import SortSelect from '@/components/SortSelect'
 
 export const revalidate = 300
 
@@ -108,7 +107,7 @@ export default async function ProductsPage({ searchParams }: Props) {
 
   const hasFilters = Boolean(category || search)
   const pageBtn =
-    'inline-flex h-11 min-w-11 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
+    'inline-flex h-11 min-w-11 items-center justify-center rounded-md px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
 
   const allCategoryItems = productCategories.map(c => ({ label: c, value: c }))
   const allProductsItem = { label: 'All products', value: '' }
@@ -149,11 +148,14 @@ export default async function ProductsPage({ searchParams }: Props) {
         <MobileCategoryFilter activeCategory={category}>{categoryList}</MobileCategoryFilter>
       )}
 
-      <div className="mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
+      <div className="mt-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
         {/* Main column */}
         <div className="min-w-0">
           {/* Result summary + active filters */}
           <div className="flex flex-col gap-3">
+            <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900">
+              {category || 'LED and solar lighting'}
+            </h1>
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
               <div className="flex min-w-0 items-center justify-between gap-2 xl:contents">
                 <p className="min-w-0 truncate text-xs text-zinc-500 sm:text-sm xl:order-1 xl:shrink-0" aria-live="polite">
@@ -165,7 +167,8 @@ export default async function ProductsPage({ searchParams }: Props) {
                   {category && <input type="hidden" name="category" value={category} />}
                   {search && <input type="hidden" name="search" value={search} />}
                   <label htmlFor="sort-products" className="sr-only xl:not-sr-only xl:shrink-0 xl:text-sm xl:font-medium xl:text-zinc-600">Sort by</label>
-                  <select
+                  <SortSelect
+                    key={sort}
                     id="sort-products"
                     name="sort"
                     defaultValue={sort}
@@ -174,17 +177,10 @@ export default async function ProductsPage({ searchParams }: Props) {
                     {SORT_OPTIONS.map(option => (
                       <option key={option.value} value={option.value}>{option.label}</option>
                     ))}
-                  </select>
-                  <button
-                    type="submit"
-                    className="inline-flex h-9 items-center rounded-lg bg-brand-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:h-10 sm:px-4 sm:text-sm"
-                  >
-                    Apply
-                  </button>
+                  </SortSelect>
                 </form>
               </div>
               <section className="min-w-0 xl:order-2 xl:flex-1" aria-label="Product search">
-                <h1 className="sr-only">{STORE_BRAND} LED and solar lighting</h1>
                 <ProductSearchBox
                   formId="products-search-form"
                   category={category}
@@ -220,16 +216,14 @@ export default async function ProductsPage({ searchParams }: Props) {
               ))}
             </ul>
           ) : (
-            <div className="mt-6 flex flex-col items-center rounded-3xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-16 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-zinc-400 shadow-sm">
-                <SearchX className="h-7 w-7" aria-hidden="true" />
-              </span>
+            <div className="mt-6 flex flex-col items-center rounded-lg border border-zinc-200 bg-white px-6 py-16 text-center">
+              <SearchX className="h-8 w-8 text-zinc-400" aria-hidden="true" />
               <p className="mt-4 text-lg font-bold text-zinc-900">No products match your filters</p>
               <p className="mt-1 max-w-sm text-sm text-zinc-500">Try a different keyword, or remove a filter to see more of the catalog</p>
               <Link
                 href="/products"
                 scroll={false}
-                className="mt-6 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white shadow-md shadow-brand-600/20 transition-colors hover:bg-brand-700"
+                className="mt-6 inline-flex min-h-11 items-center rounded-md bg-brand-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
               >
                 Clear filters
               </Link>
@@ -266,7 +260,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                       <Link
                         href={buildUrl({ page: p === 1 ? null : String(p) })}
                         aria-current={page === p ? 'page' : undefined}
-                        className={`${pageBtn} ${page === p ? 'pointer-events-none bg-brand-600 text-white shadow-md shadow-brand-600/20' : 'text-zinc-700 hover:bg-zinc-100'}`}
+                        className={`${pageBtn} ${page === p ? 'pointer-events-none bg-brand-600 text-white' : 'text-zinc-700 hover:bg-zinc-100'}`}
                       >
                         {p}
                       </Link>
@@ -290,10 +284,10 @@ export default async function ProductsPage({ searchParams }: Props) {
           )}
         </div>
 
-        {/* Desktop: filter sidebar on the RIGHT. Scrolls on its own. */}
+        {/* Desktop: filter sidebar on the LEFT. Scrolls on its own. */}
         {productCategories.length > 0 && (
-          <aside className="hidden lg:block" aria-label="Product filters">
-            <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-3">
+          <aside className="hidden lg:order-first lg:block" aria-label="Product filters">
+            <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-lg border border-zinc-200 bg-white p-3">
               {productCategories.length > 0 && (
                 <ProductCategoryOptions
                   items={categoryOptions}
@@ -308,14 +302,14 @@ export default async function ProductsPage({ searchParams }: Props) {
 
       {/* Lead CTA */}
       <section className="mt-14 sm:mt-20" aria-labelledby="catalog-cta">
-        <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-5 py-10 text-center sm:px-10 sm:py-14">
-          <div className="mx-auto max-w-2xl">
-            <h2 id="catalog-cta" className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">Can&rsquo;t find what you need?</h2>
-            <p className="mt-3 text-zinc-600">Tell us about your project. Our team can recommend the right LED or solar lighting and prepare a quote</p>
-            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/contact" className={btnAmber}>Inquire to Our Team <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link href="/quote" className={btnGhostDark}>View My Quote</Link>
-            </div>
+        <div className="flex flex-col gap-6 rounded-xl bg-brand-900 px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 id="catalog-cta" className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Can&rsquo;t find what you need?</h2>
+            <p className="mt-3 text-white/85">Tell us about your project. Our team can recommend the right LED or solar lighting and prepare a quote.</p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Link href="/contact" className="rounded-md bg-white px-5 py-3 text-center text-sm font-bold text-brand-900 hover:bg-brand-50">Inquire to our team</Link>
+            <Link href="/quote" className="rounded-md border border-white/60 px-5 py-3 text-center text-sm font-bold text-white hover:bg-white/10">View my quote</Link>
           </div>
         </div>
       </section>
@@ -330,7 +324,7 @@ function FilterChip({ label, href }: { label: string; href: string }) {
       href={href}
       scroll={false}
       aria-label={`Remove filter ${label}`}
-      className="inline-flex min-h-9 max-w-[14rem] items-center gap-1.5 rounded-full bg-brand-50 px-3 text-sm font-medium capitalize text-brand-800 transition-colors hover:bg-brand-100"
+      className="inline-flex min-h-9 max-w-[14rem] items-center gap-1.5 rounded-md bg-brand-50 px-3 text-sm font-medium capitalize text-brand-800 transition-colors hover:bg-brand-100"
     >
       <span className="truncate">{label.toLowerCase()}</span>
       <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

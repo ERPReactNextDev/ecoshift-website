@@ -32,7 +32,7 @@ export default function TermsPage() {
         compact
       />
 
-      <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10">
+      <div className="mt-10 w-full rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10">
         <div className="prose prose-zinc max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-h2:mt-10 prose-h2:text-2xl first:prose-h2:mt-0 prose-a:text-brand-700 prose-li:marker:text-brand-600">
           <p>These Terms and Conditions outline the rules and regulations for the use of Ecoshift Corporation&rsquo;s website, located at <a href="https://www.ecoshiftcorp.com/">https://www.ecoshiftcorp.com</a>. By accessing or using our website, you agree to be bound by these Terms. If you do not agree, please discontinue use of the site.</p>
           <h2>Definitions</h2>

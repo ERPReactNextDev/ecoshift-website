@@ -32,7 +32,7 @@ export default function WarrantyPage() {
         compact
       />
 
-      <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10">
+      <div className="mt-10 w-full rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10">
         <div className="prose prose-zinc max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-h2:mt-10 prose-h2:text-2xl first:prose-h2:mt-0 prose-a:text-brand-700 prose-li:marker:text-brand-600">
           <p>Ecoshift Corporation, Suite 405, J&amp;L Building, 251 EDSA Greenhills, Mandaluyong (&ldquo;Ecoshift&rdquo;), warrants that all Optilux/Elune Series Products purchased at regular price are covered by this Warranty.</p>
           <p><strong>Note:</strong> Products purchased under promotions, discounts, or special sale events are not eligible for Warranty coverage.</p>
