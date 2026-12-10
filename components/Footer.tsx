@@ -13,14 +13,11 @@ const COMPANY = [
   { label: 'Our Branches', href: '/branches' },
   { label: 'Careers',      href: '/careers' },
   { label: 'Contact',      href: '/contact' },
-  { label: 'Privacy',      href: '/privacy' },
-  { label: 'Warranty',     href: '/warranty' },
-  { label: 'Terms',        href: '/terms' },
   { label: 'FAQs',         href: '/faqs' },
 ]
 
 // Plain text column heading (no decorative line).
-const headingClass = 'mb-4 text-xs font-bold uppercase tracking-[0.18em] text-zinc-500'
+const headingClass = 'mb-4 text-sm font-bold text-zinc-900'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -29,7 +26,7 @@ export default function Footer() {
     <footer className="border-t border-rule bg-paper text-zinc-600">
 
       {/* ── Main grid ── */}
-      <div className="container grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-12">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-12">
 
         {/* Brand block */}
         <div className="col-span-2 md:col-span-4">
@@ -117,10 +114,16 @@ export default function Footer() {
             <a href="mailto:customerservice@ecoshiftcorp.com" className="block text-zinc-600 transition-colors hover:text-brand-700">
               customerservice@ecoshiftcorp.com
             </a>
-            <a href="tel:+63282504718" className="block text-zinc-600 transition-colors hover:text-brand-700">
-              Landline: (02) 8250-4718 <br/>
-              Mobile: 0917 115 8240 / 0917 888 0722/ 0917 888 1495
-            </a>
+            <p>
+              Landline: <a href="tel:+63282504718" className="hover:text-brand-700">(02) 8250-4718</a>
+            </p>
+            <ul className="space-y-1">
+              {['0917 115 8240', '0917 888 0722', '0917 888 1495'].map(n => (
+                <li key={n}>
+                  Mobile: <a href={`tel:+63${n.slice(1).replace(/ /g, '')}`} className="hover:text-brand-700">{n}</a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* CTA block */}
@@ -137,15 +140,12 @@ export default function Footer() {
 
       {/* ── Bottom bar ── */}
       <div className="border-t border-rule">
-        <div className="container flex flex-col gap-1.5 py-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-1.5 py-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {year} Ecoshift Corporation. All rights reserved</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <Link href="/privacy" className="transition-colors hover:text-zinc-600">Privacy Policy</Link>
-            <span aria-hidden="true">·</span>
             <Link href="/warranty" className="transition-colors hover:text-zinc-600">Warranty Policy</Link>
-            <span aria-hidden="true">·</span>
             <Link href="/terms" className="transition-colors hover:text-zinc-600">Terms &amp; Conditions</Link>
-            <span aria-hidden="true">·</span>
             <span>Made in the Philippines</span>
           </div>
         </div>

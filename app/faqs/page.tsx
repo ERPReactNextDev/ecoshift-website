@@ -41,7 +41,7 @@ const faqSchema = {
       name: 'How can we order your products?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'For wholesale purchases, contact us at +0917 888 1495, +0927 562 4371, +0917 888 0722, or email us. For retail orders, shop on our official online store at eshome.ph.'
+        text: 'For wholesale purchases, contact us at 0917 888 1495, 0927 562 4371, 0917 888 0722, or email us. For retail orders, shop on our official online store at eshome.ph.'
       }
     },
     {
@@ -115,11 +115,11 @@ export default function FaqsPage() {
         compact
       />
 
-      <div className="mx-auto mt-10 max-w-3xl space-y-8">
+      <div className="mt-10 space-y-10">
         {/* Branch and Location */}
-        <section aria-labelledby="faq-branches">
+        <section aria-labelledby="faq-branches" className="grid gap-3 border-t border-zinc-200 pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
           <h2 id="faq-branches" className="text-lg font-extrabold tracking-tight text-zinc-900">Branch and Location</h2>
-          <div className="mt-3 rounded-3xl border border-zinc-200 bg-white px-5 sm:px-7">
+          <div className="rounded-xl border border-zinc-200 bg-white px-5 sm:px-7">
             <FaqItem question="Do you have other branches? Where is your main office located?">
               <p>
                 Yes! Our main office is located at Unit 405, J &amp; L Building 251 EDSA Greenhills, Mandaluyong,
@@ -138,15 +138,15 @@ export default function FaqsPage() {
         </section>
 
         {/* Order and Promos */}
-        <section aria-labelledby="faq-orders">
+        <section aria-labelledby="faq-orders" className="grid gap-3 border-t border-zinc-200 pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
           <h2 id="faq-orders" className="text-lg font-extrabold tracking-tight text-zinc-900">Order and Promos</h2>
-          <div className="mt-3 rounded-3xl border border-zinc-200 bg-white px-5 sm:px-7">
+          <div className="rounded-xl border border-zinc-200 bg-white px-5 sm:px-7">
             <FaqItem question="How can we order your products?">
               <p>
                 For wholesale purchases, you can contact us at{' '}
-                <a href="tel:+639178881495" className="font-semibold text-brand-700 hover:underline">+0917 888 1495</a>,{' '}
-                <a href="tel:+639275624371" className="font-semibold text-brand-700 hover:underline">+0927 562 4371</a>,{' '}
-                <a href="tel:+639178880722" className="font-semibold text-brand-700 hover:underline">+0917 888 0722</a>, or{' '}
+                <a href="tel:+639178881495" className="font-semibold text-brand-700 hover:underline">0917 888 1495</a>,{' '}
+                <a href="tel:+639275624371" className="font-semibold text-brand-700 hover:underline">0927 562 4371</a>,{' '}
+                <a href="tel:+639178880722" className="font-semibold text-brand-700 hover:underline">0917 888 0722</a>, or{' '}
                 <a href={`mailto:${CONTACT.email}`} className="font-semibold text-brand-700 hover:underline">{CONTACT.email}</a>.
               </p>
               <p className="mt-2">
@@ -170,9 +170,9 @@ export default function FaqsPage() {
         </section>
 
         {/* Project and Services */}
-        <section aria-labelledby="faq-services">
+        <section aria-labelledby="faq-services" className="grid gap-3 border-t border-zinc-200 pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
           <h2 id="faq-services" className="text-lg font-extrabold tracking-tight text-zinc-900">Project and Services</h2>
-          <div className="mt-3 rounded-3xl border border-zinc-200 bg-white px-5 sm:px-7">
+          <div className="rounded-xl border border-zinc-200 bg-white px-5 sm:px-7">
             <FaqItem question="How can we contact you if we want to work with you on a lighting project?">
               <p>
                 You may reach us through our{' '}
@@ -190,22 +190,14 @@ export default function FaqsPage() {
         </section>
 
         {/* Still need help? */}
-        <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-6 py-8 text-center sm:px-10">
-          <h2 className="text-xl font-extrabold tracking-tight text-zinc-900">Still have questions?</h2>
-          <p className="mt-2 text-sm text-zinc-600">Our team is happy to help with your lighting needs</p>
-          <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/contact"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white shadow-md shadow-brand-600/20 transition-colors hover:bg-brand-700"
-            >
-              Contact Us
-            </Link>
-            <Link
-              href="/quote"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-300 bg-white px-6 text-sm font-semibold text-zinc-800 transition-colors hover:border-brand-500 hover:text-brand-700"
-            >
-              Get a Free Quote
-            </Link>
+        <div className="flex flex-col gap-6 rounded-xl bg-brand-900 px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-white">Still have questions?</h2>
+            <p className="mt-2 text-white/85">Our team is happy to help with your lighting needs.</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/contact" className="rounded-md bg-white px-5 py-3 text-center text-sm font-bold text-brand-900 hover:bg-brand-50">Contact us</Link>
+            <Link href="/quote" className="rounded-md border border-white/60 px-5 py-3 text-center text-sm font-bold text-white hover:bg-white/10">Get a free quote</Link>
           </div>
         </div>
       </div>
