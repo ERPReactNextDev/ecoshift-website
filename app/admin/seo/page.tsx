@@ -436,6 +436,14 @@ export default async function AdminSEOPage({ searchParams }: Props) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="XML sitemap and robots.txt" description="Helps search engines find and crawl every page. Products and blog posts are added automatically.">
+          <div className="mb-3 flex flex-wrap gap-2">
+            <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+              Sitemap auto-generated
+            </span>
+            <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+              Robots.txt auto-generated
+            </span>
+          </div>
           <div className="flex flex-wrap gap-3">
             <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className={linkBtn}>View sitemap.xml</a>
             <a href="/robots.txt" target="_blank" rel="noopener noreferrer" className={linkBtn}>View robots.txt</a>
@@ -468,6 +476,15 @@ export default async function AdminSEOPage({ searchParams }: Props) {
           </>
         }
       >
+        <div className="mb-3">
+          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+            process.env.INDEXNOW_KEY
+              ? 'bg-emerald-50 text-emerald-700'
+              : 'bg-amber-50 text-amber-700'
+          }`}>
+            {process.env.INDEXNOW_KEY ? 'INDEXNOW_KEY configured' : 'INDEXNOW_KEY not set'}
+          </span>
+        </div>
         {url ? <IndexNowButton url={url} /> : (
           <p className="text-sm text-zinc-500">Analyze a page in the Page analysis tab to ping it.</p>
         )}

@@ -25,15 +25,30 @@ async function loadBlogPosts(): Promise<BlogPost[]> {
 
   if (error) throw new Error(`Failed to load blogs: ${error.message}`)
 
-  const posts: BlogPost[] = []
-  for (const blog of blogs || []) {
-    const { data: sections } = await supabaseAdmin
-      .from('blog_sections')
-      .select('id, section_id, type, title, description, image_url, sort_order')
-      .eq('blog_id', blog.id)
-      .order('sort_order', { ascending: true })
+  if (!blogs || blogs.length === 0) return []
 
-    const firstParagraph = (sections || []).find(s => s.type === 'paragraph' && s.description)
+  // Fetch all sections in a single query
+  const blogIds = blogs.map(b => b.id)
+  const { data: allSections } = await supabaseAdmin
+    .from('blog_sections')
+    .select('id, section_id, type, title, description, image_url, sort_order, blog_id')
+    .in('blog_id', blogIds)
+    .order('sort_order', { ascending: true })
+
+  // Group sections by blog_id
+  const sectionsByBlogId = new Map<string, any[]>()
+  for (const section of allSections || []) {
+    if (!sectionsByBlogId.has(section.blog_id)) {
+      sectionsByBlogId.set(section.blog_id, [])
+    }
+    sectionsByBlogId.get(section.blog_id)!.push(section)
+  }
+
+  const posts: BlogPost[] = []
+  for (const blog of blogs) {
+    const sections = sectionsByBlogId.get(blog.id) || []
+
+    const firstParagraph = sections.find(s => s.type === 'paragraph' && s.description)
     const excerptText = (firstParagraph?.description || '').replace(/\s+/g, ' ').trim()
     const excerpt = excerptText.length > 160 ? `${excerptText.slice(0, 157).trimEnd()}…` : excerptText
 
@@ -49,7 +64,7 @@ async function loadBlogPosts(): Promise<BlogPost[]> {
       createdAt: blog.created_at,
       updatedAt: blog.updated_at,
       coverImage: blog.cover_image,
-      sections: (sections || []).map(s => ({
+      sections: sections.map(s => ({
         id: s.section_id || s.id,
         type: s.type === 'image-detail' ? 'image-detail' : 'paragraph',
         title: s.title || undefined,

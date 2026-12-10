@@ -11,7 +11,7 @@ function AdminLoginForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(searchParams.get('error') === 'unauthorized' ? 'Your account does not have staff or admin access' : '')
+  const [error, setError] = useState(searchParams.get('error') === 'unauthorized' ? 'Your account does not have admin access' : '')
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -21,7 +21,17 @@ function AdminLoginForm() {
       const supabase = createSupabaseBrowserClient()
       const { data, error: authErr } = await supabase.auth.signInWithPassword({ email, password })
       if (authErr || !data.session) { setError(authErr?.message ?? 'Login failed'); return }
-      router.push('/admin/quotations')
+
+      // Check user role to determine redirect
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', data.session.user.id)
+        .single()
+
+      const role = profile?.role || 'customer'
+      const redirectPath = role === 'seo' ? '/admin/dashboard' : '/admin/quotations'
+      router.push(redirectPath)
       router.refresh()
     } catch { setError('Login failed. Please try again') }
     finally { setLoading(false) }
@@ -37,7 +47,7 @@ function AdminLoginForm() {
       </div>
       <div className="bg-white rounded-2xl shadow-sm border border-zinc-200 p-6">
         <h1 className="text-xl font-bold text-zinc-900 mb-1">Admin Login</h1>
-        <p className="text-sm text-zinc-500 mb-6">Sign in to manage quotation requests</p>
+        <p className="text-sm text-zinc-500 mb-6">Sign in to manage the website</p>
         {error && <div className="mb-4 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700" role="alert">{error}</div>}
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">

@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   twitter
 }
 
+export const revalidate = 60
+
 function toTitleCase(value: string): string {
   return value
     .trim()

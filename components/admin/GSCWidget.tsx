@@ -6,24 +6,24 @@ interface GSCWidgetProps {
   data: {
     dateRangeStart: string
     dateRangeEnd: string
-    impressions: number
-    clicks: number
-    ctr: number
-    avgPosition: number
+    impressions: number | undefined
+    clicks: number | undefined
+    ctr: number | undefined
+    avgPosition: number | undefined
     topPages: Array<{
       url: string
-      clicks: number
-      impressions: number
-      ctr: number
-      avgPosition: number
-    }>
+      clicks: number | undefined
+      impressions: number | undefined
+      ctr: number | undefined
+      avgPosition: number | undefined
+    }> | undefined
     topQueries: Array<{
       query: string
-      clicks: number
-      impressions: number
-      ctr: number
-      avgPosition: number
-    }>
+      clicks: number | undefined
+      impressions: number | undefined
+      ctr: number | undefined
+      avgPosition: number | undefined
+    }> | undefined
     cached: boolean
   } | null
   connected: boolean
@@ -35,8 +35,18 @@ interface GSCWidgetProps {
 export function GSCWidget({ data, connected, onConnect, onRefresh, loading }: GSCWidgetProps) {
   const [days, setDays] = useState(28)
 
-  const formatNumber = (n: number) => new Intl.NumberFormat('en-US').format(n)
-  const formatPercent = (n: number) => n.toFixed(2) + '%'
+  const formatNumber = (n: number | undefined | null) => {
+    if (n === undefined || n === null) return '0'
+    return new Intl.NumberFormat('en-US').format(n)
+  }
+  const formatPercent = (n: number | undefined | null) => {
+    if (n === undefined || n === null) return '0.00%'
+    return n.toFixed(2) + '%'
+  }
+  const formatPosition = (n: number | undefined | null) => {
+    if (n === undefined || n === null) return '0.0'
+    return n.toFixed(2)
+  }
 
   if (!connected) {
     return (
@@ -88,7 +98,7 @@ export function GSCWidget({ data, connected, onConnect, onRefresh, loading }: GS
                 { label: 'Impressions', value: formatNumber(data.impressions) },
                 { label: 'Clicks', value: formatNumber(data.clicks) },
                 { label: 'Avg CTR', value: formatPercent(data.ctr) },
-                { label: 'Avg Position', value: data.avgPosition.toFixed(2) }
+                { label: 'Avg Position', value: formatPosition(data.avgPosition) }
               ].map((stat) => (
                 <div key={stat.label} className="bg-zinc-50 rounded-xl p-4 border border-zinc-100">
                   <div className="text-sm text-zinc-500">{stat.label}</div>
@@ -109,7 +119,7 @@ export function GSCWidget({ data, connected, onConnect, onRefresh, loading }: GS
       </div>
 
       {/* Top pages */}
-      {data && data.topPages.length > 0 && (
+      {data && data.topPages && data.topPages.length > 0 && (
         <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6">
           <h3 className="text-sm font-semibold text-zinc-900 mb-4">Top 5 Pages</h3>
           <div className="space-y-2">
@@ -117,10 +127,10 @@ export function GSCWidget({ data, connected, onConnect, onRefresh, loading }: GS
               <div key={idx} className="flex items-center justify-between text-sm border-b border-zinc-100 pb-2 last:border-0">
                 <span className="text-zinc-600 truncate flex-1">{page.url}</span>
                 <div className="flex gap-4 ml-4 text-zinc-900">
-                  <span className="w-16 text-right">{page.clicks}</span>
+                  <span className="w-16 text-right">{formatNumber(page.clicks)}</span>
                   <span className="w-16 text-right">{formatNumber(page.impressions)}</span>
                   <span className="w-16 text-right">{formatPercent(page.ctr)}</span>
-                  <span className="w-16 text-right">{page.avgPosition.toFixed(1)}</span>
+                  <span className="w-16 text-right">{formatPosition(page.avgPosition)}</span>
                 </div>
               </div>
             ))}
@@ -129,7 +139,7 @@ export function GSCWidget({ data, connected, onConnect, onRefresh, loading }: GS
       )}
 
       {/* Top queries */}
-      {data && data.topQueries.length > 0 && (
+      {data && data.topQueries && data.topQueries.length > 0 && (
         <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6">
           <h3 className="text-sm font-semibold text-zinc-900 mb-4">Top 5 Queries</h3>
           <div className="space-y-2">
@@ -137,10 +147,10 @@ export function GSCWidget({ data, connected, onConnect, onRefresh, loading }: GS
               <div key={idx} className="flex items-center justify-between text-sm border-b border-zinc-100 pb-2 last:border-0">
                 <span className="text-zinc-600 truncate flex-1">{query.query}</span>
                 <div className="flex gap-4 ml-4 text-zinc-900">
-                  <span className="w-16 text-right">{query.clicks}</span>
+                  <span className="w-16 text-right">{formatNumber(query.clicks)}</span>
                   <span className="w-16 text-right">{formatNumber(query.impressions)}</span>
                   <span className="w-16 text-right">{formatPercent(query.ctr)}</span>
-                  <span className="w-16 text-right">{query.avgPosition.toFixed(1)}</span>
+                  <span className="w-16 text-right">{formatPosition(query.avgPosition)}</span>
                 </div>
               </div>
             ))}

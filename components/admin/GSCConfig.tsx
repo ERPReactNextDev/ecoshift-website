@@ -9,12 +9,20 @@ interface GSCConfigProps {
 export function GSCConfig({ onSuccess }: GSCConfigProps) {
   const [clientId, setClientId] = useState('')
   const [clientSecret, setClientSecret] = useState('')
-  const [siteUrl, setSiteUrl] = useState('sc-domain:ecoshift-corporation.vercel.app')
+  const [siteUrl, setSiteUrl] = useState('')
   const [configured, setConfigured] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [envSiteUrl, setEnvSiteUrl] = useState('')
 
   useEffect(() => {
+    // Auto-fetch site URL from env var
+    const url = process.env.NEXT_PUBLIC_SITE_URL || ''
+    setEnvSiteUrl(url)
+    if (url && !siteUrl) {
+      setSiteUrl(`sc-domain:${url.replace(/^https?:\/\//, '').replace(/\/$/, '')}`)
+    }
+
     // Check if already configured
     fetch('/api/admin/gsc/config')
       .then(res => res.json())
@@ -144,6 +152,11 @@ export function GSCConfig({ onSuccess }: GSCConfigProps) {
             />
             <p className="text-xs text-zinc-500">
               Format: sc-domain:your-domain.com or https://your-domain.com
+              {envSiteUrl && (
+                <span className="block mt-1 text-brand-600">
+                  Auto-detected from NEXT_PUBLIC_SITE_URL: {envSiteUrl}
+                </span>
+              )}
             </p>
           </div>
 

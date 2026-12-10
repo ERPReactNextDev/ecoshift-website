@@ -11,7 +11,7 @@ import {
   Phone,
   Wrench,
 } from 'lucide-react'
-import { getProductBySlug, getRelatedProducts } from '@/lib/products'
+import { getProductBySlug, getRelatedProducts, getProductVariants, extractVariantBase } from '@/lib/products'
 import { SITE_URL } from '@/lib/site'
 import { STORE_BRAND, ECOSHIFT_PATTERN } from '@/lib/store'
 import { CONTACT } from '@/lib/branches'
@@ -25,6 +25,8 @@ import { productEntity } from '@/lib/schema-framework'
 import { buildSocialMeta } from '@/lib/social-meta'
 
 const siteUrl = SITE_URL
+
+export const revalidate = 300
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -75,6 +77,7 @@ export default async function ProductDetailPage({ params }: Props) {
   if (!product) notFound()
 
   const relatedProducts = await getRelatedProducts(product.productFamily, product.id, 4)
+  const variants = await getProductVariants(product.itemCode, product.id)
 
   const allImages = collectImages(product)
   const hasPrice = product.regularPrice > 0
@@ -90,6 +93,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const hasUsage = product.productUsage.length > 0
   const hasSpecs = product.technicalSpecs.length > 0
   const hasRelated = relatedProducts.length > 0
+  const hasVariants = variants.length > 0
 
   const sections = [
     hasOverview && { id: 'overview', label: 'Overview' },
@@ -152,6 +156,39 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="inline-flex w-fit max-w-full items-baseline gap-2 bg-brand-600 px-4 py-3 text-white">
                 <span className="shrink-0 text-xs font-bold uppercase tracking-[0.12em] text-white">Item code:</span>
                 <span className="truncate font-mono text-sm font-bold tracking-wide text-white">{ecoCode}</span>
+              </div>
+            )}
+
+            {/* Variant selector */}
+            {hasVariants && (
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Options:</span>
+                <div className="flex flex-wrap gap-2">
+                  {variants.map(v => {
+                    const variantCode = Object.entries(v.itemCodes).find(([b]) => ECOSHIFT_PATTERN.test(b))?.[1] || v.itemCode
+                    // Extract wattage (e.g., 30W) and color (e.g., DL, WW) from item code
+                    const wattageMatch = variantCode.match(/(\d+)W/i)
+                    const wattage = wattageMatch ? `${wattageMatch[1]}W` : ''
+                    const colorMatch = variantCode.match(/-(DL|WW|NW|RGB)/i)
+                    const colorMap: Record<string, string> = { DL: 'Daylight', WW: 'Warm White', NW: 'Natural White', RGB: 'RGB' }
+                    const color = colorMatch ? colorMap[colorMatch[1].toUpperCase()] || colorMatch[1] : ''
+                    const label = [wattage, color].filter(Boolean).join(' ') || variantCode
+                    const isActive = v.id === product.id
+                    return (
+                      <Link
+                        key={v.id}
+                        href={`/products/${v.slug}`}
+                        className={`inline-flex items-center rounded-md px-4 py-2 text-xs font-semibold transition-colors ${
+                          isActive
+                            ? 'bg-brand-600 text-white shadow-md'
+                            : 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700'
+                        }`}
+                      >
+                        {label}
+                      </Link>
+                    )
+                  })}
+                </div>
               </div>
             )}
 
@@ -269,6 +306,51 @@ export default async function ProductDetailPage({ params }: Props) {
             ))}
           </ul>
         </nav>
+      )}
+
+      {/* Variants */}
+      {hasVariants && (
+        <section id="variants" className="mt-12 scroll-mt-24 sm:mt-16" aria-labelledby="variants-heading">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Variants</p>
+          <h2 id="variants-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
+            Available wattages and colors
+          </h2>
+          <p className="mt-2 text-sm text-zinc-600">
+            This product is available in different specifications. Choose the one that fits your needs.
+          </p>
+          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {variants.map(v => (
+              <li key={v.id}>
+                <Link
+                  href={`/products/${v.slug}`}
+                  className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500/40 hover:shadow-lg hover:shadow-brand-900/10"
+                >
+                  {v.mainImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={v.mainImage}
+                      alt={v.name}
+                      className="h-16 w-16 shrink-0 rounded-lg object-cover bg-zinc-100"
+                    />
+                  ) : (
+                    <div className="h-16 w-16 shrink-0 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-400">
+                      —
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-zinc-900 group-hover:text-brand-700 transition-colors">
+                      {v.name}
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-zinc-500">
+                      {Object.entries(v.itemCodes).find(([b]) => ECOSHIFT_PATTERN.test(b))?.[1] || v.itemCode}
+                    </p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-brand-600 transition-colors" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {/* Overview */}

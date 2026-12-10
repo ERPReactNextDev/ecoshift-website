@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   twitter
 }
 
+export const revalidate = 300
+
 const perks = [
   { title: 'Quote in 30 minutes', text: 'Build a request and we send pricing' },
   { title: 'Nationwide branches', text: 'Luzon, Visayas, and Mindanao' },

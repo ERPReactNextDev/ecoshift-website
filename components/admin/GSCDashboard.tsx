@@ -6,12 +6,12 @@ import { GSCWidget } from './GSCWidget'
 interface GSCData {
   dateRangeStart: string
   dateRangeEnd: string
-  impressions: number
-  clicks: number
-  ctr: number
-  avgPosition: number
-  topPages: any[]
-  topQueries: any[]
+  impressions: number | undefined
+  clicks: number | undefined
+  ctr: number | undefined
+  avgPosition: number | undefined
+  topPages: any[] | undefined
+  topQueries: any[] | undefined
   cached: boolean
 }
 

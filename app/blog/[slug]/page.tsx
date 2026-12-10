@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, CalendarDays, Leaf, UserRound } from 'lucide-react'
+import { unstable_cache } from 'next/cache'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import SchemaGraph from '@/components/SchemaGraph'
 import { articleEntity } from '@/lib/schema-framework'
@@ -13,20 +14,46 @@ import { supabaseAdmin } from '@/lib/supabase-server'
 
 const siteUrl = SITE_URL
 
+export const revalidate = 300
+
 interface Props { params: Promise<{ slug: string }> }
+
+const getBlogWithSectionsCached = unstable_cache(
+  (slug: string) => {
+    return (async () => {
+      const { data: blog } = await supabaseAdmin
+        .from('blogs')
+        .select('id, title, slug, category, author, published_at, cover_image, seo_title, seo_description')
+        .eq('slug', slug)
+        .eq('is_published', true)
+        .single()
+
+      if (!blog) return null
+
+      const { data: sections } = await supabaseAdmin
+        .from('blog_sections')
+        .select('section_id, type, title, description, image_url, sort_order')
+        .eq('blog_id', blog.id)
+        .order('sort_order', { ascending: true })
+
+      return { blog, sections: sections || [] }
+    })()
+  },
+  ['ecoshift-blog-post'],
+  { revalidate: 300 }
+)
+
+async function getBlogWithSections(slug: string) {
+  return getBlogWithSectionsCached(slug)
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  const result = await getBlogWithSections(slug)
 
-  const { data: blog } = await supabaseAdmin
-    .from('blogs')
-    .select('title, seo_title, seo_description, cover_image, published_at, author')
-    .eq('slug', slug)
-    .eq('is_published', true)
-    .single()
+  if (!result) return {}
 
-  if (!blog) return {}
-
+  const { blog } = result
   const title = blog.seo_title || blog.title
   const description = blog.seo_description || ''
   const { openGraph, twitter } = buildSocialMeta({
@@ -56,21 +83,11 @@ function formatDate(iso: string | null) {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
+  const result = await getBlogWithSections(slug)
 
-  const { data: blog, error } = await supabaseAdmin
-    .from('blogs')
-    .select('id, title, slug, category, author, published_at, cover_image')
-    .eq('slug', slug)
-    .eq('is_published', true)
-    .single()
+  if (!result) notFound()
 
-  if (error || !blog) notFound()
-
-  const { data: sections } = await supabaseAdmin
-    .from('blog_sections')
-    .select('section_id, type, title, description, image_url, sort_order')
-    .eq('blog_id', blog.id)
-    .order('sort_order', { ascending: true })
+  const { blog, sections } = result
 
   const blogBreadcrumbs = [
     { label: 'Home', href: '/' },

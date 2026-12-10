@@ -232,19 +232,40 @@ export async function getAllProducts(): Promise<Product[]> {
   return fetchAllProducts()
 }
 
-export async function getProducts(filters: ProductFilters = {}): Promise<ProductsResult> {
+// Get minimal product data for search - cached separately
+const getProductSearchItemsCached = unstable_cache(
+  () => {
+    return fetchAllProducts().then(products =>
+      products.map(product => ({
+        name: product.name,
+        slug: product.slug,
+        itemCode: product.itemCode,
+        productFamily: product.productFamily,
+        image: product.mainImage
+      }))
+    )
+  },
+  ['ecoshift-product-search-items'],
+  { revalidate: CATALOG_REVALIDATE }
+)
+
+export async function getProductSearchItems() {
+  return getProductSearchItemsCached()
+}
+
+function filterAndSortProducts(products: Product[], filters: ProductFilters): ProductsResult {
   const { productFamily, search, sort = 'name-asc', page = 1, perPage = 24 } = filters
-  let products = [...await fetchAllProducts()]
+  let filtered = [...products]
 
   if (productFamily?.toLowerCase() === PROMO_CATEGORY) {
-    products = products.filter(isPromoProduct)
+    filtered = filtered.filter(isPromoProduct)
   } else if (productFamily) {
-    products = products.filter(p => p.productFamily === productFamily)
+    filtered = filtered.filter(p => p.productFamily === productFamily)
   }
   if (search) {
     const term = search.trim().toLowerCase()
     const codeTerm = term.replace(/[^a-z0-9]/g, '')
-    products = products.filter(p => {
+    filtered = filtered.filter(p => {
       const ecoshiftItemCode = (p.itemCodes?.ECOSHIFT || p.itemCode).trim().toLowerCase()
       const normalizedItemCode = ecoshiftItemCode.replace(/[^a-z0-9]/g, '')
       return (
@@ -258,7 +279,7 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Product
     })
   }
 
-  products.sort((a, b) => {
+  filtered.sort((a, b) => {
     switch (sort) {
       case 'name-desc':
         return b.name.localeCompare(a.name)
@@ -275,44 +296,132 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Product
         return a.name.localeCompare(b.name)
     }
   })
-  const total = products.length
+  const total = filtered.length
   const start = (page - 1) * perPage
-  return { products: products.slice(start, start + perPage), total }
+  return { products: filtered.slice(start, start + perPage), total }
 }
+
+const getProductsCached = unstable_cache(
+  (filters: ProductFilters) => {
+    return fetchAllProducts().then(products => filterAndSortProducts(products, filters))
+  },
+  ['ecoshift-products-filtered'],
+  { revalidate: CATALOG_REVALIDATE }
+)
+
+export async function getProducts(filters: ProductFilters = {}): Promise<ProductsResult> {
+  return getProductsCached(filters)
+}
+
+const getProductBySlugCached = unstable_cache(
+  (slug: string) => {
+    return fetchAllProducts().then(products => products.find(p => p.slug === slug) ?? null)
+  },
+  ['ecoshift-product-by-slug'],
+  { revalidate: CATALOG_REVALIDATE }
+)
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  const products = await fetchAllProducts()
-  return products.find(p => p.slug === slug) ?? null
+  return getProductBySlugCached(slug)
 }
 
+const getFeaturedProductsCached = unstable_cache(
+  (limit = 8) => {
+    return fetchAllProducts().then(products =>
+      products
+        .filter(p => p.mainImage && p.name.toLowerCase() !== 'test')
+        .sort((a, b) => {
+          const da = a.createdAt ? new Date(a.createdAt).getTime() : 0
+          const db = b.createdAt ? new Date(b.createdAt).getTime() : 0
+          return db - da
+        })
+        .slice(0, limit)
+    )
+  },
+  ['ecoshift-featured-products'],
+  { revalidate: CATALOG_REVALIDATE }
+)
+
 export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
-  const products = await fetchAllProducts()
-  return products
-    .filter(p => p.mainImage && p.name.toLowerCase() !== 'test')
-    .sort((a, b) => {
-      const da = a.createdAt ? new Date(a.createdAt).getTime() : 0
-      const db = b.createdAt ? new Date(b.createdAt).getTime() : 0
-      return db - da
-    })
-    .slice(0, limit)
+  return getFeaturedProductsCached(limit)
 }
+
+const getRelatedProductsCached = unstable_cache(
+  (productFamily: string, excludeId: string, limit = 4) => {
+    if (!productFamily) return Promise.resolve([])
+    return fetchAllProducts().then(products =>
+      products.filter(p => p.productFamily === productFamily && p.id !== excludeId).slice(0, limit)
+    )
+  },
+  ['ecoshift-related-products'],
+  { revalidate: CATALOG_REVALIDATE }
+)
 
 export async function getRelatedProducts(
   productFamily: string,
   excludeId: string,
   limit = 4
 ): Promise<Product[]> {
-  if (!productFamily) return []
-  const products = await fetchAllProducts()
-  return products.filter(p => p.productFamily === productFamily && p.id !== excludeId).slice(0, limit)
+  return getRelatedProductsCached(productFamily, excludeId, limit)
 }
 
 export function extractProductFamilies(products: Product[]): string[] {
   return [...new Set(products.map(p => p.productFamily).filter(Boolean))].sort()
 }
 
+const extractProductCategoriesCached = unstable_cache(
+  () => {
+    return fetchAllProducts().then(products => {
+      const categories = extractProductFamilies(products)
+        .filter(category => category.toLowerCase() !== PROMO_CATEGORY)
+      return products.some(isPromoProduct) ? [PROMO_CATEGORY, ...categories] : categories
+    })
+  },
+  ['ecoshift-product-categories'],
+  { revalidate: CATALOG_REVALIDATE }
+)
+
 export function extractProductCategories(products: Product[]): string[] {
   const categories = extractProductFamilies(products)
     .filter(category => category.toLowerCase() !== PROMO_CATEGORY)
   return products.some(isPromoProduct) ? [PROMO_CATEGORY, ...categories] : categories
+}
+
+export async function getProductCategories(): Promise<string[]> {
+  return extractProductCategoriesCached()
+}
+
+// Extract the base item code for variant grouping
+// Keeps prefix and color, removes wattage and trailing number
+// Example: PDD-30W-DL-010 -> PDD-DL (variants: 10W-DL, 12W-DL, 30W-DL, etc.)
+// Example: PDE-6W-WW-006 -> PDE-WW (variants: 6W-WW, 9W-WW, etc.)
+export function extractVariantBase(itemCode: string): string {
+  // Remove wattage patterns like 10W, 12W, 30W, etc.
+  let base = itemCode.replace(/\d+W-/gi, '-')
+  // Remove trailing number pattern like -010, -123, -006
+  base = base.replace(/-\d+$/, '')
+  // Clean up any double dashes
+  base = base.replace(/-+/g, '-')
+  // Remove trailing dash
+  base = base.replace(/-$/, '')
+  return base
+}
+
+// Get all variants of a product based on item code base
+const getProductVariantsCached = unstable_cache(
+  (baseItemCode: string, excludeId: string) => {
+    const base = extractVariantBase(baseItemCode)
+    return fetchAllProducts().then(products =>
+      products.filter(p => {
+        const pBase = extractVariantBase(p.itemCode)
+        return pBase === base && p.id !== excludeId
+      })
+    )
+  },
+  ['ecoshift-product-variants'],
+  { revalidate: CATALOG_REVALIDATE }
+)
+
+export async function getProductVariants(baseItemCode: string, excludeId: string): Promise<Product[]> {
+  return getProductVariantsCached(baseItemCode, excludeId)
 }

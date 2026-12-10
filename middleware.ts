@@ -58,7 +58,7 @@ export async function middleware(request: NextRequest) {
       console.error('[middleware] Profile query error:', profileError)
     }
 
-    if (profile?.role !== 'staff' && profile?.role !== 'admin') {
+    if (profile?.role !== 'staff' && profile?.role !== 'admin' && profile?.role !== 'seo') {
       console.log('[middleware] Invalid role:', profile?.role, 'redirecting to login')
       return NextResponse.redirect(new URL('/admin/login?error=unauthorized', request.url))
     }
