@@ -17,6 +17,7 @@ import ProductCard from '@/components/ProductCard'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AddToQuoteButton from '@/components/AddToQuoteButton'
 import ProductGallery from '@/components/ProductGallery'
+import StickyQuoteBar from '@/components/StickyQuoteBar'
 import SchemaGraph from '@/components/SchemaGraph'
 import { productEntity } from '@/lib/schema-framework'
 import { buildSocialMeta } from '@/lib/social-meta'
@@ -131,7 +132,7 @@ export default async function ProductDetailPage({ params }: Props) {
   })
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 pb-28 sm:px-6 sm:py-8 lg:px-8 lg:pb-10">
+    <div className="mx-auto max-w-7xl px-4 py-6 pb-10 sm:px-6 sm:py-8 lg:px-8">
       <SchemaGraph
         path={`/products/${slug}`}
         title={product.name}
@@ -387,23 +388,13 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Mobile sticky action bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
-        <div className="mx-auto flex max-w-7xl items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-zinc-500">{product.name}</p>
-            <p className="text-sm font-extrabold text-zinc-900">
-              {hasPrice ? `₱${product.regularPrice.toLocaleString('en-PH', { minimumFractionDigits: 2 })}` : 'Price on Request'}
-            </p>
-          </div>
-          <a
-            href="#quote-card"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand-600 px-5 text-sm font-bold text-white shadow-md shadow-brand-600/20 transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-          >
-            Add to quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
+      <StickyQuoteBar
+        key={product.id}
+        name={product.name}
+        price={hasPrice ? `₱${product.regularPrice.toLocaleString('en-PH', { minimumFractionDigits: 2 })}` : 'Price on Request'}
+      >
+        <AddToQuoteButton product={product} variant="stepper" />
+      </StickyQuoteBar>
     </div>
   )
 }
