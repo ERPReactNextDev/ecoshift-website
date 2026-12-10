@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { Info, AlertTriangle, CheckCircle, AlertCircle, X } from 'lucide-react'
 
 interface Announcement {
@@ -47,8 +47,17 @@ export default function AnnouncementBanner() {
   const [announcement, setAnnouncement] = useState<Announcement | null>(null)
   const [dismissed, setDismissed] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [mounted, setMounted] = useState(false)
+  const fetchInitiated = useRef(false)
 
   useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted || fetchInitiated.current) return
+    fetchInitiated.current = true
+
     // Check if this announcement was already dismissed
     const fetchAnnouncement = async () => {
       try {
@@ -68,7 +77,7 @@ export default function AnnouncementBanner() {
     }
 
     fetchAnnouncement()
-  }, [])
+  }, [mounted])
 
   const handleDismiss = () => {
     if (announcement) {
@@ -77,31 +86,39 @@ export default function AnnouncementBanner() {
     }
   }
 
+  // Don't render anything on server to avoid hydration mismatch
+  if (!mounted) {
+    return <div className="h-[3.5rem] shrink-0" />
+  }
+
   if (loading || !announcement || dismissed) {
-    return null
+    return <div className="h-[3.5rem] shrink-0" />
   }
 
   const style = typeStyles[announcement.type] || typeStyles.info
   const Icon = style.icon
 
   return (
-    <div className={`relative ${style.bg} ${style.border} border-b`}>
-      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex items-start gap-3">
-          <Icon className={`h-5 w-5 mt-0.5 shrink-0 ${style.iconColor}`} aria-hidden="true" />
-          <div className="flex-1 min-w-0">
-            <p className={`text-sm font-semibold ${style.text}`}>{announcement.title}</p>
-            <p className={`text-sm ${style.text} opacity-90 mt-0.5`}>{announcement.message}</p>
+    <>
+      <div className={`fixed inset-x-0 top-[4.5rem] z-40 ${style.bg} ${style.border} border-b`}>
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+          <div className="flex items-start gap-3">
+            <Icon className={`h-5 w-5 mt-0.5 shrink-0 ${style.iconColor}`} aria-hidden="true" />
+            <div className="flex-1 min-w-0">
+              <p className={`text-sm font-semibold ${style.text}`}>{announcement.title}</p>
+              <p className={`text-sm ${style.text} opacity-90 mt-0.5`}>{announcement.message}</p>
+            </div>
+            <button
+              onClick={handleDismiss}
+              className={`shrink-0 rounded-lg p-1 transition-colors ${style.text} opacity-60 hover:opacity-100 hover:bg-black/5`}
+              aria-label="Dismiss announcement"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            onClick={handleDismiss}
-            className={`shrink-0 rounded-lg p-1 transition-colors ${style.text} opacity-60 hover:opacity-100 hover:bg-black/5`}
-            aria-label="Dismiss announcement"
-          >
-            <X className="h-4 w-4" />
-          </button>
         </div>
       </div>
-    </div>
+      <div className="h-[3.5rem] shrink-0" />
+    </>
   )
 }

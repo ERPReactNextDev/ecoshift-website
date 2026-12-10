@@ -142,22 +142,28 @@ export default function AnnouncementsList({ announcements }: Props) {
       <div className="mb-4 flex justify-between items-center">
         <h2 className="text-lg font-semibold">Announcements ({announcements.length})</h2>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger>
-            <Button onClick={() => {
-              setEditingId(null)
-              setFormData({
-                title: '',
-                message: '',
-                type: 'info',
-                isActive: true,
-                startsAt: '',
-                endsAt: '',
-              })
-            }}>
-              <Plus className="mr-2 h-4 w-4" />
-              New Announcement
-            </Button>
-          </DialogTrigger>
+          <DialogTrigger
+            render={
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingId(null)
+                  setFormData({
+                    title: '',
+                    message: '',
+                    type: 'info',
+                    isActive: true,
+                    startsAt: '',
+                    endsAt: '',
+                  })
+                }}
+                className="inline-flex items-center gap-2 h-10 px-4 text-sm font-semibold text-white bg-brand-600 rounded-lg hover:bg-brand-700 transition-colors"
+              >
+                <Plus className="h-4 w-4" />
+                New Announcement
+              </button>
+            }
+          />
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{editingId ? 'Edit Announcement' : 'New Announcement'}</DialogTitle>

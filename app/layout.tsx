@@ -10,7 +10,6 @@ import { getVerificationMetaTags } from '@/lib/site-connections'
 import ConditionalSiteChrome from '@/components/conditional-site-chrome'
 import { AnalyticsTracker } from '@/components/AnalyticsTracker'
 import ChatWidget from '@/components/ChatWidget'
-import AnnouncementBanner from '@/components/AnnouncementBanner'
 
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Ecoshift Corporation'
 
@@ -68,7 +67,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <AuthRedirect />
         <QuoteProvider>
           <AnalyticsTracker />
-          <AnnouncementBanner />
           <div className="flex flex-col min-h-screen">
             <ConditionalSiteChrome>
               {children}

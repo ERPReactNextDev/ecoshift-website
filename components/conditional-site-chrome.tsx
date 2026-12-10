@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 import Header from './Header'
 import Footer from './Footer'
+import AnnouncementBanner from './AnnouncementBanner'
 
 /**
  * Renders the public website Header and Footer only on non-admin pages.
@@ -19,6 +20,7 @@ export default function ConditionalSiteChrome({ children }: { children: React.Re
   return (
     <>
       <Header />
+      <AnnouncementBanner />
       <main className="flex-1 pt-20">{children}</main>
       <Footer />
     </>
