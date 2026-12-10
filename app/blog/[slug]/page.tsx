@@ -2,14 +2,13 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, CalendarDays, Leaf, UserRound } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { unstable_cache } from 'next/cache'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import SchemaGraph from '@/components/SchemaGraph'
 import { articleEntity } from '@/lib/schema-framework'
 import { buildSocialMeta } from '@/lib/social-meta'
 import { SITE_URL } from '@/lib/site'
-import { btnAmber, btnGhostDark, panelGreen } from '@/lib/ui'
 import { supabaseAdmin } from '@/lib/supabase-server'
 
 const siteUrl = SITE_URL
@@ -117,62 +116,89 @@ export default async function BlogPostPage({ params }: Props) {
       />
       <Breadcrumbs items={blogBreadcrumbs} schema={false} />
 
-      {/* Article header */}
-      <header className={`${panelGreen} mt-5 px-5 py-10 sm:px-10 sm:py-14 lg:px-14`}>
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-300/25 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-emerald-300/25 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#16a34a_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden="true" />
-        <div className="relative max-w-3xl">
-          <div className="flex flex-wrap gap-1.5">
-            <span className="rounded-full border border-brand-200 bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-brand-700">
-              {blog.category || 'Blog'}
-            </span>
-          </div>
-          <h1 className="mt-5 text-3xl font-extrabold leading-[1.1] tracking-tight text-brand-900 sm:text-4xl lg:text-5xl">{blog.title}</h1>
-          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-zinc-600">
-            <span className="inline-flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-brand-600" aria-hidden="true" />{formatDate(blog.published_at)}</span>
-            <span className="inline-flex items-center gap-1.5"><UserRound className="h-4 w-4 text-brand-600" aria-hidden="true" />{blog.author || 'Ecoshift Team'}</span>
-          </p>
-        </div>
+      <header className="mt-6 border-b border-zinc-200 pb-6">
+        <p className="text-sm font-semibold text-brand-700">{blog.category || 'Blog'}</p>
+        <h1 className="mt-2 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-4xl">{blog.title}</h1>
+        <p className="mt-3 text-sm text-zinc-500">
+          By {blog.author || 'Ecoshift Team'}, {formatDate(blog.published_at)}
+        </p>
       </header>
 
-      {/* Body */}
-      <div className="mx-auto mt-10 max-w-3xl">
-        {blog.cover_image && (
-          <div className="relative mb-8 aspect-[16/9] overflow-hidden rounded-3xl">
-            <Image src={blog.cover_image} alt={blog.title} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+      <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        <div className="min-w-0">
+          {blog.cover_image && (
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-zinc-100">
+              <Image src={blog.cover_image} alt={blog.title} fill priority sizes="(min-width: 1024px) 900px, 100vw" className="object-cover" />
+            </div>
+          )}
+
+          <article className="mt-8 max-w-3xl text-[1.0625rem] leading-8 text-zinc-700">
+            {sections.map(section => (
+              <section key={section.section_id} id={`section-${section.section_id}`} className="mt-10 scroll-mt-28 first:mt-0">
+                {section.title && (
+                  <h2 className="mb-4 text-2xl font-extrabold leading-snug tracking-tight text-zinc-900">{section.title}</h2>
+                )}
+                {section.description && <RichText text={section.description} />}
+                {section.image_url && (
+                  <Image
+                    src={section.image_url}
+                    alt={section.title || blog.title}
+                    width={1200}
+                    height={800}
+                    sizes="(min-width: 1024px) 768px, 100vw"
+                    className="mt-6 h-auto w-full rounded-xl"
+                  />
+                )}
+              </section>
+            ))}
+          </article>
+
+          <div className="mt-10 border-t border-zinc-200 pt-6">
+            <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All blog posts
+            </Link>
           </div>
-        )}
-        <article className="prose prose-lg prose-zinc max-w-none prose-headings:font-extrabold prose-headings:tracking-tight prose-a:text-brand-700 prose-a:underline-offset-4 prose-blockquote:border-brand-500 prose-img:rounded-3xl prose-li:marker:text-brand-600">
-          {(sections || []).map(section => (
-            <section key={section.section_id}>
-              {section.title && <h2>{section.title}</h2>}
-              {section.description && (
-                <p className="whitespace-pre-line">{section.description}</p>
-              )}
-              {section.image_url && (
-                <Image
-                  src={section.image_url}
-                  alt={section.title || blog.title}
-                  width={1200}
-                  height={800}
-                  sizes="(min-width: 768px) 768px, 100vw"
-                  className="h-auto w-full rounded-3xl"
-                />
-              )}
-            </section>
-          ))}
-        </article>
-
-        <div className="mt-10 border-t border-zinc-200 pt-6">
-          <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All blog posts
-          </Link>
         </div>
-      </div>
 
-      {/* Related */}
-      {/* For now, skip related posts to avoid extra query; can add later if needed */}
+        <aside className="space-y-8 lg:sticky lg:top-28">
+          {sections.some(x => x.title) && (
+            <nav aria-label="In this article" className="hidden lg:block">
+              <p className="text-sm font-bold text-zinc-900">In this article</p>
+              <ul className="mt-3 max-h-[45vh] space-y-2 overflow-y-auto border-l border-zinc-200 pl-4 text-sm">
+                {sections.filter(x => x.title).map(x => (
+                  <li key={x.section_id}>
+                    <a href={`#section-${x.section_id}`} className="text-zinc-600 hover:text-brand-700">{x.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          <div className="rounded-xl bg-brand-900 p-6">
+            <p className="text-lg font-bold text-white">Need lighting for your project?</p>
+            <p className="mt-2 text-sm text-white/85">Tell us what you need and our team will prepare a quote.</p>
+            <Link href="/quote" className="mt-4 block rounded-md bg-white px-4 py-3 text-center text-sm font-bold text-brand-900">Get a free quote</Link>
+          </div>
+        </aside>
+      </div>
+    </div>
+  )
+}
+
+// Blank lines separate paragraphs. A short first line with no ending punctuation is shown as a subheading.
+function RichText({ text }: { text: string }) {
+  const blocks = text.replace(/\r/g, '').split(/\n\s*\n/).filter(b => b.trim())
+  return (
+    <div className="space-y-5">
+      {blocks.map((block, i) => {
+        const [first, ...rest] = block.trim().split('\n')
+        const isHeading = rest.length > 0 && first.length <= 80 && !/[.:;,!]$/.test(first.trim())
+        return (
+          <div key={i}>
+            {isHeading && <h3 className="mb-1 text-lg font-bold leading-snug text-zinc-900">{first}</h3>}
+            <p className="whitespace-pre-line">{isHeading ? rest.join('\n') : block.trim()}</p>
+          </div>
+        )
+      })}
     </div>
   )
 }
