@@ -13,7 +13,8 @@ import {
   PanelLeftOpen,
   Leaf,
   Menu,
-  X
+  X,
+  Newspaper
 } from 'lucide-react'
 
 interface NavItem {
@@ -47,6 +48,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Website',
     items: [
       { label: 'Products', href: '/admin/products', icon: Package },
+      { label: 'Blogs', href: '/admin/blogs', icon: Newspaper },
       { label: 'SEO', href: '/admin/seo', icon: SearchCheck }
     ]
   }

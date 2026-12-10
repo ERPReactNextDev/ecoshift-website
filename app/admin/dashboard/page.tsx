@@ -94,6 +94,13 @@ export default async function AdminDashboardPage() {
       .gte('created_at', new Date(Date.now() - 30 * 86400000).toISOString())
   ])
 
+  // Get blog stats
+  const [{ count: totalBlogs }, { count: publishedBlogs }, { count: draftBlogs }] = await Promise.all([
+    supabaseAdmin.from('blogs').select('*', { count: 'exact', head: true }),
+    supabaseAdmin.from('blogs').select('*', { count: 'exact', head: true }).eq('is_published', true),
+    supabaseAdmin.from('blogs').select('*', { count: 'exact', head: true }).eq('status', 'Draft'),
+  ])
+
   return (
     <div className="space-y-6">
       <div>
@@ -173,6 +180,29 @@ export default async function AdminDashboardPage() {
             { label: 'Last 30 days', value: last30 ?? 0, sub: 'new requests' },
             { label: 'Pending', value: pending ?? 0, sub: 'awaiting review' },
             { label: 'Won', value: won ?? 0, sub: 'converted' }
+          ].map(stat => (
+            <div key={stat.label} className="bg-zinc-50 rounded-xl p-4 border border-zinc-100">
+              <div className="text-sm text-zinc-500">{stat.label}</div>
+              <div className="text-3xl font-bold text-zinc-900 mt-1 tabular-nums">{stat.value}</div>
+              <div className="text-xs text-zinc-400 mt-0.5">{stat.sub}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Blog Stats */}
+      <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-zinc-900">Blog Posts</h2>
+          <Link href="/admin/blogs" className="text-sm text-brand-600 hover:text-brand-700 font-medium">
+            Manage →
+          </Link>
+        </div>
+        <div className="grid grid-cols-3 gap-4">
+          {[
+            { label: 'Total', value: totalBlogs ?? 0, sub: 'all posts' },
+            { label: 'Published', value: publishedBlogs ?? 0, sub: 'live on site' },
+            { label: 'Drafts', value: draftBlogs ?? 0, sub: 'in progress' }
           ].map(stat => (
             <div key={stat.label} className="bg-zinc-50 rounded-xl p-4 border border-zinc-100">
               <div className="text-sm text-zinc-500">{stat.label}</div>
